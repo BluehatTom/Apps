@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "uAchieve Student ID Cleaner",
+  "version": "1.0.0",
+  "description": "Removes @miamioh.edu from IDs pasted into the uAchieve Student ID field.",
+  "content_scripts": [
+    {
+      "matches": ["https://uachieve.miamioh.edu/selfservice/student/search.html*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
