@@ -120,7 +120,7 @@ h2{font-size:16px;letter-spacing:-.35px}
 #account i{width:29px;height:29px;padding:6px;border:1px solid #e0e2ed;background:#f6f7fb;border-radius:50%}
 .studio{display:grid;min-height:0;grid-template-columns:78px clamp(284px,22vw,340px) minmax(0,1fr) clamp(248px,19.6vw,317px)}
 .rail{display:flex;align-items:stretch;gap:6px;flex-direction:column;padding:13px 7px;border-right:1px solid var(--line);background:#fcfcfe}
-.rail button{gap:5px;flex-direction:column;font-size:11px;color:#636b80;background:transparent;font-weight:550;min-height:60px;padding:7px 0;border-radius:10px;white-space:nowrap}
+.rail :is(button,.laser-link){gap:5px;flex-direction:column;font-size:11px;color:#636b80;background:transparent;font-weight:550;min-height:60px;padding:7px 0;border-radius:10px;white-space:nowrap}
 .rail i{width:22px;height:22px}
 .rail button[aria-pressed=true],.view-modes button[aria-pressed=true],#modelTypes button[aria-pressed=true],#objects button[aria-pressed=true]{background:var(--pale);color:var(--accent);font-weight:650}
 .rail hr{width:65%;height:1px;border:0;background:var(--line);margin:5px auto}
@@ -302,7 +302,7 @@ dialog .message{color:var(--bad);margin:0}
 }
 @media(max-width:980px){
  .studio{grid-template-columns:60px 243px minmax(0,1fr) 207px}
- .rail{padding:10px 3px}.rail button{font-size:10px}
+ .rail{padding:10px 3px}.rail :is(button,.laser-link){font-size:10px}
  .view-modes i,#compass,.actions button:not(#exportMenu) span{display:none}
  .wordmark{font-size:18px}.wordmark>svg{width:26px}
  .component .inspect{gap:4px}.component .inspect i{width:16px;height:16px}
@@ -316,7 +316,7 @@ dialog .message{color:var(--bad);margin:0}
  .actions button{padding:0 5px;height:31px;gap:4px;font-size:12px}
  .studio{grid-template-columns:1fr 1fr;grid-template-areas:"rail rail" "view view" "settings inspector";align-items:start}
  .rail{flex-direction:row;align-items:center;justify-content:space-around;grid-area:rail;border-bottom:1px solid var(--line);padding:4px;gap:1px;position:sticky;top:0;z-index:3}
- .rail button{flex:1;min-height:48px;padding:3px 1px;gap:3px}.rail i{width:19px;height:19px}
+ .rail :is(button,.laser-link){flex:1;min-height:48px;padding:3px 1px;gap:3px}.rail i{width:19px;height:19px}
  .rail hr{display:none}#help{margin:0}
  #viewport{grid-area:view;height:clamp(360px,53vh,600px);border-bottom:1px solid var(--line)}
  .view-top{top:10px}.view-bottom{bottom:12px}
@@ -338,13 +338,13 @@ dialog .message{color:var(--bad);margin:0}
  #account{padding-left:4px}
  .topbar{gap:1px;padding:7px 9px 2px}
  .settings-scroll{padding-inline:18px}.side-title{padding-inline:18px}
- .rail button{font-size:9px}.view-top{gap:7px}
+ .rail :is(button,.laser-link){font-size:9px}.view-top{gap:7px}
  .viewer-tools input[type=range]{width:70px}
  .float button{padding:7px}.view-modes i{display:none}
  .quick-grid{grid-template-columns:1fr}
 }
 @media(max-height:620px) and (min-width:861px){
- .rail{padding-top:4px;overflow:auto;gap:1px}.rail button{min-height:46px}.rail i{width:17px;height:17px}
+ .rail{padding-top:4px;overflow:auto;gap:1px}.rail :is(button,.laser-link){min-height:46px}.rail i{width:17px;height:17px}
  .view-bottom{bottom:9px}.view-top{top:8px}
 }
 
@@ -381,6 +381,11 @@ dialog .message{color:var(--bad);margin:0}
 #framePreview:not(.hidden){margin-bottom:8px;padding-top:9px}
 
 #wedgeZip{margin-top:10px}
+
+.rail .laser-link{display:flex;justify-content:center;align-items:center;text-decoration:none;color:#07695c}
+.rail .laser-link:hover{background:#e5f4ef}
+@media(max-height:710px) and (min-width:861px){.rail{overflow:auto;gap:2px}.rail :is(button,.laser-link){min-height:48px}}
+@media(max-width:390px){.rail{overflow-x:auto}.rail :is(button,.laser-link){font-size:8.5px}}
 
 /* Easy3DParts storefront */
 body:not([data-page=studio]){display:block;height:auto;min-height:100vh;background:#fbfbfe}
@@ -487,6 +492,12 @@ body[data-page=policies] .business-content{margin:0 auto auto;padding-block:clam
  .policy-grid nav a{font-size:13px;padding:8px}
  .policy-body article{font-size:15px}
 }
+
+.design-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 15px}
+.path a.laser-action{font-size:13px;font-weight:650;color:#07695c;white-space:nowrap}
+.path a.laser-action:hover,.site-nav .laser-nav:hover{color:#005448;text-decoration:underline;text-underline-offset:4px}
+@media(min-width:991px) and (max-width:1170px){.site-nav{padding-inline:3%;gap:12px}.site-nav .nav-links{gap:14px}.site-nav a:not(.business),.site-nav button{font-size:13px}}
+@media(min-width:741px) and (max-width:1270px){.design-actions{gap:10px}.design-actions .action{padding:12px;font-size:13px;gap:6px}.path a.laser-action{font-size:12px}}
 </style>
 </head>
 <body data-page="home">
@@ -498,6 +509,7 @@ body[data-page=policies] .business-content{margin:0 auto auto;padding-block:clam
     </a>
     <div class="nav-links">
       <a href="#studio">3D Parts Studio</a>
+      <a class="laser-nav" href="Laser_Parts_Studio_V1_0.html" target="_blank" rel="noopener">Laser Parts Studio</a>
       <a href="#downloads">STL library</a>
       <button class="plain" id="manufactureLink">Manufacture</button>
     </div>
@@ -514,8 +526,8 @@ body[data-page=policies] .business-content{margin:0 auto auto;padding-block:clam
           <div class="illustration"><img data-sample="0" alt="A six-compartment desk organizer"><span class="drawing-measure">126 mm</span></div>
           <div class="path-content">
             <h2>Design</h2>
-            <p>Customize an existing model in 3D Parts Studio. No CAD experience required.</p>
-            <a class="action" href="#studio">Start designing <i data-icon="arrow"></i></a>
+            <p>Customize a 3D model or design a laser-cut box. No CAD experience required.</p>
+            <div class="design-actions"><a class="action" href="#studio">Start designing <i data-icon="arrow"></i></a><a class="laser-action" href="Laser_Parts_Studio_V1_0.html" target="_blank" rel="noopener">Laser Parts Studio ↗</a></div>
           </div>
         </article>
         <article class="path download">
@@ -561,7 +573,7 @@ body[data-page=policies] .business-content{margin:0 auto auto;padding-block:clam
         <h1 tabindex="-1">Privacy policy</h1>
         <p>3D Parts Studio processes models in your browser. Opening an STL, generating parts or downloading a file in the guest preview does not send your design to Innov810.</p>
         <h2>Where projects go</h2>
-        <p>Guest saves use the current browser profile. Saved projects can contain your project name, settings, shapes and imported model data. Other people using the same browser profile may be able to open them. Keep confidential designs off shared computers.</p>
+        <p>Guest saves use the current browser profile. Laser Parts Studio keeps a separate library of laser designs, including engraving text and stock settings. The laser editor processes these designs on your device. Saved projects can contain your project name, settings, shapes and imported model data. Other people using the same browser profile may be able to open them. Keep confidential designs off shared computers.</p>
         <p>Use <strong>Projects</strong> to delete a saved project or save a JSON backup. Copies you download remain on your device until you remove them. <a href="#cookies">Read about site storage</a>.</p>
         
         <h2>Hosting and email</h2>
@@ -570,7 +582,7 @@ body[data-page=policies] .business-content{margin:0 auto auto;padding-block:clam
       </article>
       <article data-policy="terms" hidden>
         <h1 tabindex="-1">Terms of use</h1>
-        <p>Easy3DParts provides 3D Parts Studio and a free STL library for testing. Features, file formats and models may change. Keep a separate copy of your work.</p>
+        <p>Easy3DParts provides 3D Parts Studio, Laser Parts Studio and a free STL library for testing. Features, file formats and models may change. Keep a separate copy of your work.</p>
         <h2>Files and permissions</h2>
         <p>Use designs you own or have permission to use. Check the original license before adapting, sharing or selling a model or print. A free download alone does not establish permission to redistribute a file or sell a product.</p>
         <p>For a question about a library model or a copyright concern, email the model name, link and details of the issue. Printer and product names identify compatible settings. Their use does not imply endorsement.</p>
@@ -579,7 +591,7 @@ body[data-page=policies] .business-content{margin:0 auto auto;padding-block:clam
       </article>
       <article data-policy="cookies" hidden>
         <h1 tabindex="-1">Cookies &amp; storage</h1>
-        <p>The guest editor stores saved projects in a browser database called IndexedDB. The editor uses no advertising or analytics cookies. External sites linked from this preview have their own policies.</p>
+        <p>3D Parts Studio uses IndexedDB for guest saves. Laser Parts Studio uses local storage in your browser. Each editor has its own Projects menu and JSON backups. The editor uses no advertising or analytics cookies. External sites linked from this preview have their own policies.</p>
         
         <h2>Keeping or removing files</h2>
         <p>Save a JSON backup before switching browsers, using private browsing or clearing site data. Browsers may remove local data as storage fills up. <a href="https://web.dev/articles/storage-for-the-web" target="_blank" rel="noopener noreferrer">How browser storage works ↗</a></p>
@@ -592,6 +604,9 @@ body[data-page=policies] .business-content{margin:0 auto auto;padding-block:clam
         <p>Printer profiles show nominal build dimensions. Confirm the model, units, available build area, supports, material and orientation in your slicer. Review any unplaced parts. Test a small section before printing a set.</p>
         <h2>Work safely</h2>
         <p>Follow your printer and material instructions. Keep clear of hot and moving parts and use suitable ventilation to control printing emissions. <a href="https://www.cdc.gov/niosh/bulletin/2024/safe-3d-printing.html" target="_blank" rel="noopener noreferrer">NIOSH guidance for 3D printing ↗</a></p>
+        <h2>Laser cutting and engraving</h2>
+        <p>Check the SVG scale, kerf, material and operation order before use. Follow the machine instructions for approved stock and exhaust, and stay with the laser during the job. <a href="https://ehs.mit.edu/wp-content/uploads/MITEHS_Laser_Cutter_Guidance.pdf" target="_blank" rel="noopener noreferrer">MIT laser safety guidance ↗</a></p>
+        <h2>Assembly jigs</h2>
         <p>The jigs have no tested load rating. Dry-fit one corner first. Use fingertip pressure on the wedges and stop at light contact. Discard cracked or distorted parts. Avoid safety-critical uses where failure could cause injury.</p>
       </article>
       <article data-policy="orders" hidden>
@@ -643,6 +658,7 @@ body[data-page=policies] .business-content{margin:0 auto auto;padding-block:clam
     <button data-tool="modify"><i data-icon="modify"></i>Modify</button>
     <button data-tool="check"><i data-icon="scan"></i>Check STL</button>
     <hr>
+    <a id="laserStudio" class="laser-link" href="Laser_Parts_Studio_V1_0.html" target="_blank" rel="noopener" title="Open Laser Parts Studio in a new tab"><i data-icon="laser"></i>Laser</a>
     <button id="presets"><i data-icon="grid"></i>Presets</button>
     <button id="help"><i data-icon="help"></i>Help</button>
   </nav>
@@ -3123,6 +3139,7 @@ markTool();setInputs(start);build();
     cylinder:'M4 6a8 3 0 1 0 16 0A8 3 0 1 0 4 6Zm0 0v12a8 3 0 0 0 16 0V6',
     tube:'M3 7a9 4 0 1 0 18 0A9 4 0 1 0 3 7Zm0 0v10a9 4 0 0 0 18 0V7M8 7a4 1.5 0 1 0 8 0 4 1.5 0 1 0-8 0Z',
     hole:'M3 12a9 6 0 1 0 18 0 9 6 0 1 0-18 0Zm3 4c2-6 10-6 12 0',
+    laser:'M8 2v4l4 3 4-3V2 M12 12v3 M5 10l3 3 M19 10l-3 3 M3 18l9 4 9-4-4-2 M3 18l4-2',
     wedge:'M3 5v12l10 5V10L3 5l8-3 10 14-8 6M3 17l8-4V2',
     close:'M6 6l12 12M6 18 18 6'
   };
