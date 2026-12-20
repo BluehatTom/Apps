@@ -8046,8 +8046,8 @@ function showPage(key){
  markup='<p class="notice warn">Store preview only. No orders or payments can be submitted.</p>';
  if(review&&basket.length)markup+='<p>Optional hardware is fitted during production. Selections apply to each award separately. Prices are estimates.</p>';
  if(basket.length)markup+='<p class="notice warn">'+$('woodNote').textContent+'</p>';
- markup+=basket.length?basket.map((entry,n)=>'<div class="entry">'+entry.preview+'<div><strong>'+esc(entry.name)+'</strong><br>'+esc(entry.spec)+'<span class="linePrice" data-line="'+n+'">'+linePrice(entry)+'</span>'+(review?'':attachments(entry,n,false))+'</div>'+(review?'':'<button data-remove="'+n+'" aria-label="Remove award '+(n+1)+'">Remove</button>')+'</div>'+(review?giftBox(entry,n)+attachments(entry,n,true):entry.gift?'<p>Personalized wooden box · '+esc(entry.lid||'Name needed')+' · Price pending</p>':'')).join(''):'<p>Your cart is empty. Choose Add to cart to preview a finished award.</p>';
- if(basket.length)markup+='<div class="quote">Estimated subtotal <output id="subtotal">'+subtotal()+'</output></div><small>Before shipping and tax. Gift boxes are excluded pending pricing.</small>';
+ markup+=basket.length?basket.map((entry,n)=>'<div class="entry">'+entry.preview+'<div><strong>'+esc(entry.name)+'</strong><br>'+esc(entry.spec)+'<span class="linePrice" data-line="'+n+'">'+linePrice(entry)+'</span>'+(review?'':attachments(entry,n,false))+'</div>'+(review?'':'<button data-remove="'+n+'" aria-label="Remove award '+(n+1)+'">Remove</button>')+'</div>'+(review?giftBox(entry,n)+attachments(entry,n,true):entry.gift?'<p>Personalized wooden box · '+esc(entry.lid||'Name needed')+' · '+money(giftPrice)+'</p>':'')).join(''):'<p>Your cart is empty. Choose Add to cart to preview a finished award.</p>';
+ if(basket.length)markup+='<div class="quote">Estimated subtotal <output id="subtotal">'+subtotal()+'</output></div><small>Before shipping and tax. Prices are provisional.</small>';
  markup+='<p>Each item is a copy of the design when you added it. Refreshing or closing this tab clears your cart.</p><div class="actions"><button data-dismiss>Back to designer</button>'+(review?'<button data-page="cart">Edit cart</button><button disabled>Place order · Coming soon</button>':basket.length?'<button class="primary" data-page="checkout">Checkout</button>':'')+'</div>';
  }
  $('pageBody').innerHTML=markup;if(!shop.open)shop.showModal();$('pageTitle').focus();shop.scrollTop=0;
@@ -8152,16 +8152,18 @@ $('gpxFile').onchange=async e=>{
 };
 $('courseDialog').onclose=()=>{$('courseBody').replaceChildren();$('courseBody').onchange=null};
 const extra={'Bib clip':300,'Bib dowels':500,medal:700,bracket:400,stand:900};
-const additions=({hardware:h})=>(extra[h.bib]||0)+['medal','bracket','stand'].reduce((v,k)=>v+(h[k]?extra[k]:0),0);
-const linePrice=e=>money(e.base)+(additions(e)?' + '+money(additions(e))+' hardware = '+money(e.base+additions(e)):'');
+const giftPrice=1000;
+const additions=({hardware:h,gift})=>(gift?giftPrice:0)+(extra[h.bib]||0)+['medal','bracket','stand'].reduce((v,k)=>v+(h[k]?extra[k]:0),0);
+const linePrice=e=>money(e.base)+(additions(e)?' + '+money(additions(e))+' extras = '+money(e.base+additions(e)):'');
 const subtotal=()=>money(basket.reduce((v,e)=>v+e.base+additions(e),0));
 function giftBox(entry,n){
- return '<fieldset class="gift" data-gift-index="'+n+'"><legend>Make it a gift</legend><label><input type="checkbox" data-box="gift" '+(entry.gift?'checked':'')+'> Personalized wooden gift box</label><p>Laser-cut wood with an engraved lid and wood wool cushioning. Price pending.</p><div class="wrapBox" '+(entry.gift?'':'hidden')+'><div class="lid"><span>'+esc(entry.lid||'Recipient name')+'</span></div><div class="field"><label for="lid'+n+'">Name to engrave on the lid</label><input id="lid'+n+'" data-box="lid" maxlength="50" value="'+esc(entry.lid)+'" placeholder="Recipient name"></div><div class="field"><label for="note'+n+'">Gift note for the enclosure card (optional)</label><textarea rows="3" id="note'+n+'" data-box="note" maxlength="200" placeholder="I saw how hard you worked for this.">'+esc(entry.note)+'</textarea></div></div></fieldset>'
+ return '<fieldset class="gift" data-gift-index="'+n+'"><legend>Make it a gift</legend><label><input type="checkbox" data-box="gift" '+(entry.gift?'checked':'')+'> Personalized wooden gift box +'+money(giftPrice)+'</label><p>Laser-cut 1/16-inch birch plywood with a name engraved on the lid, wood wool cushioning and an optional gift note.</p><div class="wrapBox" '+(entry.gift?'':'hidden')+'><div class="lid"><span>'+esc(entry.lid||'Recipient name')+'</span></div><div class="field"><label for="lid'+n+'">Name to engrave on the lid</label><input id="lid'+n+'" data-box="lid" maxlength="50" value="'+esc(entry.lid)+'" placeholder="Recipient name"></div><div class="field"><label for="note'+n+'">Gift note for the enclosure card (optional)</label><textarea rows="3" id="note'+n+'" data-box="note" maxlength="200" placeholder="I saw how hard you worked for this.">'+esc(entry.note)+'</textarea></div></div></fieldset>'
 }
 shop.addEventListener('input',e=>{
  const k=e.target.dataset.box;if(!k)return;
  const field=e.target.closest('[data-gift-index]'),entry=basket[+field.dataset.giftIndex];
  entry[k]=k==='gift'?e.target.checked:e.target.value;
+ if(k==='gift'){qs('[data-line]').forEach(el=>el.textContent=linePrice(basket[+el.dataset.line]));$('subtotal').textContent=subtotal()}
  field.querySelector('.wrapBox').hidden=!entry.gift;
  field.querySelector('.lid span').textContent=entry.lid.trim()||'Recipient name'
 });
