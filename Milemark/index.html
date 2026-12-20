@@ -37,8 +37,8 @@ footer{background:#243d33;color:#fdf9ef;padding:15px 24px;display:flex;flex-wrap
 <div class="workspace">
 <aside class="left" aria-label="Design setup"><div class="sidebar-tabs" aria-label="Design setup sections"><button data-sidebar="style">Templates</button><button data-sidebar="details">Details</button><button data-sidebar="wood">Wood</button></div>
 <section class="section" data-panel="style"><h2 class="startTitle">Start with a template or design your own</h2><button id="blankStart" data-preset="blank">＋ Design your own</button><button class="ultralink" id="storyStart">Tell Your Story</button><div class="toggle" id="types"><button id="classic">Classic</button><button id="ultra">Ultra &amp; timed</button></div><div id="presets"></div></section>
-<section class="section hide" data-panel="wood"><h2>Wood &amp; dimensions</h2><div class="material-grid"><button class="material" data-wood="birch"><span class="wood-sample birch"></span><b>Baltic birch</b><small>Essential · 3 mm plywood</small></button><button class="material" data-wood="alder"><span class="wood-sample alder"></span><b>Red alder</b><small>Classic</small></button><button class="material" data-wood="cherry"><span class="wood-sample cherry"></span><b>Cherry</b><small>Heritage</small></button></div><div class="field"><span class="field-label">Orientation · 5 × 7 inches</span><div class="toggle"><button data-orient="landscape">▱ Landscape</button><button data-orient="portrait">▯ Portrait</button></div></div><div class="field"><label for="border">Engraved frame</label><select id="border"><option value="double">Double line</option><option value="single">Single line</option><option value="corners">Corner accents</option><option value="none">No border</option></select></div></section>
-<section class="section" data-panel="details"><h2>Personalize your plaque</h2><div class="field"><label for="headline">Plaque heading</label><input id="headline" data-detail="headline" maxlength="100"></div><div class="field"><label for="name">Runner's name</label><input id="name" data-detail="name" maxlength="100"></div><div class="field"><label for="race">Race / event</label><input id="race" data-detail="race" maxlength="120"></div><div class="pair"><div class="field"><label for="date">Date</label><input id="date" data-detail="date" maxlength="60"></div><div class="field"><label for="distance">Distance</label><input id="distance" data-detail="distance" maxlength="40"></div></div><div class="pair"><div class="field"><label for="time">Finish time</label><input id="time" data-detail="time" maxlength="40"></div><div class="field"><label for="location">Location</label><input id="location" data-detail="location" maxlength="80"></div></div><div class="field"><label for="message">Personal message</label><textarea id="message" data-detail="message" maxlength="240"></textarea></div><div class="field story"><label for="story">Tell Your Story</label><span class="subtext">What will you remember about this race?</span><textarea id="story" rows="4" data-detail="story" maxlength="150" placeholder="One broken pole. A thunderstorm on the ridge. Still finished."></textarea><small id="storyStatus"></small><button id="tell">Apply story layout</button><small>Replaces the layout with your race details and story. Undo restores your previous layout.</small></div><details id="stats"><summary>Ultra stats &amp; pace</summary><div class="field"><label for="gain">Elevation gain (include units)</label><input id="gain" data-detail="gain" placeholder="12,430 ft" maxlength="32"></div><div class="field"><label for="laps">Completed laps</label><input id="laps" data-detail="laps" placeholder="24" inputmode="numeric" maxlength="8"></div><div class="field"><label for="pace">Average pace</label><input id="pace" data-detail="pace" placeholder="16:35 /mi" maxlength="32"></div><button id="calc">Calculate pace</button><p class="footnote" id="paceHint" role="status">Use distance with mi or km and elapsed time as H:MM:SS. Hours may exceed 24.</p><p class="footnote">Ultra layouts show these stats together. Recalculate pace after changing your time or distance.</p></details><div class="detail-add"><div class="field"><label for="detailSelect">Add a race detail</label><select id="detailSelect"><option value="headline">Heading</option><option value="name">Runner name</option><option value="race">Race / event</option><option value="date">Date</option><option value="distance">Distance</option><option value="time">Finish time</option><option value="location">Location</option><option value="gain">Elevation gain</option><option value="laps">Laps</option><option value="pace">Average pace</option><option value="story">Story</option><option value="message">Personal message</option></select></div><button id="addDetail" title="Add the selected linked race detail">＋ Add</button></div><p class="footnote">Select any element on the plaque to customize its appearance.</p></section>
+<section class="section hide" data-panel="wood"><h2>Wood &amp; dimensions</h2><div class="material-grid"><button class="material" data-wood="birch"><span class="wood-sample birch"></span><b>Baltic birch</b><small>Essential · 3 mm plywood</small></button><button class="material" data-wood="alder"><span class="wood-sample alder"></span><b>Red alder</b><small>Classic</small></button><button class="material" data-wood="cherry"><span class="wood-sample cherry"></span><b>Cherry</b><small>Heritage</small></button></div><div class="field"><span class="field-label">Orientation · 5 × 7 inches</span><div class="toggle"><button data-orient="landscape">▱ Landscape</button><button data-orient="portrait">▯ Portrait</button></div></div></section>
+<section class="section" data-panel="details"><h2>Personalize your plaque</h2><div class="field"><label for="headline">Plaque heading</label><input id="headline" data-detail="headline" maxlength="100"></div><div class="field"><label for="name">Runner's name</label><input id="name" data-detail="name" maxlength="100"></div><div class="field"><label for="race">Race / event</label><input id="race" data-detail="race" maxlength="120"></div><div class="pair"><div class="field"><label for="date">Date</label><input id="date" data-detail="date" maxlength="60"></div><div class="field"><label for="distance">Distance</label><input id="distance" data-detail="distance" maxlength="40"></div></div><div class="pair"><div class="field"><label for="time">Finish time</label><input id="time" data-detail="time" maxlength="40"></div><div class="field"><label for="location">Location</label><input id="location" data-detail="location" maxlength="80"></div></div><div class="field"><label for="message">Personal message</label><textarea id="message" data-detail="message" rows="3" maxlength="240" placeholder="Tell your story or add a dedication"></textarea></div><details id="stats"><summary>More race details</summary><div class="pair"><div class="field"><label for="gain">Elevation gain</label><input id="gain" data-detail="gain" placeholder="12,430 ft" maxlength="32"></div><div class="field"><label for="laps">Laps</label><input id="laps" data-detail="laps" inputmode="numeric" maxlength="8"></div></div><div class="field"><label for="pace">Average pace</label><input id="pace" data-detail="pace" placeholder="16:35 /mi" maxlength="32"></div><button id="calc">Calculate pace</button><p class="footnote" id="paceHint" role="status">Use mi or km and H:MM:SS. Hours can exceed 24.</p></details></section>
 
 </aside>
 <main><div class="main-heading"><div><h2>Your plaque</h2><small id="stageSubtitle">Red alder · 7 × 5 in</small></div><div class="view-actions"><button id="guidesBtn" aria-pressed="true" title="Toggle safe-area guide">Guides</button><button id="previewBtn" aria-pressed="false" title="View engraving artwork without the wood">Artwork only</button></div></div>
@@ -7757,7 +7757,7 @@ route:{name:'Route',svg:'<circle cx="14" cy="84" r="8"/><circle cx="83" cy="14" 
 // Finish flag artwork uses actual cut-outs rather than white overlays.
 ART.finish.svg='<path fill-rule="evenodd" d="M12 7h5v92h-5zM17 9h78v53H17zM22 14v14h17V14zM56 14v14h17V14zM39 28v14h17V28zM73 28v14h17V28zM22 42v15h17V42zM56 42v15h17V42z"/>';
 let state, selected=null, undoStack=[], redoStack=[], lastKey='', lastEdit=0, guides=true, artOnly=false, drag=null, toastTimer, previousFocus=null;
-const defaults=()=>({version:1,preset:'marathon',wood:'alder',orientation:'landscape',border:'double',details:{...DEF},items:[]});
+const defaults=()=>({version:1,preset:'marathon',wood:'alder',orientation:'landscape',details:{...DEF},items:[]});
 const dims=()=>state.orientation==='portrait'?{w:500,h:700}:{w:700,h:500};
 const clone=o=>JSON.parse(JSON.stringify(o));
 function remember(key=''){let t=Date.now();if(!key||key!==lastKey||t-lastEdit>800){undoStack.push(JSON.stringify(state));if(undoStack.length>60)undoStack.shift()}lastEdit=t;lastKey=key;redoStack=[]}
@@ -7771,9 +7771,16 @@ function tItem(role,y,size,font='Modern',letter=0){return{id:uid(),type:'text',r
 function aItem(art,x,y,size){return{id:uid(),type:'art',art,x,y,size,rotation:0}}
 function lineItem(x,y,size=56){return{id:uid(),type:'line',x,y,size,thickness:2,rotation:0}}
 function applyPreset(p,changeDetails=true){
+ const wasBlank=state.preset==='blank';
+ if(wasBlank&&p!=='blank'&&changeDetails)for(const [k,v] of Object.entries(DEF))if(!state.details[k])state.details[k]=v;
+ buildPreset(p,changeDetails);
+ if(p!=='blank')ensureExtras()
+}
+function buildPreset(p,changeDetails=true){
  if(p==='story'){
- state.preset='story';state.border='double';
- state.items=[aItem('mountains',50,14,69),tItem('headline',26,26,'Bold athletic',1),tItem('name',36,40,'Classic serif'),tItem('race',45,22),tItem('date',51,16),tItem('location',56,15),{...tItem('distance',63,24,'Bold athletic'),x:30,width:36},{...tItem('time',63,24,'Bold athletic'),x:70,width:36},lineItem(50,69,56),tItem('story',81,22,'Elegant italic')];return
+ if(changeDetails&&state.details.message===DEF.message)state.details.message='';
+ state.preset='story';
+ state.items=[aItem('mountains',50,14,69),tItem('headline',26,26,'Bold athletic',1),tItem('name',36,40,'Classic serif'),tItem('race',45,22),tItem('date',51,16),tItem('location',56,15),{...tItem('distance',63,24,'Bold athletic'),x:30,width:36},{...tItem('time',63,24,'Bold athletic'),x:70,width:36},lineItem(50,69,56),tItem('message',81,22,'Elegant italic')];return
  }
  const prev=ultraById.get(state.preset),u=ultraById.get(p);
  state.preset=p;const d=state.details;let T=[];
@@ -7794,10 +7801,10 @@ function applyPreset(p,changeDetails=true){
  const top=timed||yard?[aItem(u[4],50,14,56),label('headline',25,29),label('distance',36,55)]:
  [aItem(u[4],20,20,68),{...label('distance',20,57),width:42},aItem(u[4],80,20,68),label('headline',34,27)];
  state.items=[...top,label('name',46,40,'Classic serif'),label('race',55,23,'Modern'),label('location',61,16,'Modern'),label('date',66,16,'Modern'),label('time',73,28),stats,lineItem(50,85,60),label('message',90,20,'Elegant italic')];
- state.border=timed?'single':yard?'double':'corners';return
+ return
  }
  if(changeDetails){const map={marathon:['FIRST MARATHON','26.2 MI'],half:['FIRST HALF MARATHON','13.1 MI'],personal:['PERSONAL RECORD','10K'],trail:['TRAIL FINISHER','50K'],finisher:['RACE FINISHER','5K']};if(map[p]){d.headline=map[p][0];d.distance=map[p][1]}}
- if(p==='blank'){state.items=[];state.border='none';return}
+ if(p==='blank'){state.items=[];if(changeDetails)for(const k in d)d[k]='';return}
  let portrait=state.orientation==='portrait';let nameSize=portrait?39:50;
  if(p==='marathon'||p==='half'){
   T=[aItem('runner',50,15,portrait?73:68),tItem('headline',29,34,'Bold athletic',2),tItem('name',42,nameSize,'Classic serif'),tItem('race',53,25,'Modern'),tItem('date',60,19,'Modern',.6),tItem('location',66,17,'Modern',.5),lineItem(50,71,62),{...tItem('distance',80,28,'Bold athletic'),x:34,width:36},{...tItem('time',80,30,'Bold athletic'),x:66,width:36},tItem('message',90,22,'Elegant italic')];
@@ -7808,32 +7815,53 @@ function applyPreset(p,changeDetails=true){
  }else{
   T=[aItem('medal',50,15,66),tItem('headline',29,33,'Bold athletic',2),tItem('name',42,nameSize,'Classic serif'),tItem('race',54,25,'Modern'),lineItem(50,61,60),{...tItem('distance',69,28,'Bold athletic'),x:34,width:36},{...tItem('time',69,29,'Bold athletic'),x:66,width:36},tItem('date',79,19,'Modern'),tItem('location',85,17,'Modern'),tItem('message',92,21,'Elegant italic')];
  }
- state.items=T;state.border=p==='trail'?'corners':'double';
+ state.items=T;
+}
+function ensureExtras(){
+ if(state.details.gain||state.details.laps||state.details.pace)ensureField('gain')
+}
+function ensureField(k){
+ const stats=['gain','laps','pace'].includes(k);
+ if(state.items.some(i=>i.role===k||(stats&&i.stats)))return;
+ const positions={headline:12,name:24,race:35,date:44,location:51,distance:60,time:69,message:89};
+ if(stats){
+ const layout=state.items.filter(i=>i.role!=='message');
+ const bottom=Math.max(0,...layout.map(i=>i.y));
+ if(bottom>74){
+ const factor=73/bottom;
+ for(const i of layout){
+ i.y=round(6+(i.y-6)*factor);
+ if(i.type!=='line')i.size=Math.max(8,round(i.size*factor))
+ }
+ }
+ const msg=state.items.find(i=>i.role==='message');if(msg)msg.y=90;
+ state.items.push({...tItem(null,80,18),stats:true});return
+ }
+ state.items.push(tItem(k,positions[k]||50,k==='name'?38:k==='message'?21:22,k==='message'?'Elegant italic':k==='name'?'Classic serif':'Modern'))
 }
 function itemText(item){if(item.stats){const {gain,laps,pace}=state.details;return [laps&&laps+' LAPS',gain&&'GAIN '+gain,pace&&'PACE '+pace].filter(Boolean).join('  ·  ')}return item.role?state.details[item.role]||'':item.text||''}
 const faces={'Classic serif':['Regular serif','Classic serif'],'Elegant italic':['Elegant italic','Heavy italic'],Modern:['Modern','Bold athletic'],'Bold athletic':['Modern','Bold athletic'],Monospace:['Monospace','Heavy mono']};
+function messageHeight(item){return item.y<=84?.19:Math.max(.038,Math.min(.085,(95-item.y)*.018))}
 function storyLines(item,d){
  const limit=d.w===700?48:36,rows=[];
- for(const word of itemText(item).trim().split(/\s+/)){
- if(!rows.length||rows.at(-1).length+word.length+1>limit)rows.push(word);else rows[rows.length-1]+=' '+word
+ for(const paragraph of itemText(item).split('\n')){
+ let row='';
+ for(const word of paragraph.trim().split(/\s+/)){
+ if(row&&row.length+word.length+1>limit){rows.push(row);row=word}
+ else row+=(row?' ':'')+word;
+ }
+ rows.push(row)
  }
  return rows
 }
 function fontLayout(item,d){
- const f=FONTS[faces[item.font][item.bold?1:0]], em=f.em, spacing=num(item.spacing)*em/Math.max(1,item.size), lines=item.role==='story'?storyLines(item,d):itemText(item).split('\n'), baseScale=item.size/em, layouts=[];let maxW=0, missing=new Set();
+ const f=FONTS[faces[item.font][item.bold?1:0]], em=f.em, spacing=num(item.spacing)*em/Math.max(1,item.size), lines=item.role==='message'?storyLines(item,d):itemText(item).split('\n'), baseScale=item.size/em, layouts=[];let maxW=0, missing=new Set();
  for(const line of lines){let x=0,minX=0,maxX=0, minY=0,maxY=0, gs=[];for(const ch of line){let g=f.glyphs[ch];if(!g){missing.add(ch);g=f.glyphs['?']}if(g[1]){gs.push({x,g});const b=g[2];if(b){minX=Math.min(minX,x+b[0]);maxX=Math.max(maxX,x+b[2]);minY=Math.min(minY,b[1]);maxY=Math.max(maxY,b[3])}}x+=g[0]+spacing}const w=Math.max(maxX,x-spacing,0)-minX;maxW=Math.max(maxW,w*baseScale);layouts.push({gs,w,minX,minY,maxY})}
- const fit=Math.min(1,d.w*item.width/100/Math.max(1,maxW),item.role==='story'?d.h*.20/(lines.length*item.size*1.2):1);
+ const fit=Math.min(1,d.w*item.width/100/Math.max(1,maxW),item.role==='message'?d.h*messageHeight(item)/(lines.length*item.size*1.2):1);
  const scale=baseScale*fit;let paths='',step=item.size*1.2*fit;
  let top=Infinity,bottom=-Infinity;layouts.forEach((l,i)=>{top=Math.min(top,i*step-l.maxY*scale);bottom=Math.max(bottom,i*step-l.minY*scale)});const cy=(top+bottom)/2||0;
  for(let i=0;i<layouts.length;i++){const l=layouts[i];let shift=item.align==='left'?0:item.align==='right'?-l.w*scale:-l.w*scale/2;shift-=l.minX*scale;for(const {x,g} of l.gs){paths+='<path d="'+g[1]+'" transform="translate('+round(shift+x*scale)+' '+round(i*step-cy)+') scale('+scale+' '+(-scale)+')"/>'}}
  return{paths,missing:[...missing]};
-}
-function frameSVG(d){
- const {w,h}=d;const ring=(m,th)=>'<path fill-rule="evenodd" d="M'+m+' '+m+'H'+(w-m)+'V'+(h-m)+'H'+m+'ZM'+(m+th)+' '+(m+th)+'V'+(h-m-th)+'H'+(w-m-th)+'V'+(m+th)+'Z"/>';
- if(state.border==='double')return ring(16,2)+ring(24,1.4);
- if(state.border==='single')return ring(19,2);
- if(state.border==='corners'){let pairs=[[20,20,0],[w-20,20,90],[w-20,h-20,180],[20,h-20,270]];return pairs.map(([x,y,r])=>'<path transform="translate('+x+' '+y+') rotate('+r+')" d="M0 0h46v2H2v44H0Z"/>').join('')}
- return '';
 }
 function objectMarkup(item,d,interactive=false){
  let paths='',missing=[];const x=d.w*item.x/100,y=d.h*item.y/100;
@@ -7843,7 +7871,7 @@ function objectMarkup(item,d,interactive=false){
  if(item.type==='image'){let w=item.size,h=w*item.ih/item.iw,s=w/item.iw;paths='<path d="'+item.path+'" transform="translate('+(-w/2)+' '+(-h/2)+') scale('+s+')"/>'}
  return {markup:'<g '+(interactive?'class="design-object" data-item="'+item.id+'" tabindex="0" aria-label="'+esc(labelFor(item))+'" role="button"':'')+' transform="translate('+round(x)+' '+round(y)+') rotate('+item.rotation+')">'+paths+'</g>',missing};
 }
-function labelFor(i){if(i.stats)return 'Ultra stats';return i.type==='text'?(itemText(i).trim()||'(Empty text)'):i.type==='art'?ART[i.art]?.name||'Art':i.type==='line'?'Divider':i.name||'Imported image'}
+function labelFor(i){if(i.stats)return 'Race details';return i.type==='text'?(itemText(i).trim()||'(Empty text)'):i.type==='art'?ART[i.art]?.name||'Art':i.type==='line'?'Divider':i.name||'Imported image'}
 function current(){return state.items.find(x=>x.id===selected)}
 const boardScale=()=>state.wood==='alder'?.8:1;
 const boardTransform=d=>state.wood==='alder'?'translate('+d.w/10+' '+d.h/10+') scale(0.8)':'scale(1)';
@@ -7855,11 +7883,11 @@ function renderCanvas(){
  if(window.innerWidth<900)availableH=window.innerWidth<620?510:500;
  plaque.style.width=Math.min(availableW,availableH*d.w/d.h,760)+'px';
  $('artwork').setAttribute('fill',artOnly?'#000':state.wood==='cherry'?'#472814':'#58361d');
- let missing=new Set();let content=frameSVG(d);state.items.forEach(i=>{let out=objectMarkup(i,d,true);content+=out.markup;out.missing.forEach(ch=>missing.add(ch))});$('artwork').innerHTML=content;
+ let missing=new Set();let content='';state.items.forEach(i=>{let out=objectMarkup(i,d,true);content+=out.markup;out.missing.forEach(ch=>missing.add(ch))});$('artwork').innerHTML=content;
  for(const id of ['artwork','overlays'])$(id).setAttribute('transform',boardTransform(d));
  const alder=state.wood==='alder';
- let overlay='';if(guides)overlay='<rect x="25" y="25" width="'+(d.w-50)+'" height="'+(d.h-50)+'" fill="none" stroke="#336d6c" stroke-width="1.1" stroke-dasharray="5 6" opacity=".65"/>';
- if(alder&&guides){const x=(600===d.w-100?-25:0),y=d.h===700?-25:0;overlay='<rect x="'+x+'" y="'+y+'" width="'+(d.w-2*x)+'" height="'+(d.h-2*y)+'" fill="none" stroke="#215c55" stroke-width="1.6" stroke-dasharray="6 5"/>'}
+ let overlay='';if(guides)overlay='<rect x="25" y="25" width="'+(d.w-50)+'" height="'+(d.h-50)+'" fill="none" stroke="#ffff00" stroke-width="3" stroke-dasharray="10 5" vector-effect="non-scaling-stroke"/>';
+ if(alder&&guides){const x=(600===d.w-100?-25:0),y=d.h===700?-25:0;overlay='<rect x="'+x+'" y="'+y+'" width="'+(d.w-2*x)+'" height="'+(d.h-2*y)+'" fill="none" stroke="#ffff00" stroke-width="3" stroke-dasharray="10 5" vector-effect="non-scaling-stroke"/>'}
  let overflow=0, edge=0;for(const g of $('artwork').querySelectorAll('.design-object')){let b;try{b=g.getBBox()}catch(e){continue}if(!b.width&&!b.height)continue;const item=state.items.find(x=>x.id===g.dataset.item), r=item.rotation*Math.PI/180, cx=d.w*item.x/100,cy=d.h*item.y/100;let points=[[b.x,b.y],[b.x+b.width,b.y],[b.x,b.y+b.height],[b.x+b.width,b.y+b.height]].map(([x,y])=>[cx+x*Math.cos(r)-y*Math.sin(r),cy+x*Math.sin(r)+y*Math.cos(r)]);
  if(points.some(([x,y])=>x<(alder&&d.w===700?-25:0)||y<(alder&&d.h===700?-25:0)||x>d.w+(alder&&d.w===700?25:0)||y>d.h+(alder&&d.h===700?25:0)))overflow++;else if(!alder&&points.some(([x,y])=>x<25||y<25||x>d.w-25||y>d.h-25))edge++;
  if(item.id===selected){overlay+='<g transform="'+g.getAttribute('transform')+'"><rect x="'+(b.x-5)+'" y="'+(b.y-5)+'" width="'+Math.max(10,b.width+10)+'" height="'+Math.max(10,b.height+10)+'" rx="1" fill="none" stroke="#2f746f" stroke-width="1.7"/>'+[[b.x-5,b.y-5],[b.x+b.width+5,b.y-5],[b.x-5,b.y+b.height+5],[b.x+b.width+5,b.y+b.height+5]].map(([x,y],k)=>{let u=d.w/canvas.getBoundingClientRect().width/boardScale();return '<g class="handle" data-corner="'+k+'" style="cursor:'+((k===0||k===3)?'nwse':'nesw')+'-resize"><circle cx="'+x+'" cy="'+y+'" r="'+(5*u)+'" fill="white" stroke="#285c48" stroke-width="'+(1.8*u)+'"/><rect x="'+(x-11*u)+'" y="'+(y-11*u)+'" width="'+22*u+'" height="'+22*u+'" fill="transparent"/></g>'}).join('')+'</g>'}
@@ -7872,18 +7900,14 @@ function renderLayers(){let list=$('layers');list.innerHTML=state.items.length?[
 function field(label,prop,value,type='text',extra=''){return '<div class="field"><label for="i-'+prop+'">'+label+'</label><input id="i-'+prop+'" data-prop="'+prop+'" type="'+type+'" value="'+esc(value)+'" '+extra+'></div>'}
 function renderInspector(){let i=current(),box=$('inspector');if(!i){box.innerHTML='<div class="empty">Select an element on the plaque or in the layers list to change its size, position, lettering or rotation.</div>';return}
  let html='<div class="inspector-title"><strong>'+esc(i.type==='text'?'Text':labelFor(i))+'</strong><span class="subtext">'+(i.role?'Race detail':'Custom')+'</span></div>';
- if(i.stats)html+='<p class="footnote">Edit Ultra stats &amp; pace in Details. Typing here converts this line to custom text.</p>';if(i.type==='text'){html+='<button class="weight" data-action="bold" aria-pressed="'+i.bold+'">Bold '+(i.bold?'✓':'')+'</button>'+'<div class="field"><label for="i-text">Text content</label><textarea id="i-text" data-prop="text" maxlength="300">'+esc(itemText(i))+'</textarea></div><div class="field"><label for="i-font">Lettering style</label><select id="i-font" data-prop="font">'+Object.keys(faces).map(f=>'<option '+(f===i.font?'selected':'')+'>'+f+'</option>').join('')+'</select></div><div class="pair">'+field('Size (hundredths in)','size',i.size,'number','min="8" max="150" step="1"')+field('Letter spacing','spacing',i.spacing,'number','min="-3" max="12" step=".5"')+'</div>'+field('Maximum width (%)','width',i.width,'number','min="10" max="100" step="1"')+'<div class="field"><label for="i-align">Alignment</label><select id="i-align" data-prop="align">'+['left','center','right'].map(a=>'<option '+(a===i.align?'selected':'')+'>'+a+'</option>').join('')+'</select></div>';
+ if(i.stats)html+='<p class="footnote">Edit More race details in Details. Typing here converts this line to custom text.</p>';if(i.type==='text'){html+='<button class="weight" data-action="bold" aria-pressed="'+i.bold+'">Bold '+(i.bold?'✓':'')+'</button>'+'<div class="field"><label for="i-text">Text content</label><textarea id="i-text" data-prop="text" maxlength="300">'+esc(itemText(i))+'</textarea></div><div class="field"><label for="i-font">Lettering style</label><select id="i-font" data-prop="font">'+Object.keys(faces).map(f=>'<option '+(f===i.font?'selected':'')+'>'+f+'</option>').join('')+'</select></div><div class="pair">'+field('Size (hundredths in)','size',i.size,'number','min="8" max="150" step="1"')+field('Letter spacing','spacing',i.spacing,'number','min="-3" max="12" step=".5"')+'</div>'+field('Maximum width (%)','width',i.width,'number','min="10" max="100" step="1"')+'<div class="field"><label for="i-align">Alignment</label><select id="i-align" data-prop="align">'+['left','center','right'].map(a=>'<option '+(a===i.align?'selected':'')+'>'+a+'</option>').join('')+'</select></div>';
  }else if(i.type==='line'){html+='<div class="pair">'+field('Length (%)','size',i.size,'number','min="5" max="100" step="1"')+field('Thickness','thickness',i.thickness,'number','min="1" max="15" step=".5"')+'</div>'}
  else{html+=field('Size (hundredths in)','size',i.size,'number','min="10" max="600" step="1"')}
  html+='<div class="pair">'+field('X position (%)','x',round(i.x),'number','min="0" max="100" step=".5"')+field('Y position (%)','y',round(i.y),'number','min="0" max="100" step=".5"')+'</div>'+field('Rotation (°)','rotation',i.rotation,'number','min="-180" max="180" step="1"')+'<div class="inspector-actions"><button data-action="center">Center</button><button data-action="duplicate">Duplicate</button><button data-action="delete" class="danger">Delete</button></div><div class="inspector-actions"><button data-action="back">Move backward</button><button data-action="forward">Move forward</button></div>';
  box.innerHTML=html;
 }
 function update(full=false){renderCanvas();
- const hasStory=state.items.some(i=>i.role==='story');
- $('storyStatus').textContent=state.details.story.length+' / 150 · '+(hasStory?'On plaque':'Apply the layout to engrave this story');
- $('tell').hidden=hasStory;
- $('tell').nextElementSibling.hidden=hasStory;
- renderLayers();if(full){if($('presets').dataset.active!==state.preset){showGroup(ultraById.has(state.preset));$('stats').open=ultraById.has(state.preset);$('presets').dataset.active=state.preset;}qs('[data-detail]').forEach(el=>el.value=state.details[el.dataset.detail]||'');qs('[data-wood]').forEach(el=>{el.classList.toggle('active',el.dataset.wood===state.wood);el.setAttribute('aria-pressed',el.dataset.wood===state.wood)});qs('[data-orient]').forEach(el=>{el.classList.toggle('active',el.dataset.orient===state.orientation);el.setAttribute('aria-pressed',el.dataset.orient===state.orientation)});qs('[data-preset]').forEach(el=>{el.classList.toggle('active',el.dataset.preset===state.preset);el.setAttribute('aria-pressed',el.dataset.preset===state.preset)});$('border').value=state.border;renderInspector()}$('undo').disabled=!undoStack.length;$('redo').disabled=!redoStack.length;$('guidesBtn').setAttribute('aria-pressed',guides);$('guidesBtn').classList.toggle('primary',guides);$('previewBtn').setAttribute('aria-pressed',artOnly);$('previewBtn').classList.toggle('primary',artOnly)}
+ renderLayers();if(full){if($('presets').dataset.active!==state.preset){showGroup(ultraById.has(state.preset));$('presets').dataset.active=state.preset;}qs('[data-detail]').forEach(el=>el.value=state.details[el.dataset.detail]||'');qs('[data-wood]').forEach(el=>{el.classList.toggle('active',el.dataset.wood===state.wood);el.setAttribute('aria-pressed',el.dataset.wood===state.wood)});qs('[data-orient]').forEach(el=>{el.classList.toggle('active',el.dataset.orient===state.orientation);el.setAttribute('aria-pressed',el.dataset.orient===state.orientation)});qs('[data-preset]').forEach(el=>{el.classList.toggle('active',el.dataset.preset===state.preset);el.setAttribute('aria-pressed',el.dataset.preset===state.preset)});renderInspector()}$('undo').disabled=!undoStack.length;$('redo').disabled=!redoStack.length;$('guidesBtn').setAttribute('aria-pressed',guides);$('guidesBtn').classList.toggle('primary',guides);$('previewBtn').setAttribute('aria-pressed',artOnly);$('previewBtn').classList.toggle('primary',artOnly)}
 function selectItem(id){selected=id;renderCanvas();renderLayers();renderInspector()}
 function addItem(i){mutate(()=>{state.items.push(i);selected=i.id},'',true)}
 function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),3300)}
@@ -7901,7 +7925,7 @@ $('calc').onclick=()=>{
  const sec=t&&(+t[1]*3600 + +t[2]*60 + +t[3]);
  if(!m||!(+m[1]>0)||!sec){$('paceHint').textContent='Enter a distance like 100 MI or 50K and a time like 27:38:15.';return}
  const n=Math.round(sec/Number(m[1])),pace=Math.floor(n/60)+':'+String(n%60).padStart(2,'0')+' /'+(/^k/i.test(m[2])?'km':'mi');
- mutate(()=>d.pace=pace,'',true);$('paceHint').textContent='Average elapsed pace is '+pace+'. Recalculate after edits.';
+ mutate(()=>{d.pace=pace;ensureField("pace")},'',true);$('paceHint').textContent='Average elapsed pace is '+pace+'. Recalculate after edits.';
 };
 $('arts').innerHTML=Object.entries(ART).map(([id,a])=>'<button class="art-btn" data-art="'+id+'" title="Add '+esc(a.name)+'"><svg viewBox="0 0 105 100" aria-hidden="true">'+a.svg+'</svg><span>'+esc(a.name)+'</span></button>').join('');
 qs('[data-wood]').forEach(b=>b.insertAdjacentHTML('beforeend','<strong>'+money(catalog[b.dataset.wood].price)+'</strong>'));
@@ -7912,34 +7936,40 @@ function courseLayer(raw){
 function skippedImages(p){return p.items.some(raw=>raw?.type==='image'&&!courseLayer(raw))}
 function validateProject(p){
  if(!p||p.version!==1||!Array.isArray(p.items)||p.items.length>180)throw new Error('This is not a supported MyRaceAward.com project.');
- const s=defaults();s.demoLaps=p.demoLaps===true;s.wood=['alder','birch','cherry'].includes(p.wood)?p.wood:'birch';s.orientation=p.orientation==='portrait'?'portrait':'landscape';s.border=['double','single','none','corners'].includes(p.border)?p.border:'double';s.preset=p.preset==='story'||PRESETS.some(x=>x[0]===p.preset)?p.preset:'blank';
+ const s=defaults();s.demoLaps=p.demoLaps===true;s.wood=['alder','birch','cherry'].includes(p.wood)?p.wood:'birch';s.orientation=p.orientation==='portrait'?'portrait':'landscape';s.preset=p.preset==='story'||PRESETS.some(x=>x[0]===p.preset)?p.preset:'blank';
  Object.keys(DEF).forEach(k=>s.details[k]=String(p.details?.[k]??'').slice(0,300));
  for(const raw of p.items){if(!raw||!['text','art','line','image'].includes(raw.type))continue;const i={id:uid(),type:raw.type,x:clamp(num(raw.x,50),0,100),y:clamp(num(raw.y,50),0,100),rotation:clamp(num(raw.rotation),-180,180),size:clamp(num(raw.size,40),1,600)};
  if(i.type==='text'){i.stats=raw.stats===true;i.role=Object.hasOwn(DEF,raw.role)?raw.role:null;i.text=String(raw.text??'').slice(0,300);i.font=Object.hasOwn(faces,raw.font)?raw.font:'Modern';i.bold=typeof raw.bold==='boolean'?raw.bold:['Classic serif','Bold athletic'].includes(i.font);i.spacing=clamp(num(raw.spacing),-3,12);i.width=clamp(num(raw.width,88),10,100);i.align=['center','left','right'].includes(raw.align)?raw.align:'center';i.size=clamp(i.size,8,150)}
  if(i.type==='art'){if(!Object.hasOwn(ART,raw.art))continue;i.art=raw.art}
  if(i.type==='line'){i.size=clamp(i.size,5,100);i.thickness=clamp(num(raw.thickness,2),1,15)}
  if(i.type==='image'){if(!courseLayer(raw))continue;i.path=raw.path;i.iw=clamp(num(raw.iw,100),1,600);i.ih=clamp(num(raw.ih,100),1,600);i.name=String(raw.name||'Imported image').slice(0,100)}
- s.items.push(i)}return s;
+ s.items.push(i)}
+ const legacy=s.items.find(i=>i.role==='story');
+ if(legacy){
+ if(s.items.some(i=>i.role==='message')){legacy.role=null;legacy.text=s.details.story}
+ else{legacy.role='message';s.details.message=s.details.story}
+ }
+ return s;
 }
 try{let raw=autoSave&&localStorage.getItem(draftKey);if(raw){const draft=JSON.parse(raw);state=validateProject(draft);if(draft.wood==='maple')toast('Previous material discontinued. Review your design on Baltic birch.');else if(skippedImages(draft))toast('Draft restored without uploaded images.')}}catch(e){}if(!state){state=defaults();applyPreset('marathon',false)}
 function showSidebar(panel){qs('[data-sidebar]').forEach(b=>{b.classList.toggle('active',b.dataset.sidebar===panel);b.setAttribute('aria-pressed',b.dataset.sidebar===panel)});qs('[data-panel]').forEach(x=>x.classList.toggle('hide',x.dataset.panel!==panel));document.querySelector('.left').scrollTop=0}
 showSidebar('style');
 $('blankStart').onclick=()=>{mutate(()=>{applyPreset('blank');selected=null},'',true);showSidebar('wood');$('addText').focus();toast('Blank plaque ready. Add text, artwork or a course.')};
-function startStory(){mutate(()=>{applyPreset('story');selected=null},'',true);showSidebar('details');$('story').focus()}
-$('storyStart').onclick=startStory;$('tell').onclick=startStory;
+function startStory(){mutate(()=>{applyPreset('story');selected=null},'',true);showSidebar('details');$('message').focus();$('message').select()}
+$('storyStart').onclick=startStory;
 qs('[data-sidebar]').forEach(b=>b.onclick=()=>showSidebar(b.dataset.sidebar));
 $('presets').addEventListener('click',e=>{let b=e.target.closest('[data-preset]');if(b){mutate(()=>{applyPreset(b.dataset.preset);selected=null},'',true);showSidebar('details')}});
-qs('[data-detail]').forEach(el=>el.addEventListener('input',()=>{let k=el.dataset.detail;mutate(()=>{state.details[k]=el.value;if(k==='laps')state.demoLaps=false;if(['time','distance'].includes(k))$('paceHint').textContent='Recalculate pace after changes.'},'detail:'+k);if(current()?.role===k&&$('i-text'))$('i-text').value=el.value}));
+qs('[data-detail]').forEach(el=>el.addEventListener('input',()=>{let k=el.dataset.detail;mutate(()=>{state.details[k]=el.value;if(el.value.trim())ensureField(k);if(k==='laps')state.demoLaps=false;if(['time','distance'].includes(k))$('paceHint').textContent='Recalculate pace after changes.'},'detail:'+k);if((current()?.role===k||current()?.stats)&&$('i-text'))$('i-text').value=itemText(current())}));
 qs('[data-wood]').forEach(b=>b.onclick=()=>mutate(()=>state.wood=b.dataset.wood,'',true));
 qs('[data-orient]').forEach(b=>b.onclick=()=>mutate(()=>state.orientation=b.dataset.orient,'',true));
-$('border').onchange=()=>mutate(()=>state.border=$('border').value,'',true);
+
 $('layers').onclick=e=>{let b=e.target.closest('[data-layer]');if(b)selectItem(b.dataset.layer)};
 $('inspector').addEventListener('input',e=>{const i=current(),el=e.target,p=el.dataset.prop;if(!p||!i)return;let val=el.value;if(el.type==='number'){if(val==='')return;val=clamp(num(val),num(el.min,-10000),num(el.max,10000))}mutate(()=>{if(p==='text'&&i.stats){i.stats=false;i.text=val}else if(p==='text'&&i.role){state.details[i.role]=val;if(i.role==='laps')state.demoLaps=false;$(i.role).value=val}else{i[p]=val}},'i:'+i.id+':'+p)});
 $('inspector').addEventListener('change',e=>{if(e.target.type==='number'&&current())e.target.value=round(current()[e.target.dataset.prop])});
 $('inspector').addEventListener('click',e=>{let b=e.target.closest('[data-action]'),i=current();if(!b||!i)return;mutate(()=>{let idx=state.items.indexOf(i);switch(b.dataset.action){case'bold':i.bold=!i.bold;break;case'center':i.x=50;break;case'duplicate':{let c=clone(i);c.id=uid();if(c.role||c.stats){c.stats=false;c.text=itemText(i);c.role=null}c.x=clamp(c.x+3,0,100);c.y=clamp(c.y+4,0,100);state.items.push(c);selected=c.id;break}case'delete':state.items.splice(idx,1);selected=null;break;case'back':if(idx>0)[state.items[idx-1],state.items[idx]]=[state.items[idx],state.items[idx-1]];break;case'forward':if(idx<state.items.length-1)[state.items[idx+1],state.items[idx]]=[state.items[idx],state.items[idx+1]];break}},'',true)});
 $('arts').onclick=e=>{let b=e.target.closest('[data-art]');if(b)addItem(aItem(b.dataset.art,50,50,88))};
 $('addText').onclick=()=>addItem({...tItem(null,50,30,'Modern'),text:'Your text here'});
-$('addDetail').onclick=()=>addItem(tItem($('detailSelect').value,50,26,'Modern'));
+
 $('addLine').onclick=()=>addItem(lineItem(50,50,50));
 $('addArt').onclick=()=>{$('stockArtSection').scrollIntoView({behavior:'smooth',block:'nearest'});$('arts').querySelector('button').focus()};
 $('restorePreset').onclick=()=>mutate(()=>{applyPreset(state.preset,false);selected=null},'',true);
@@ -8013,7 +8043,7 @@ $('cancelSave').onclick=()=>$('saveBox').close();
 $('saveForm').onsubmit=e=>{e.preventDefault();let name=cleanName('saveName');if(!name)return;projectName=name;download(new Blob([JSON.stringify(state,null,2)],{type:'application/octet-stream'}),name+'.myraceaward');$('saveBox').close()};
 $('openProject').onclick=()=>$('projectFile').click();
 $('projectFile').onchange=async e=>{let f=e.target.files[0];e.target.value='';if(!f)return;try{if(f.size>20000000)throw Error('Project file is too large.');let source=JSON.parse(await f.text()),p=validateProject(source);mutate(()=>{state=p;selected=null},'',true);projectName=f.name.replace(/\.(json|myraceaward)$/i,'');showSidebar('details');toast(source.wood==='maple'?'Previous material discontinued. Review your design on Baltic birch.':skippedImages(source)?'Project opened without uploaded images. Review before saving.':'Project opened.')}catch(err){toast('Could not open this file. Choose a valid MyRaceAward project.')}};
-function exportSVG(mockup=false){let d=dims(),ink=mockup?(state.wood==='cherry'?'#472814':'#58361d'):'#000000';return '<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="'+(d.w/100)+'in" height="'+(d.h/100)+'in" viewBox="0 0 '+d.w+' '+d.h+'"><title>'+esc(state.details.name||'Race plaque')+' - MyRaceAward.com</title>'+(mockup?'<image href="'+WOODS[state.wood]+'" width="'+d.w+'" height="'+d.h+'"/>':'')+'<g transform="'+boardTransform(d)+'" fill="'+ink+'">'+frameSVG(d)+state.items.map(i=>objectMarkup(i,d).markup).join('')+'</g></svg>'}
+function exportSVG(mockup=false){let d=dims(),ink=mockup?(state.wood==='cherry'?'#472814':'#58361d'):'#000000';return '<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="'+(d.w/100)+'in" height="'+(d.h/100)+'in" viewBox="0 0 '+d.w+' '+d.h+'"><title>'+esc(state.details.name||'Race plaque')+' - MyRaceAward.com</title>'+(mockup?'<image href="'+WOODS[state.wood]+'" width="'+d.w+'" height="'+d.h+'"/>':'')+'<g transform="'+boardTransform(d)+'" fill="'+ink+'">'+state.items.map(i=>objectMarkup(i,d).markup).join('')+'</g></svg>'}
 function openModal(){previousFocus=document.activeElement;let d=dims();$('exportDetails').textContent='Your '+(d.w/100)+' × '+(d.h/100)+'-inch '+state.wood+' plaque. '+($('notice').classList.contains('warn')?$('notice').textContent:'Artwork is within the safe area.');$('exportModal').classList.add('open');$('exportName').value=projectName||filename();$('exportName').setCustomValidity('');$('exportName').select()}
 function closeModal(){if(!$('exportModal').classList.contains('open'))return;$('exportModal').classList.remove('open');previousFocus?.focus()}
 $('exportOpen').onclick=openModal;$('closeExport').onclick=closeModal;$('exportModal').onclick=e=>{if(e.target===$('exportModal'))closeModal()};
@@ -8148,7 +8178,7 @@ $('gpxFile').onchange=async e=>{
  }
  if(layout){
  state.items=[tItem('headline',12,24,'Bold athletic'),tItem('name',21,36,'Classic serif'),tItem('race',28,19),...items,
- {...tItem('distance',78,24,'Bold athletic'),width:38,x:30},{...tItem('time',78,24,'Bold athletic'),width:38,x:70},tItem('date',85,17),tItem('location',91,16)];
+ {...tItem('distance',78,24,'Bold athletic'),width:38,x:30},{...tItem('time',78,24,'Bold athletic'),width:38,x:70},tItem('date',84,16),tItem('location',89,15),tItem('message',93,17,'Elegant italic')];ensureExtras();
  }else state.items.push(...items);
  selected=items[0].id;
  },'',true);dialog.close()
