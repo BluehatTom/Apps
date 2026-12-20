@@ -1,0 +1,1441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Laser Parts Studio · Innov810</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBhcmlhLWhpZGRlbj0idHJ1ZSI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTEiIGZpbGw9IiMwODY3NWEiLz48ZyBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiPjxwYXRoIGQ9Ik04IDI2IDIwIDMyIDMyIDI2TTggMjIgMjAgMjggMzIgMjIgMjYgMTlNOCAyMiAxNCAxOSIvPjxwYXRoIGQ9Ik0xNyA1djZsMyAzIDMtM1Y1Ii8+PC9nPjxwYXRoIGQ9Ik0yMCAxMyAyMS40IDE3LjYgMjYgMTkgMjEuNCAyMC40IDIwIDI1IDE4LjYgMjAuNCAxNCAxOSAxOC42IDE3LjZaIiBmaWxsPSIjZmZlMjk5Ii8+PC9zdmc+" type="image/svg+xml">
+<style>.brand,.back3d{text-decoration:none;color:inherit}.back3d{color:var(--teal);font-weight:600;white-space:nowrap}.back3d:hover{text-decoration:underline}
+*{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#d3dbd9 transparent}
+[hidden]{display:none!important}
+:root{--teal:#07695c;--deep:#00594d;--wash:#e5f4ef;--line:#dce4e2;--muted:#64736f;--ink:#192c29;--screen:#f5f8f7;--panel:clamp(310px,23vw,354px);--inspector:clamp(260px,20.5vw,314px);font:14px/1.45 "Segoe UI Variable Text","Segoe UI",Arial,sans-serif;color:var(--ink);background:white;font-synthesis:none}
+body{margin:0;height:100vh;height:100dvh;display:grid;grid-template-rows:71px minmax(0,1fr) 36px;min-height:520px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;background:transparent;color:#354843;font-weight:600;padding:9px 12px;border-radius:8px;line-height:1.25;font-size:13px;transition:background .13s,color .13s}
+button:hover{background:#f0f5f3;color:#143932}button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid #eda94c;outline-offset:2px}
+i[data-i]{display:inline-grid;place-items:center;flex:none;width:18px;height:18px;color:inherit}
+i svg{display:block;width:100%;height:100%;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;fill:none}
+a{color:var(--teal);text-underline-offset:3px}h2,h3,p{margin:0}h2{font-size:15px;letter-spacing:-.28px;font-weight:650;line-height:1.45}
+h3{font-size:12px;font-weight:600;color:#475b57}p{font-size:12px;line-height:1.55;color:var(--muted);margin-top:9px}small{font-size:12px;color:var(--muted)}
+.row,.brand,header,.name-group,.undo,.actions,.split,.pager,.tabs,.float,.summary,.keys,footer,.dialog-head,.bottomBar{display:flex;align-items:center}
+.row,.dialog-head,.bottomBar{justify-content:space-between;gap:8px}
+button.icon{width:33px;height:33px;flex:none;padding:6px}button.clean{padding:9px}
+button.border{border:1px solid #d6dfdc;background:#fff}button.border:hover{border-color:#acbeb8;background:#f6faf8}button.wide{width:100%;margin-top:12px}
+button.link{font-size:12px;color:var(--teal);font-weight:600;padding:3px;gap:4px}button.link i{height:15px;width:15px}
+header{background:white;border-bottom:1px solid var(--line);padding:0 20px;gap:16px;position:relative;z-index:5}
+.brand{font-weight:710;letter-spacing:-.7px;font-size:19px;line-height:1.08;gap:11px;white-space:nowrap}
+.brand small{display:block;font-size:11px;letter-spacing:.07px;font-weight:500;margin-top:5px}
+.brand>svg{width:38px;height:38px}
+.name-group{border-left:1px solid var(--line);margin-left:6px;padding-left:17px;min-width:0}
+#rename{max-width:22vw;min-width:45px;padding-inline:7px}
+#title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+#rename i{width:14px;height:14px;color:var(--muted)}
+#saved{font-size:11.5px;color:var(--muted);white-space:nowrap;margin-left:5px}
+.undo{gap:2px}.actions{margin-left:auto;gap:8px}.actions button{white-space:nowrap}
+.split{background:var(--teal);border-radius:9px;position:relative;box-shadow:0 2px 3px #10362f10;margin-left:4px}
+.split>button{height:39px;color:white;border-radius:9px 0 0 9px;padding-inline:15px}
+.split>#menuBtn{border-radius:0 9px 9px 0;padding-inline:9px;border-left:1px solid #ffffff49}
+.split>button:hover,.primary:hover{background:var(--deep);color:white}
+.primary{color:white;background:var(--teal)}
+#menu{display:grid;gap:2px;position:absolute;top:47px;right:0;padding:7px;width:210px;border-radius:11px;box-shadow:0 10px 40px #183b3224;background:white;border:1px solid var(--line)}
+#menu button{justify-content:flex-start;font-size:13px;gap:10px}
+main{display:grid;min-height:0;grid-template-columns:var(--panel) minmax(0,1fr) var(--inspector);position:relative}
+aside{background:white;min-height:0;display:flex;flex-direction:column;min-width:0}
+.left{border-right:1px solid var(--line)}.right{border-left:1px solid var(--line)}
+.tabs{gap:4px;border-bottom:1px solid var(--line);padding:0 15px}
+.tabs button{flex:1;font-size:13px;padding:16px 3px;gap:6px;border-radius:0;color:#677773;border-bottom:2px solid transparent}
+.tabs i{width:16px;height:16px}.tabs button[aria-pressed=true]{border-color:var(--teal);color:var(--teal)}
+.scroll{overflow:auto;flex:1;min-height:0}
+.pane section,.right section{border-bottom:1px solid var(--line);padding:19px 0;margin:0 20px}
+.pane section:last-child,.right section:last-child{border:0}
+.types,.motifs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:13px}
+.types button,.motifs button{flex-direction:column;gap:7px;text-align:center;padding:9px 2px 10px;border-radius:9px;border:1px solid #dbe2df;font-size:11.7px;line-height:1.3;min-width:0}
+.types button span{display:block;width:65px;max-width:96%;height:42px}.types svg,.designs svg{width:100%;height:100%}
+.types button[aria-pressed=true],.motifs button[aria-pressed=true],.designs button[aria-pressed=true]{border-color:var(--teal);box-shadow:inset 0 0 0 .5px var(--teal);background:#edf8f4;color:#00574c}
+.seg{background:#edf2f0;padding:3px;display:flex;border-radius:8px;gap:2px}
+.seg button{flex:1;font-size:12px;color:var(--muted);padding:6px}
+.seg [aria-pressed=true]{background:white;color:#1d3d36;box-shadow:0 1px 4px #173c3026;border-radius:6px}
+.seg.full{margin-top:11px}.mini{padding:2px}.mini button{padding:4px 7px;font-size:11px;min-width:31px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
+.three{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:9px}
+label{display:block;min-width:0;position:relative;margin-top:13px;font-weight:550;font-size:12.5px;color:#425550}
+input,select{display:block;margin:6px 0 0;width:100%;min-width:0;height:36px;border:1px solid #d3ddda;background:#fff;border-radius:7px;padding:6px 10px;font-size:14px;font-weight:500;color:#21362f;font-variant-numeric:tabular-nums}
+input:focus,select:focus{border-color:var(--teal)}input[type=number]{appearance:textfield;-moz-appearance:textfield;padding-right:28px}
+input::-webkit-inner-spin-button{appearance:none}label[data-suffix]:after{content:attr(data-suffix);font-size:11px;color:#75837f;position:absolute;right:8px;bottom:10px;pointer-events:none;font-weight:400}
+input[aria-invalid=true]{border-color:#ac3f28}
+.toggle{cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-size:13px;gap:6px}
+input[type=checkbox]{appearance:none;width:32px;height:19px;padding:2px;border:none;margin:0;background:#cdd7d4;border-radius:20px;transition:background .1s;cursor:pointer}
+input[type=checkbox]::after{content:"";display:block;width:15px;height:15px;border-radius:50%;background:white;box-shadow:0 1px 2px #183b3240;transition:transform .15s}
+input[type=checkbox]:checked{background:var(--teal)}input[type=checkbox]:checked:after{transform:translateX(13px)}
+.readout{display:flex;gap:6px;align-items:center;margin-top:12px;color:#557069;font-size:12px}
+.readout i{width:15px;height:15px}.stockLink{border-top:1px solid var(--line);background:#fbfcfc;border-radius:0;gap:11px;text-align:left;padding:17px 20px;flex:none;justify-content:flex-start}
+.stockLink>i:first-child{width:34px;height:34px;padding:7px;background:#f4e7d2;border-radius:8px;color:#86531f}
+.stockLink span{min-width:0;display:grid;gap:4px}.stockLink b,.stockLink small{text-overflow:ellipsis;overflow:hidden;white-space:nowrap}.stockLink small{font-size:11.5px;font-weight:400}.stockLink>i:last-child{margin-left:auto;color:#70847e}
+#artwork h3{margin-top:16px}.motifs{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:7px}
+.motifs i{width:28px;height:28px}.motifs i svg{stroke-width:1.3}.calc{margin-top:10px}
+#stage{min-width:0;min-height:0;background-color:var(--screen);isolation:isolate;position:relative;overflow:hidden;background-image:radial-gradient(#bbccc764 .85px,transparent 1px);background-size:20px 20px}
+#stage canvas,#measure,#plan{width:100%;height:100%;position:absolute;inset:0;display:block}
+#stage canvas,#plan{touch-action:none;cursor:grab}#stage canvas:active,#plan:active{cursor:grabbing}
+#measure{pointer-events:none}
+#shadow{position:absolute;left:50%;transform:translate(-50%,-50%);background:#4b3523;filter:blur(20px);pointer-events:none;border-radius:50%}
+.float{background:#fff;padding:4px;border:1px solid #dbe4e1;border-radius:11px;box-shadow:0 3px 10px #143f360c,0 1px 3px #173e3405;gap:2px}
+.float button{padding:9px 13px;font-size:12.5px;color:#50605e}
+.float button[aria-pressed=true]{background:var(--wash);color:var(--deep)}
+.float button.icon{padding:6px}.modes{position:absolute;top:20px;left:50%;transform:translateX(-50%);white-space:nowrap}
+#maximize{position:absolute;right:18px;top:22px;width:37px;height:37px;border-radius:9px;padding:8px}
+.bottomBar{position:absolute;bottom:19px;left:18px;right:18px;pointer-events:none}
+.bottomBar>*{pointer-events:auto}.bottomBar label{margin:0;display:flex;align-items:center;gap:9px;font-size:12px;font-weight:550;padding:0 8px 0 11px;border-left:1px solid #dce3e0}
+input[type=range]{cursor:pointer;accent-color:var(--teal);width:82px;margin:0;height:14px;border:none;padding:0}
+.zoom{margin-left:auto}.zoom #zoom{padding:7px 3px;min-width:42px;font-size:12px;font-variant-numeric:tabular-nums}
+#layoutTools{font-size:12px}#sheetSize{padding:0 8px;color:var(--muted)}
+#plan svg,#mini svg{display:block;width:100%;height:100%;overflow:visible}
+#plan [data-part]{cursor:pointer}#plan [data-part]:hover .panelFill{fill:#e1efe8}
+#invalid{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);padding:27px 26px;background:#fff;box-shadow:0 3px 20px #233f391c;border-radius:14px;border:1px solid var(--line);width:min(90%,355px);z-index:2}
+#invalid i{color:#bd5c22;margin-bottom:10px}#invalid p{font-size:14px;margin-bottom:14px}
+body.expanded main{grid-template-columns:minmax(0,1fr)}body.expanded aside{display:none}
+.pager{font-size:11.5px;gap:4px;font-weight:550;color:var(--muted)}
+.pager .icon{width:22px;height:23px;padding:2px}.pager i{width:15px;height:15px}
+#mini{width:100%;height:clamp(136px,22vh,235px);margin-top:13px;padding:10px;background:#f1f5f4;border:1px solid #e0e7e4;border-radius:9px;overflow:hidden}
+#mini:hover{background:#e8efeb}
+.summary{margin-top:9px;color:var(--muted);font-size:11.5px}
+#coverage{color:var(--teal);font-weight:600}#count{display:inline-block;font-size:11px;padding:1px 6px;border-radius:5px;background:#edf2f1;margin-left:4px;vertical-align:2px}
+#length{font-size:11.5px}
+#partList{display:grid;gap:1px;margin:11px -8px 0}
+.partRow{display:flex;align-items:center;gap:1px;border-radius:7px}
+.partRow:hover{background:#f5f8f7}.partRow.active{background:#e7f4ef}
+.partRow button:hover{background:transparent}
+.partRow .part{flex:1;min-width:0;text-align:left;justify-content:start;font-weight:600;gap:11px;padding:7px 8px;font-size:12.6px}
+.part span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.part small{display:block;margin-top:3px;font-size:11.25px;font-weight:400}
+.part svg{width:33px;height:32px;flex:none}
+.partRow .icon{color:#748781;width:30px}.partRow .icon:hover{color:var(--teal)}
+.partRow .icon i{width:16px;height:16px}
+.legend{padding:13px 20px 17px;border-top:1px solid var(--line)}
+.legend .icon{width:20px;height:20px;padding:1px;color:var(--muted)}
+.legend i{width:15px;height:15px}.legend h3{font-size:13px;letter-spacing:-.1px;color:var(--ink)}
+.keys{justify-content:space-between;margin-top:10px;font-size:12px;color:#49605b}
+.keys span{display:flex;align-items:center;gap:6px}.keys span:before{content:"";width:9px;height:9px;border-radius:3px;background:#e34945}
+.keys span:nth-child(2):before{background:#3a71df}.keys span:nth-child(3):before{background:#242929}
+footer{font-size:11.75px;padding:0 19px;border-top:1px solid var(--line);color:var(--muted);gap:16px}
+footer button{font-size:12px;padding:5px 0;gap:6px}footer i{width:15px;height:15px}footer #status{color:#126b50}
+#status.warn,#warnings p{color:#9a511c}#statusText,.version{border-left:1px solid var(--line);padding-left:16px}
+.spacer{flex:1}
+dialog{width:min(480px,94vw);max-height:90dvh;border:none;color:inherit;padding:24px;border-radius:16px;box-shadow:0 15px 90px #152e2a30}
+dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
+.dialog-head{margin-bottom:17px}.dialog-head h2{font-size:20px;font-weight:700;letter-spacing:-.55px}
+#modalBody h3{font-size:14px;margin:17px 0 6px;color:var(--ink)}
+#modalBody p,#modalBody li{font-size:13.5px;line-height:1.55;margin-top:8px;color:#485c57}
+#modalBody ol{padding-left:18px}
+#modalBody .primary{margin-top:17px;padding-block:12px}
+.designs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.designs button{flex-direction:column;background:#f3f7f6;padding:12px;gap:5px}
+.designs button:hover{background:var(--wash)}.designs span{width:112px;height:74px}
+.fileRow{display:flex;align-items:center;border-bottom:1px solid var(--line)}
+.fileRow button:first-child{flex:1;display:grid;justify-content:stretch;text-align:left;gap:4px;min-width:0;overflow-wrap:anywhere}
+.fileRow small{font-weight:400}.danger{color:#ab442e}
+#toast{max-width:90vw;position:fixed;z-index:10;bottom:56px;left:50%;transform:translateX(-50%);background:#173b34;color:white;padding:12px 18px;border-radius:10px;box-shadow:0 5px 22px #0e302120;font-size:13px}
+@media(min-width:1500px){.pane section,.right section{padding-block:22px}.partRow .part{padding-block:10px}}
+@media(max-height:790px) and (min-width:981px){body{grid-template-rows:61px minmax(0,1fr) 33px}.pane section,.right section{padding-block:13px}.tabs button{padding-block:13px}.stockLink{padding-block:11px}.types button{padding:6px 2px}.types button span{height:36px}label{margin-top:10px}#mini{height:145px}.legend{padding-block:10px}.partRow .part{padding-block:5px}}
+@media(max-width:1150px){:root{--panel:290px;--inspector:237px}.pane section,.right section{margin-inline:15px}header{gap:9px;padding-inline:14px}.actions{gap:4px}.name-group{margin-left:0;padding-left:9px}#saved,#sheetSize{display:none}.bottomBar{left:10px;right:10px}input[type=range]{width:60px}.float button.icon{width:30px}.bottomBar label{gap:6px;padding-inline:6px}.legend{padding-inline:15px}}
+@media(max-width:980px){
+ body{height:auto;display:block;min-height:100vh}header{height:65px;position:sticky;top:0}.actions .clean span,#save span,.undo,.version{display:none}
+ main{grid-template-columns:minmax(280px,36%) minmax(0,1fr);grid-template-rows:minmax(550px,74vh) auto}.right{grid-column:1/-1;border:0;border-top:1px solid var(--line)}
+ #details{display:grid;grid-template-columns:minmax(230px,38%) 1fr;align-items:start}.legend{display:flex;gap:30px;align-items:center}.keys{gap:18px;margin-top:0}
+ #warnings{grid-column:1/-1}footer{min-height:40px}.brand{font-size:16px;gap:7px}#rename{max-width:23vw}
+ #hint{display:none}body.expanded main{grid-template-rows:calc(100dvh - 108px)}
+}
+@media(max-width:720px){
+ header{padding:0 10px;gap:6px;height:58px}.brand{font-size:14px;gap:7px;letter-spacing:-.45px}.brand small{font-size:10px;margin-top:3px}.brand>svg{height:31px;width:31px}
+ .name-group{padding:0;border:0;max-width:89px}#rename{font-size:12px;padding:3px;gap:4px}#title{font-size:12px}
+ .actions{gap:2px}.actions .clean,.actions .border{padding:6px;border:0}.split{margin-left:3px}.split>button{padding:8px;height:33px}.split>#menuBtn{padding:6px}#export span{display:none}
+ main{display:flex;flex-direction:column}#stage{order:-1;height:clamp(370px,58dvh,510px);border-bottom:1px solid var(--line)}.left{border:0}.tabs{position:sticky;top:58px;z-index:2;background:white}#parameters{overflow:visible}
+ .modes{top:12px}.modes button{font-size:12px;padding:8px;gap:5px}#maximize{width:32px;height:32px;right:10px;top:15px}.bottomBar{bottom:10px;gap:4px}.bottomBar label{font-size:11px}.float{padding:3px;gap:0}
+ .zoom #zoom{font-size:11px;min-width:36px}.float button.icon{width:27px;height:28px}.bottomBar label input[type=range]{width:48px}
+ #details{display:block}#mini{height:245px}.pane section,.right section{margin-inline:18px}.types button span{height:54px}
+ .legend{justify-content:space-between;gap:7px}.legend .keys{gap:10px}
+ footer{padding:7px 13px;gap:7px;flex-wrap:wrap}#statusText{display:none}body.expanded #stage{height:calc(100dvh - 100px)}
+}
+@media(max-width:490px){.name-group{display:none}.brand{font-size:15px}}
+@media(max-width:355px){footer{font-size:10px;padding-inline:6px;gap:4px}footer button{font-size:11px}.brand{font-size:0;gap:0}.brand small{display:none}.bottomBar label{font-size:0}.bottomBar label input[type=range]{width:44px}.modes{left:10px;transform:none}}
+
+#plan{padding:85px 6% 80px;display:grid;place-items:center}
+#plan svg{filter:drop-shadow(0 3px 8px #30493f0d)}
+#artwork .row .toggle{margin:0}
+@media(max-width:720px){#plan{padding:63px 6% 56px}}
+</style>
+</head>
+<body>
+<header>
+ <a class="brand" href="Parts_Studio_V6_0.html#home" target="_blank" rel="noopener" title="Easy3DParts home"><svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#08675a"/><g stroke="#fff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M8 26 20 32 32 26M8 22 20 28 32 22 26 19M8 22 14 19"/><path d="M17 5v6l3 3 3-3V5"/></g><path d="M20 13 21.4 17.6 26 19 21.4 20.4 20 25 18.6 20.4 14 19 18.6 17.6Z" fill="#ffe299"/></svg><div>Laser Parts Studio<small>by Innov810</small></div></a>
+ <div class="name-group"><button class="clean" id="rename" title="Rename project"><strong id="title">Keepsake box</strong><i data-i="pen"></i></button><span id="saved">Unsaved</span></div>
+ <div class="undo"><button id="undo" class="icon" title="Undo (Ctrl+Z)" aria-label="Undo"><i data-i="undo"></i></button><button id="redo" class="icon" title="Redo (Ctrl+Y)" aria-label="Redo"><i data-i="redo"></i></button></div>
+ <div class="actions">
+  <button id="new" class="clean" aria-label="New design"><i data-i="plus"></i><span>New</span></button>
+  <button id="projects" class="clean" aria-label="Projects"><i data-i="folder"></i><span>Projects</span></button>
+  <button id="save" class="border" aria-label="Save project"><i data-i="save"></i><span>Save</span></button>
+  <div class="split"><button id="export"><i data-i="download"></i><span>Export SVG</span></button><button id="menuBtn" title="More export options" aria-expanded="false" aria-label="More export options"><i data-i="down"></i></button>
+  <div id="menu" hidden>
+    <button id="sheetExport"><i data-i="sheet"></i>Current sheet SVG</button>
+    <button id="kit"><i data-i="package"></i>Complete kit ZIP</button>
+    <button id="backup"><i data-i="file"></i>Project JSON</button>
+    <button id="instructions"><i data-i="book"></i>Assembly guide</button>
+  </div></div>
+ </div>
+</header>
+<main>
+ <aside class="left">
+  <nav class="tabs" aria-label="Design settings">
+   <button data-tab="design" aria-pressed="true"><i data-i="tools"></i>Design</button>
+   <button data-tab="artwork" aria-pressed="false"><i data-i="sun"></i>Artwork</button>
+   <button data-tab="stock" aria-pressed="false"><i data-i="layers"></i>Stock</button>
+  </nav>
+  <div class="scroll" id="parameters">
+   <div id="design" class="pane">
+    <section id="boxStyles">
+     <div class="row"><h2>Box style</h2><button id="moreDesigns" class="link">All designs<i data-i="right"></i></button></div>
+     <div class="types"><button data-kind="open"><span></span>Open tray</button><button data-kind="lift"><span></span>Lift-off lid</button><button data-kind="slide"><span></span>Sliding lid</button></div>
+    </section>
+    <section id="boxDims">
+     <div class="row"><h2>Dimensions</h2><div class="seg mini" aria-label="Units"><button data-unit="mm">mm</button><button data-unit="in">in</button></div></div>
+     <div class="seg full"><button data-dim="outer">Outside</button><button data-dim="inner">Inside</button></div>
+     <div class="fields three"><label>Width<input data-key="w" type="number" step="any"></label><label>Depth<input data-key="d" type="number" step="any"></label><label>Height<input data-key="h" type="number" step="any"></label></div>
+     <p class="readout"><i data-i="size"></i><span id="sizeInfo"></span></p>
+    </section>
+    <section id="tagSettings" hidden>
+     <div class="row"><h2>Tag or sign</h2><button class="link" data-new>All designs<i data-i="right"></i></button></div>
+     <div class="fields three"><label>Width<input type="number" data-key="tagW" step="any"></label><label>Height<input type="number" data-key="tagH" step="any"></label><label>Radius<input type="number" data-key="tagR" step="any"></label></div>
+     <label class="toggle">5 mm hanging hole<input type="checkbox" data-key="tagHole"></label>
+     <button class="border wide" data-go="artwork">Customize artwork<i data-i="right"></i></button>
+    </section>
+    <section id="gaugeSettings" hidden>
+     <div class="row"><h2>Fit gauge</h2><button class="link" data-new>All designs<i data-i="right"></i></button></div>
+     <p>Cut this sample on scrap from the same sheet. Fit a piece of your stock into each slot to compare clearances.</p>
+     <p>Measure the loose square and its opening with calipers. These two edges use an uncompensated cut.</p>
+     <button class="border wide" data-calc>Calculate kerf<i data-i="right"></i></button>
+    </section>
+    <section id="joints">
+     <div class="row"><h2 id="fitHeading">Finger joints</h2><button class="link" id="fitHelp" title="About kerf and fit"><i data-i="info"></i>Fit guide</button></div>
+     <div class="fields">
+      <label>Thickness<input data-key="t" type="number" step="any"></label>
+      <label class="boxonly">Finger width<input data-key="pitch" type="number" step="any"></label>
+      <label>Kerf<input data-key="kerf" type="number" step="any"></label>
+      <label class="boxonly">Joint clearance<input data-key="fit" type="number" step="any"></label>
+     </div>
+     <p id="pitchInfo"></p>
+    </section>
+    <section id="features">
+     <h2>Box details</h2>
+     <label class="toggle" id="lidSwitch">Finger hole in lid<input type="checkbox" data-key="pull"></label>
+     <label class="toggle">Side handles<input type="checkbox" data-key="handles"></label>
+     <label class="toggle">Divider grid<input type="checkbox" data-key="grid"></label>
+     <div id="dividerSettings" hidden><div class="fields"><label>Columns<input data-key="cols" type="number" min="2" max="8" step="1"></label><label>Rows<input data-key="rows" type="number" min="2" max="8" step="1"></label></div><p id="cellInfo"></p></div>
+     <div class="fields" id="gapField"><label>Lid clearance<input data-key="lidGap" type="number" step="any"></label></div>
+    </section>
+   </div>
+   <div class="pane" id="artwork" hidden>
+    <section id="gaugeArt" hidden><h2>Gauge labels</h2><p>The engraved numbers show each slot’s clearance in millimeters.</p></section>
+    <div id="artControls">
+     <section>
+      <div class="row"><h2>Line engraving</h2><label class="toggle" aria-label="Enable line engraving"><input type="checkbox" aria-label="Enable line engraving" data-key="engrave"></label></div>
+      <label>Panel<select data-key="face" id="face"></select></label>
+      <div id="artChoices">
+       <h3>Line drawing</h3>
+       <div class="motifs"><button data-art="range" title="Mountains"><i data-i="mountain"></i>Peaks</button><button data-art="forest"><i data-i="tree"></i>Forest</button><button data-art="compass"><i data-i="compass"></i>Star</button><button data-art="none"><i data-i="none"></i>None</button></div>
+       <label>Inscription<input type="text" data-key="text" maxlength="42" spellcheck="false" placeholder="Optional text"></label>
+       <label>Maximum artwork width<input type="number" step="any" data-key="artWidth"></label>
+       <p id="artInfo"></p>
+      </div>
+     </section>
+     <section><label class="toggle">Score a border<input type="checkbox" data-key="score"></label><p>All lettering uses vector paths. Check the black engraving lines and blue score lines in Cut layout.</p><button class="border wide" id="inspectArt">Show marked panel<i data-i="right"></i></button></section>
+    </div>
+   </div>
+   <div class="pane" id="stock" hidden>
+    <section><h2>Laser &amp; stock</h2>
+     <label>Machine name<input data-key="laser" type="text" maxlength="44"></label>
+     <label>Material<input type="text" data-key="material" maxlength="48"></label>
+     <div class="fields"><label>Thickness<input data-key="t" type="number" step="any"></label><label>Kerf<input data-key="kerf" type="number" step="any"></label></div>
+     <button class="link calc" data-calc>Calculate kerf<i data-i="right"></i></button>
+    </section>
+    <section><div class="row"><h2>Usable work area</h2><div class="seg mini"><button data-unit="mm">mm</button><button data-unit="in">in</button></div></div>
+     <p>Use the smaller of your stock and the laser’s usable area. Multiple sheets are arranged automatically.</p>
+     <div class="fields"><label>Width<input type="number" data-key="bedW" step="any"></label><label>Depth<input type="number" data-key="bedH" step="any"></label><label>Edge margin<input type="number" data-key="margin" step="any"></label><label>Part spacing<input type="number" data-key="gap" step="any"></label></div>
+     <label class="toggle">Allow 90° rotation<input type="checkbox" data-key="rotate"></label>
+     <p>Turn off rotation to preserve the panel orientation relative to the grain.</p>
+    </section>
+    <section><button class="border wide" id="gauge"><i data-i="ruler"></i>Open fit gauge</button></section>
+   </div>
+  </div>
+  <button id="stockLink" class="stockLink"><i data-i="layers"></i><span><b id="material"></b><small id="stockLabel"></small></span><i data-i="sliders"></i></button>
+ </aside>
+ <section id="stage" aria-label="Project preview">
+  <div id="shadow"></div>
+  <canvas id="model" aria-label="Assembly view. Drag to rotate. Use arrow keys to rotate and Home to reset." tabindex="0"></canvas>
+  <svg id="measure" aria-hidden="true"></svg>
+  <div id="plan" hidden></div>
+  <div class="modes float"><button data-mode="assembly" aria-pressed="true"><i data-i="cube"></i>Assembly</button><button data-mode="layout" aria-pressed="false"><i data-i="layout"></i>Cut layout</button></div>
+  <button class="float icon" id="maximize" title="Expand preview" aria-label="Expand preview"><i data-i="expand"></i></button>
+  <div id="invalid" hidden role="alert"><i data-i="warn"></i><h2>Check your settings</h2><p></p><button class="border" id="revert">Undo last change</button></div>
+  <div class="bottomBar">
+   <div class="float" id="modelTools">
+    <button class="icon" id="dimensions" aria-pressed="true" aria-label="Dimension lines" title="Dimension lines"><i data-i="ruler"></i></button>
+    <button class="icon" id="lidVisibility" aria-pressed="false" aria-label="Hide lid" title="Hide lid"><i data-i="lid"></i></button>
+    <label id="explodeLabel">Explode<input type="range" id="explode" min="0" max="100" value="0" step="1"></label>
+   </div>
+   <div class="float" id="layoutTools" hidden><button id="labels" aria-pressed="true"><i data-i="tag"></i>Labels</button><span id="sheetSize"></span></div>
+   <div class="float zoom"><button class="icon" id="minus" aria-label="Zoom out"><i data-i="minus"></i></button><button class="clean" id="zoom" title="Reset zoom">100%</button><button class="icon" id="plus" aria-label="Zoom in"><i data-i="plus"></i></button><button class="icon" id="reset" title="Fit and reset view" aria-label="Fit and reset view"><i data-i="focus"></i></button></div>
+  </div>
+ </section>
+ <aside class="right">
+  <div class="scroll" id="details">
+   <section id="sheetPanel">
+    <div class="row"><h2>Sheet plan</h2><div class="pager"><button id="prev" aria-label="Previous sheet" class="icon"><i data-i="left"></i></button><span id="sheetCount"></span><button id="next" class="icon" aria-label="Next sheet"><i data-i="right"></i></button></div></div>
+    <button id="mini" title="Inspect cut layout" aria-label="Inspect cut layout"></button>
+    <div class="row summary"><span id="bedSize"></span><span id="coverage"></span></div>
+   </section>
+   <section class="parts">
+    <div class="row"><h2>Parts <span id="count"></span></h2><small id="length"></small></div>
+    <div id="partList"></div>
+   </section>
+   <section id="warnings" hidden></section>
+  </div>
+  <div class="legend">
+   <div class="row"><h3>SVG operations</h3><button id="help" class="icon" title="Setup and safety" aria-label="Setup and safety"><i data-i="info"></i></button></div>
+   <div class="keys"><span>Cut</span><span>Score</span><span>Engrave</span></div>
+  </div>
+ </aside>
+</main>
+<footer><button id="status"><i data-i="check"></i><span></span></button><span id="statusText"></span><span class="spacer"></span><span id="hint">Drag to rotate · Scroll to zoom</span><button id="guide"><i data-i="book"></i>Guide</button><a class="back3d" href="Parts_Studio_V6_0.html#studio" target="_blank" rel="noopener">3D Parts Studio ↗</a><span class="version">v1.0</span></footer>
+<dialog id="modal"><div class="dialog-head"><h2 id="modalTitle"></h2><button id="close" class="icon" aria-label="Close"><i data-i="x"></i></button></div><div id="modalBody"></div></dialog>
+<input type="file" id="load" accept=".json,application/json" hidden>
+<div role="status" id="toast" hidden></div>
+<script>'use strict';
+(function(root){
+ const L=root.Laser={};
+ L.defaults={name:'Keepsake box',kind:'lift',dim:'outer',w:160,d:110,h:74,t:3,kerf:.15,fit:.1,pitch:14,lidGap:.35,handles:false,pull:false,grid:false,cols:3,rows:2,
+  laser:'Custom laser',material:'Birch plywood',bedW:400,bedH:400,margin:5,gap:3,rotate:true,unit:'mm',
+  face:'lid',text:'WANDER',art:'range',artWidth:69,engrave:true,score:false,tagW:82,tagH:42,tagR:6,tagHole:true};
+ L.names={open:'Open tray',lift:'Lift-off lid',slide:'Sliding lid',tag:'Tags & signs',gauge:'Fit gauge'};
+ const round=L.round=x=>Math.round(x*10000)/10000;
+ L.mm=n=>String(Math.round(n*100)/100);
+ const range=(x,a,b,label)=>{if(!Number.isFinite(x)||x<a||x>b)throw Error(label+' must be between '+a+' and '+b+'.');};
+ const check=(cond,msg)=>{if(!cond)throw Error(msg)};
+ const eq=(a,b)=>Math.abs(a-b)<1e-7, same=(a,b)=>eq(a[0],b[0])&&eq(a[1],b[1]);
+ function clean(points){
+  const p=[];
+  for(const v of points)if(!p.length||!same(p[p.length-1],v))p.push(v.map(round));
+  if(same(p[0],p.at(-1)))p.pop();
+  return p.filter((b,i)=>{
+   const a=p[(i+p.length-1)%p.length],c=p[(i+1)%p.length];
+   return Math.abs((b[0]-a[0])*(c[1]-b[1])-(c[0]-b[0])*(b[1]-a[1]))>1e-9;
+  });
+ }
+ L.area=p=>p.reduce((a,[x,y],i)=>{const q=p[(i+1)%p.length];return a+x*q[1]-y*q[0]},0)/2;
+ L.bounds=p=>{
+  let x=Infinity,y=Infinity,X=-Infinity,Y=-Infinity;
+  for(const [a,b] of p){x=Math.min(x,a);y=Math.min(y,b);X=Math.max(X,a);Y=Math.max(Y,b)}
+  return {x,y,w:round(X-x),h:round(Y-y)};
+ };
+ // Positive distances offset a clockwise contour outward in SVG coordinates.
+ L.offset=function(poly,delta){
+  const normals=poly.map(([x,y],i)=>{
+   const [u,v]=poly[(i+1)%poly.length],len=Math.hypot(u-x,v-y);
+   return [(v-y)/len,(x-u)/len];
+  });
+  return poly.map(([x,y],i)=>{
+   const a=normals[(i+poly.length-1)%poly.length],b=normals[i];
+   const k=delta/(1+a[0]*b[0]+a[1]*b[1]);
+   return [round(x+(a[0]+b[0])*k),round(y+(a[1]+b[1])*k)];
+  });
+ };
+ // An edge run specifies a start, end and signed outward depth.
+ function outline(x0,y0,x1,y1,runs={}){
+  const p=[[x0,y0]];
+  function edge(a,b,list,xy){
+   let last=a;
+   for(const [lo,hi,dep] of list||[]){
+    check(lo>last+.001&&hi>lo&&hi<b-.001,'Not enough room for the joint pattern. Increase the panel size or change the finger width.');
+    p.push(xy(lo,0),xy(lo,dep),xy(hi,dep),xy(hi,0));last=hi;
+   }
+   p.push(xy(b,0));
+  }
+  const flip=list=>list?.slice().reverse().map(([a,b,d])=>[-b,-a,d]);
+  edge(x0,x1,runs.top,(x,d)=>[x,y0-d]);
+  edge(y0,y1,runs.right,(y,d)=>[x1+d,y]);
+  edge(-x1,-x0,flip(runs.bottom),(x,d)=>[-x,y1+d]);
+  edge(-y1,-y0,flip(runs.left),(y,d)=>[x0-d,-y]);
+  return clean(p);
+ }
+ function rounded(x,y,w,h,r){
+  if(r===0)return outline(x,y,x+w,y+h);
+  const pts=[];
+  [[x+w-r,y+r],[x+w-r,y+h-r],[x+r,y+h-r],[x+r,y+r]].forEach(([a,b],i)=>{
+   for(let j=0;j<=16;j++){const z=(i-1+j/16)*Math.PI/2;pts.push([a+r*Math.cos(z),b+r*Math.sin(z)])}
+  });
+  return clean(pts);
+ }
+ L.rounded=rounded;
+ // World coordinates are x to the right, y toward the back, z up.
+ const top=(x,y,z,burst=[0,0,1])=>[[x,y,z],[1,0,0],[0,-1,0],[0,0,1],burst];
+ const front=(y,z,burst=[0,-1,0])=>[[0,y,z],[1,0,0],[0,0,-1],[0,-1,0],burst];
+ const side=(x,z,burst=[1,0,0])=>[[x,0,z],[0,1,0],[0,0,-1],[1,0,0],burst];
+ L.dimensions=s=>{
+  const loss=s.kind==='lift'?3*s.t:s.kind==='slide'?4*s.t+s.lidGap:s.t;
+  const adds=[2*s.t,2*s.t,loss];
+  const outer=[s.w,s.d,s.h].map((n,i)=>round(n+(s.dim==='inner'?adds[i]:0)));
+  const inner=outer.map((n,i)=>round(n-adds[i]));
+  return {outer,inner};
+ };
+ function validate(s){
+  check(Object.hasOwn(L.names,s.kind),'Choose a design.');
+  check(['inner','outer'].includes(s.dim)&&['mm','in'].includes(s.unit),'Check the dimension settings.');
+  for(const k of ['handles','pull','grid','rotate','engrave','score','tagHole'])check(typeof s[k]==='boolean','Invalid option in the project.');
+  for(const k of ['name','laser','material','text','face','art'])check(typeof s[k]==='string'&&s[k].length<=90,'Check project text fields.');
+  range(s.t,.5,18,'Thickness in mm');range(s.kerf,0,Math.min(.95,s.t*.6),'Kerf in mm');range(s.fit,0,1,'Joint clearance in mm');
+  range(s.pitch,3,90,'Finger width in mm');range(s.lidGap,.05,3,'Lid clearance in mm');
+  range(s.bedW,40,3000,'Sheet width in mm');range(s.bedH,40,3000,'Sheet depth in mm');
+  range(s.margin,0,100,'Margin in mm');range(s.gap,.5,50,'Spacing in mm');
+  check(2*s.margin+10<Math.min(s.bedW,s.bedH),'Reduce the sheet margin.');
+  range(s.artWidth,3,1800,'Artwork width in mm');
+  for(const k of ['w','d','h','tagW','tagH'])range(s[k],10,2000,'Dimensions in mm');
+  for(const k of ['cols','rows'])check(Number.isInteger(s[k])&&s[k]>=2&&s[k]<=8,'Choose 2 to 8 rows and columns.');
+  range(s.tagR,0,100,'Corner radius in mm');
+ }
+ L.design=function(values){
+  const s={...L.defaults,...values};validate(s);
+  const {t,kerf,fit,pitch,lidGap:c,kind}=s;
+  const m={s,parts:[],notes:[],steps:[],joints:{}},parts=m.parts;
+  function piece(id,label,poly,pose,safe){
+   const b=L.bounds(poly);
+   check(b.w>0&&b.h>0&&L.area(poly)>0,'A part collapsed. Check your dimensions.');
+   const part={id,label,poly,pose,b,safe,holes:[],engrave:[],score:[]};
+   parts.push(part);return part;
+  }
+  function rect(id,label,x,y,w,h,pose,safe){return piece(id,label,outline(x,y,x+w,y+h),pose,safe)}
+  function hole(p,x,y,w,h,r,raw=false){p.holes.push({x,y,w,h,r,raw,poly:rounded(x,y,w,h,r)})}
+  if(kind==='gauge'){
+   const pitch=Math.max(13,t+6),W=pitch*7+36,H=44;
+   const gaps=Array.from({length:7},(_,i)=>round(i*.05));
+   const slots=gaps.map((g,i)=>{const mid=(i+.5)*pitch;return [mid-(t+g)/2,mid+(t+g)/2,-17]});
+   check(t>kerf+.05,'Choose thicker stock or a smaller kerf for the gauge.');
+   const p=piece('gauge','Fit gauge',outline(0,0,W,H,{top:slots}),top(0,H,t));
+   hole(p,W-28,12,20,20,0,true);
+   p.marks=gaps.map((g,i)=>[(i+.5)*pitch,24,g.toFixed(2),2.5]);
+   p.marks.push([pitch*3.5,35,'FIT  MM',3],[W-18,6,'20 MM',2.5]);
+   m.outer=[W,H,t];m.inner=null;
+   m.steps=['The small square uses a 20 mm uncompensated cut. Measure its outside width and the opening in the gauge. Half their difference is the measured kerf.','Enter that kerf and cut a second gauge. Try an offcut of your stock in each slot. The labels give total clearance in mm. Only the box finger joints use the selected joint clearance.'];
+  }else if(kind==='tag'){
+   const W=s.tagW,H=s.tagH,r=s.tagR;
+   check(2*r<=Math.min(W,H),'Reduce the corner radius to half the shorter side or less.');
+   check(r===0||r>=.25,'Use a zero radius for square corners or a radius of at least 0.25 mm.');
+   check(!s.tagHole||(W>25&&H>14),'Allow room for the 5 mm hanging hole or turn it off.');
+   const pad=s.tagHole?14:4,rest=Math.max(4,.32*r+1);
+   const p=piece('tag','Tag',rounded(0,0,W,H,r),top(0,H,t),[Math.max(pad,rest),rest,W-Math.max(pad,rest)-rest,H-2*rest]);
+   if(s.tagHole)hole(p,5,H/2-2.5,5,5,2.5);
+   m.outer=[W,H,t];m.inner=null;
+   m.steps=['Engrave the face and score the border first. Cut the hanging hole before the outside edge.'];
+  }else{
+   const dims=L.dimensions(s),[W,D,H]=m.outer=dims.outer,[iw,id,ih]=m.inner=dims.inner;
+   const slide=kind==='slide',lift=kind==='lift',wall=H-(lift?t:0),fh=wall-(slide?2*t+c:0),rail=Math.max(7,2*t);
+   check(Math.min(iw,id)>Math.max(16,4*t)&&ih>Math.max(9,2*t),'Increase the box dimensions or choose thinner stock. Leave room for three fingers and the lid.');
+   check(!slide||iw>2*rail+Math.max(12,2*c+8),'The sliding lid needs more room between the rails.');
+   check(kind==='open'||c<t,'Lid clearance must be smaller than the stock thickness.');
+   // Paired edges share one set of break points. The base owns the
+   // four bottom corner cubes and the long walls own the upper corners.
+   function joints(name,len,startInset){
+    const min=Math.max(2.5,1.25*t,startInset+fit/2+1.25);
+    let n=Math.max(3,2*Math.round((len/pitch-1)/2)+1);
+    n=Math.min(101,n);
+    while(n>3&&len/n<min)n-=2;
+    check(len/n>=min,'Increase the box size to leave room between fingers.');
+    const step=len/n,tab=[],socket=[];
+    for(let i=1;i<n;i+=2){
+     tab.push([i*step,(i+1)*step,t]);
+     socket.push([i*step-fit/2,(i+1)*step+fit/2,-t]);
+    }
+    m.joints[name]={step:round(step),n};
+    return {tab,socket};
+   }
+   const x=joints('width',W,t),y=joints('depth',D,t),a=joints('front',fh-t,0),b=joints('back',wall-t,0);
+   const shift=(rs,d)=>rs.map(([x,y,t])=>[x+d,y+d,t]);
+   const pad=t+3;
+   piece('bottom','Bottom',outline(0,0,W,D,{top:x.socket,bottom:x.socket,left:y.socket,right:y.socket}),top(0,D,t,[0,0,-1.4]));
+   piece('front','Front',outline(0,0,W,fh-t,{bottom:x.tab,left:a.socket,right:a.socket}),front(0,fh),[pad,3,W-2*pad,fh-t-6]);
+   piece('back','Back',outline(0,0,W,wall-t,{bottom:x.tab,left:b.socket,right:b.socket}),[[W,D,wall],[-1,0,0],[0,0,-1],[0,1,0],[0,1,0]],[pad,3,W-2*pad,wall-t-6]);
+   for(const left of [true,false]){
+    const lead=shift(a.tab,wall-fh),rear=b.tab;
+    const shape=outline(t,0,D-t,wall-t,{bottom:y.tab,left:left?rear:lead,right:left?lead:rear});
+    const pose=left?[[0,D,wall],[0,-1,0],[0,0,-1],[-1,0,0],[-1,0,0]]:side(W,wall);
+    const p=piece(left?'left':'right',left?'Left side':'Right side',shape,pose,[pad,3,D-2*pad,wall-t-6]);
+    if(s.handles){
+     const y0=(slide?3*t+c:0)+Math.max(6,1.6*t),width=Math.min(74,(D-2*pad)*.68);
+     check(width>=26&&wall-t-y0>=21,'Side handles need a deeper or taller box. Increase its size or turn the handles off.');
+     hole(p,(D-width)/2,y0,width,14,7);
+     p.safe=[pad,y0+17,D-2*pad,wall-t-y0-20];
+    }
+   }
+   m.steps.push('Dry-fit the bottom, front and back. Fit the sides into the matching fingers and check both diagonals. Keep the tabs free of debris.');
+   if(lift||slide){
+    const lw=lift?W:iw-2*c,ld=lift?D:D-t-c,lx=lift?0:t+c;
+    const z=lift?H:wall-t-c;
+    const holeD=Math.min(19,iw-2*c-10,id-2*c-10),inset=t+c+5+holeD/2;
+    if(s.pull)check(holeD>=10&&(!slide||lw>2*rail+holeD+4),'The lid is too small for the finger hole. Increase the size or disable it.');
+    const usable=ld-2*pad-(s.pull?holeD+6:0);
+    const lid=rect('lid',slide?'Sliding lid':'Lid',0,0,lw,ld,top(lx,ld,z,slide?[0,-1.8,1.3]:[0,0,2.1]),[pad,pad,lw-2*pad,usable]);
+    if(s.pull)hole(lid,(lw-holeD)/2,ld-inset-holeD/2,holeD,holeD,holeD/2);
+    if(lift){
+     const iw2=iw-2*c,id2=id-2*c;
+     const lip=rect('lip','Lid insert',0,0,iw2,id2,top(t+c,D-t-c,H-t,[0,0,1]));
+     if(s.pull)hole(lip,(iw2-holeD)/2,id2-5-holeD,holeD,holeD,holeD/2);
+     m.steps.push('Center the insert under the lid with a '+L.mm(t+c)+' mm border on all sides. Align any finger holes before gluing the two layers.');
+    }else{
+     const len=id-.4;
+     for(const right of [false,true])for(const upper of [false,true]){
+      const rx=right?W-t-rail:t,rz=upper?wall:wall-2*t-c;
+      rect('guide-'+Number(right)+Number(upper),(right?'Right':'Left')+(upper?' upper rail':' lower rail'),0,0,rail,len,top(rx,D-t-.2,rz,[right?.72:-.72,0,upper?.85:.32]));
+     }
+     m.steps.push('Glue the two lower rails inside the sides with their top edges level with the front wall. Fit any dividers before attaching rails. Center each rail between the end walls.',
+      'Set the upper rails flush with the top rim. Leave a '+L.mm(t+c)+' mm channel between upper and lower rails. Slide the lid in from the front after the glue cures.');
+    }
+   }
+   if(s.grid&&s.handles)m.notes.push('A cross divider may sit behind the side handles. Check finger clearance in the assembly.');
+   if(s.grid){
+    const v=iw-.5,u=id-.5,high=ih-.5;
+    const cellW=(v-(s.cols-1)*t)/s.cols,cellD=(u-(s.rows-1)*t)/s.rows;
+    check(Math.min(cellW,cellD)>Math.max(5,t+fit)&&high>=8,'Use fewer compartments or increase the box size.');
+    const xs=[],ys=[];
+    function slot(arr,n,cell){
+     for(let i=1;i<n;i++){const start=i*cell+(i-1)*t;arr.push([start-fit/2,start+t+fit/2,-high/2-.08])}
+    }
+    slot(xs,s.cols,cellW);slot(ys,s.rows,cellD);
+    for(let i=1;i<s.rows;i++){
+     const q=ys[i-1][0]+fit/2+t+.25;
+     const pose=front(t+q,t+high,[0,0,.26]);pose[0][0]=t+.25;
+     // Front normal points down Y, so use the near face of this strip.
+     pose[0][1]-=t;
+     piece('row-'+i,'Cross divider '+i,outline(0,0,v,high,{top:xs}),pose);
+    }
+    for(let i=1;i<s.cols;i++){
+     const q=xs[i-1][0]+fit/2+t+.25;
+     const pose=side(t+q,t+high,[0,0,.61]);pose[0][1]=t+.25;
+     piece('column-'+i,'Long divider '+i,outline(0,0,u,high,{bottom:ys}),pose);
+    }
+    m.cells=[round(cellW),round(cellD),round(high)];
+    m.steps.splice(1,0,'Interlock cross dividers with slots up and long dividers with slots down. Center the grid on the floor before closing the box.');
+   }
+   if(s.pitch<1.25*t)m.notes.push('The finger spacing was increased to suit the stock thickness.');
+   if(s.fit===0)m.notes.push('Zero clearance can make assembly tight. Try the fit gauge first.');
+  }
+  if(s.kerf===0)m.notes.push('Kerf compensation is off. Check the size in your laser software.');
+  if(s.gap<2*s.kerf)m.notes.push('The spacing is small relative to kerf. Check the scrap between cuts.');
+  for(const p of parts){
+   p.cut=L.offset(p.poly,kerf/2);
+   p.cutBox=L.bounds(p.cut);
+   for(const h of p.holes){
+    const k=h.raw?0:kerf/2;
+    h.cut=rounded(h.x+k,h.y+k,h.w-2*k,h.h-2*k,Math.max(0,h.r-k));
+   }
+  }
+  if(L.decorate)L.decorate(m);
+  return m;
+ };
+})(globalThis);
+</script>
+<script>'use strict';
+(function(L){
+ // Compact geometric stroke alphabet. Every letter is a polyline, never a
+ // reference to a typeface on the computer running the cutter.
+ const glyphs={
+ A:'08 30 68/16 56', B:'08 00 40 51 53 44 04/44 65 67 58 08',C:'61 50 10 01 07 18 58 67',D:'00 40 62 66 48 08 00',
+ E:'60 00 08 68/04 54',F:'60 00 08/04 54',G:'61 50 10 01 07 18 58 67 64 34',H:'00 08/60 68/04 64',I:'10 50/30 38/18 58',
+ J:'10 60 66 48 18 07 06',K:'00 08/60 05/24 68',L:'00 08 68',M:'08 00 34 60 68',N:'08 00 68 60',O:'20 40 62 66 48 28 06 02 20',
+ P:'08 00 50 61 63 54 04',Q:'20 40 62 66 48 28 06 02 20/45 68',R:'08 00 50 61 63 54 04/34 68',S:'61 50 10 01 03 14 54 65 67 58 18 07',
+ T:'00 60/30 38',U:'00 06 28 48 66 60',V:'00 38 60',W:'00 18 34 58 60',X:'00 68/60 08',Y:'00 34 60/34 38',Z:'00 60 08 68',
+ 0:'10 50 61 67 58 18 07 01 10/07 61',1:'02 30 38/08 68',2:'02 01 10 50 61 63 08 68',3:'00 60 34 54 65 67 58 18 07',
+ 4:'58 50 05 65',5:'60 00 04 14 54 65 67 58 08',6:'60 30 03 07 18 58 67 65 54 14 05',7:'00 60 18',
+ 8:'10 50 61 63 54 14 03 01 10/14 05 07 18 58 67 65 54',9:'64 54 14 03 01 10 50 61 65 38 08',
+ '-':'14 54','+':'03 63/30 36','.':'27 37 38 28 27','/':'08 60',"'":'31 22','&':'67 58 18 07 05 42 41 30 20 11 12 68/46 64',
+ ':':'22 32 33 23 22/26 36 37 27 26','!':'30 35/37 38','#':'20 18/50 48/03 63/05 65','?':'01 10 50 61 63 35/37 38',
+ '_':'08 68',',':'37 28','(':'40 22 26 48',')':'20 42 46 28','=':'03 63/05 65','*':'31 37/03 65/05 63'
+ };
+ const codes=Object.fromEntries(Object.entries(glyphs).map(([k,s])=>[k,s.split('/').map(part=>part.split(' ').map(p=>[+p[0],+p[1]]))]));
+ const map=(lines,x,y,k)=>lines.map(line=>line.map(([a,b])=>[L.round(x+a*k),L.round(y+b*k)]));
+ function lettering(text,x,y,h,tracking=3){
+  const s=text.toUpperCase(),step=6+tracking,width=s.length*step-tracking,lines=[];
+  for(let i=0;i<s.length;i++){
+   if(s[i]===' ')continue;
+   if(!Object.hasOwn(codes,s[i]))throw Error('Use A–Z, digits and simple punctuation in the engraving.');
+   lines.push(...map(codes[s[i]],x+(i*step-width/2)*h/8,y-h/2,h/8));
+  }
+  return lines;
+ }
+ const ring=(x,y,r)=>Array.from({length:49},(_,i)=>[x+r*Math.cos(i*Math.PI/24),y+r*Math.sin(i*Math.PI/24)]);
+ function graphic(kind){
+  if(kind==='range'){
+   const p=[[[0,34],[14,22],[23,27],[46,1],[61,19],[71,9],[100,34],[0,34]],
+    [[23,27],[17,34]],[[46,1],[38,20],[44,16],[48,21],[51,12]],[[61,19],[53,28]],
+    [[71,9],[68,19],[73,17],[85,31]],[[28,34],[34,27],[40,32],[50,27],[63,34]],
+    [[13,39],[40,39]],[[44,39],[86,39]],[[25,44],[58,44]],[[62,44],[71,44]],ring(22,11,5)];
+   for(let i=0;i<10;i++){
+    const a=i*Math.PI/5;p.push([7.7,9.6].map(r=>[22+Math.cos(a)*r,11+Math.sin(a)*r]));
+   }
+   return p;
+  }
+  if(kind==='forest'){
+   const trees=[[[0,39],[100,39]]];
+   for(const [x,h] of [[13,20],[31,30],[52,39],[72,26],[89,16]]){
+    trees.push([[x,39],[x,39-h]]);
+    for(let j=0;j<3;j++){
+     const w=h*(.14+.046*j),y=39-h+j*h*.19;
+     trees.push([[x-w,y+h*.32],[x,y],[x+w,y+h*.32]]);
+    }
+   }
+   return trees;
+  }
+  if(kind==='compass')return [ring(24,24,18),ring(24,24,2),...Array.from({length:8},(_,i)=>{
+    const a=i*Math.PI/4;
+    return [[-3,5],[0,i%2?13:24],[3,5]].map(([x,y])=>[24+x*Math.cos(a)-y*Math.sin(a),24+x*Math.sin(a)+y*Math.cos(a)]);
+  })];
+  if(kind==='none')return [];
+  throw Error('Choose a line drawing.');
+ }
+ L.decorate=m=>{
+  const {s,parts}=m;
+  if(s.kind==='gauge'){
+   for(const mark of parts[0].marks)parts[0].engrave.push(...lettering(mark[2],mark[0],mark[1],mark[3],1.5));
+   return;
+  }
+  const allowed=parts.filter(p=>p.safe&&Math.min(p.safe[2],p.safe[3])>=6);
+  const p=allowed.find(p=>p.id===s.face)||allowed.find(p=>p.id==='front')||allowed[0];
+  if(!p){if(s.engrave||s.score)m.notes.push('There is no room for artwork on this part.');return;}
+  m.target=p.id;
+  const [x,y,w,h]=p.safe,cx=x+w/2,cy=y+h/2;
+  if(s.score){
+   const border=L.rounded(x,y,w,h,Math.min(3,h*.2,w*.2));
+   p.score.push([...border,border[0]]);
+  }
+  if(!s.engrave)return;
+  const art=graphic(s.art),text=s.text.trim();
+  if(!text&&!art.length)return;
+  const source=[];
+  if(art.length){
+   const box=L.bounds(art.flat()),k=100/box.w;
+   source.push(...map(art,-50-box.x*k,-box.y*k,k));
+  }
+  if(text){
+   const offset=source.length?L.bounds(source.flat()).h+10:0;
+   const cap=source.length?Math.min(11,8*96/(text.length*11-5)):Math.min(42,8*98/(text.length*10-4));
+   source.push(...lettering(text,0,offset+cap/2,cap,source.length?5:4));
+   m.glyphH=cap;
+  }
+  const b=L.bounds(source.flat()),pad=s.score?3:1;
+  if(w<=2*pad||h<=2*pad){m.notes.push('The panel is too small for this mark.');return;}
+  const k=Math.min(Math.min(s.artWidth,w-2*pad)/Math.max(.01,b.w),(h-2*pad)/Math.max(.01,b.h));
+  m.artActual=L.round(b.w*k);
+  if(m.glyphH*k<1.5)m.notes.push('Engraving letters are under 1.5 mm high. Shorten the text or choose a larger panel.');
+  p.engrave=map(source,cx-(b.x+b.w/2)*k,cy-(b.y+b.h/2)*k,k);
+ };
+})(globalThis.Laser);
+</script>
+<script>'use strict';
+(function(L){
+ const n=L.round,fmt=L.mm;
+ const escape=L.escape=t=>String(t).replace(/[\u0000-\u001f]/g,' ').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+ const overlap=(a,b)=>a.x<b.x+b.w-1e-6&&b.x<a.x+a.w-1e-6&&a.y<b.y+b.h-1e-6&&b.y<a.y+a.h-1e-6;
+ function occupy(free,r){
+  const rest=[];
+  function add(x,y,w,h){if(w>.1&&h>.1)rest.push({x,y,w,h})}
+  for(const a of free){
+   if(!overlap(a,r)){rest.push(a);continue}
+   add(a.x,a.y,r.x-a.x,a.h);
+   add(r.x+r.w,a.y,a.x+a.w-r.x-r.w,a.h);
+   add(a.x,a.y,a.w,r.y-a.y);
+   add(a.x,r.y+r.h,a.w,a.y+a.h-r.y-r.h);
+  }
+  return rest.filter((a,i)=>!rest.some((b,j)=>i!==j&&b.x<=a.x&&b.y<=a.y&&b.x+b.w>=a.x+a.w&&b.y+b.h>=a.y+a.h&&(b.w*b.h>a.w*a.h||j<i)));
+ }
+ // Pack the compensated contours. One virtual trailing gap lets a part
+ // meet the far margin while reserving the full gap between neighbors.
+ function pack(m,rank,mode){
+  const {bedW,bedH,margin,gap,rotate}=m.s;
+  const frame={x:margin,y:margin,w:bedW-2*margin+gap,h:bedH-2*margin+gap};
+  const sheets=[],missing=[];
+  for(const p of [...m.parts].sort((a,b)=>rank(b.cutBox)-rank(a.cutBox))){
+   let best=null;
+   for(let i=0;i<=sheets.length&&!best;i++){
+    const free=sheets[i]?.free||[frame];
+    for(const a of free)for(const turn of rotate?[false,true]:[false]){
+     const b=p.cutBox,w=(turn?b.h:b.w),h=(turn?b.w:b.h);
+     const dx=a.w-w-gap,dy=a.h-h-gap;
+     if(dx< -1e-6||dy< -1e-6)continue;
+     const score=mode===0?Math.min(dx,dy)*100000+Math.max(dx,dy):mode===1?a.w*a.h:(a.y+h)*100000+a.x;
+     if(!best||score<best.score)best={score,i,p,turn,x:a.x,y:a.y,w,h};
+    }
+   }
+   if(!best){missing.push(p);continue}
+   const {i,x,y,w,h}=best;
+   const page=sheets[i]??(sheets[i]={items:[],free:[frame],right:0,bottom:0});
+   page.items.push(best);page.free=occupy(page.free,{x,y,w:w+gap,h:h+gap});
+   page.right=Math.max(page.right,x+w);page.bottom=Math.max(page.bottom,y+h);
+  }
+  const area=sheets.reduce((a,b)=>a+b.right*b.bottom,0);
+  return {sheets,missing,area};
+ }
+ L.point=(item,[u,v])=>{
+  const {x,y,p,turn}=item,b=p.cutBox;
+  return turn?[n(x+b.h-(v-b.y)),n(y+u-b.x)]:[n(x+u-b.x),n(y+v-b.y)];
+ };
+ L.pack=m=>{
+  let best;
+  for(const rank of [b=>b.w*b.h,b=>Math.max(b.w,b.h),b=>b.h])for(const mode of [0,1,2]){
+   const a=pack(m,rank,mode);
+   if(!best||best.sheets.length>a.sheets.length||best.sheets.length===a.sheets.length&&best.area>a.area)best=a;
+  }
+  const {sheets,missing}=best,{bedW,bedH,gap,margin}=m.s;
+  const seen=new Set();
+  for(const sheet of sheets){
+   for(const [i,q] of sheet.items.entries()){
+    if(seen.has(q.p.id)||q.x<margin-.0001||q.y<margin-.0001||q.x+q.w>bedW-margin+.0001||q.y+q.h>bedH-margin+.0001)throw Error('Check sheet bounds before exporting.');
+    for(const b of sheet.items.slice(0,i)){
+     if(overlap({...q,w:q.w+gap-.0001,h:q.h+gap-.0001},{...b,w:b.w+gap-.0001,h:b.h+gap-.0001}))throw Error('Check spacing before exporting.');
+    }
+    seen.add(q.p.id);
+   }
+  }
+  if(seen.size+missing.length!==m.parts.length)throw Error('Missing panel in sheet plan.');
+  m.sheets=sheets;m.missing=missing;
+  if(missing.length)m.notes.unshift(missing.map(p=>p.label).join(', ')+ ' cannot fit. Increase the work area or reduce the design.');
+  m.fill=100*m.parts.reduce((sum,p)=>sum+L.area(p.poly)-p.holes.reduce((a,b)=>a+L.area(b.poly),0),0)/(Math.max(1,sheets.length)*bedW*bedH);
+  m.cutLength=m.parts.reduce((sum,p)=>sum+[p.cut,...p.holes.map(h=>h.cut)].reduce((a,poly)=>a+poly.reduce((len,[x,y],i)=>{
+   const [u,v]=poly[(i+1)%poly.length];return len+Math.hypot(x-u,y-v)
+  },0),0),0);
+  return m;
+ };
+ L.compile=s=>L.pack(L.design(s));
+ L.d=(ps,close=true)=>'M'+ps.map(p=>p.map(n).join(' ')).join('L')+(close?'Z':'');
+ L.colors={engrave:'#000000',score:'#0000ff',inner:'#ff0000',outer:'#ff0000'};
+ L.ops=item=>{
+  const p=item.p,svg=(line,close)=>L.d(line.map(pt=>L.point(item,pt)),close);
+  return {engrave:p.engrave.map(l=>svg(l,false)),score:p.score.map(l=>svg(l,false)),inner:p.holes.map(h=>svg(h.cut,true)),outer:[svg(p.cut,true)]};
+ };
+ function documentSVG(m,items,w,h,name){
+  const lines=['<?xml version="1.0" encoding="UTF-8"?>','<svg xmlns="http://www.w3.org/2000/svg" width="'+n(w)+'mm" height="'+n(h)+'mm" viewBox="0 0 '+n(w)+' '+n(h)+'">',
+   '<title>'+escape(m.s.name)+' · '+escape(name)+'</title>','<desc>Laser Parts Studio 1.0. Units mm. Stock '+n(m.s.t)+' mm. Kerf '+n(m.s.kerf)+' mm already applied. Black line engraving, blue score, red cuts. Confirm operations before cutting.</desc>'];
+  const groups=items.map(it=>[it.p.id,L.ops(it)]);
+  for(const op of Object.keys(L.colors)){
+   const paths=[];
+   for(const [id,ops] of groups)if(ops[op].length)paths.push('<path id="'+op+'-'+id+'" d="'+ops[op].join(' ')+'"/>');
+   if(paths.length)lines.push('<g id="'+op+'" fill="none" stroke="'+L.colors[op]+'" stroke-width="0.1" stroke-linejoin="miter">',...paths,'</g>');
+  }
+  return [...lines,'</svg>',''].join('\n');
+ }
+ L.svg=(m,i)=>{
+  if(m.missing.length||!m.sheets[i])throw Error('Fit all parts before export.');
+  return documentSVG(m,m.sheets[i].items,m.s.bedW,m.s.bedH,'Sheet '+(i+1));
+ };
+ L.partSVG=(m,p)=>documentSVG(m,[{x:1,y:1,p,turn:false}],p.cutBox.w+2,p.cutBox.h+2,p.label);
+ L.filename=s=>s.name.trim().replace(/[^a-zA-Z0-9_-]+/g,'-').replace(/^-+|-+$/g,'').slice(0,56)||'Laser-project';
+ L.project=s=>JSON.stringify({application:'Laser Parts Studio',version:1,settings:s},null,2);
+ L.decode=data=>{
+  if(!data||data.application!=='Laser Parts Studio'||data.version!==1||!data.settings)throw Error('Choose a Laser Parts Studio project JSON.');
+  const s={...L.defaults};
+  for(const k of Object.keys(s))if(Object.hasOwn(data.settings,k)){
+   if(typeof s[k]!==typeof data.settings[k])throw Error('Invalid project value for '+k+'.');
+   s[k]=data.settings[k];
+  }
+  L.compile(s);return s;
+ };
+ L.guide=m=>{
+  const s=m.s;return [
+   'LASER PARTS STUDIO 1.0    /    Innov810','',s.name,'All sizes are in millimeters.',
+   'Design   '+L.names[s.kind],'Stock   '+s.material+' · '+s.t+' mm','Machine   '+s.laser,
+   'Workspace   '+s.bedW+' × '+s.bedH+' mm','Margin   '+s.margin+' mm     Part gap   '+s.gap+' mm',
+   'Outside   '+m.outer.map(fmt).join(' × ')+' mm',...(m.inner?['Inside   '+m.inner.map(fmt).join(' × ')+' mm','Joint clearance   '+s.fit+' mm']:[]),
+   '','BEFORE CUTTING','Use sheets/ for the full set. The individual copies in parts/ are for replacements.',
+   'Check 1:1 scale and confirm the page size in your laser software. Kerf of '+s.kerf+' mm is already compensated on cut paths except the raw gauge square. Leave additional kerf offsets off.',
+   'Assign black to line engraving, blue to scoring, and red to through cuts. Run engraving and scoring first, then inside cuts, then outlines. Verify the actual order on the machine.',
+   'Use only approved materials, exhaust per the manufacturer and attend the entire job. Test the fit on scrap first. There are no speed or power settings in these SVGs.',
+   'MIT laser safety guidance   https://ehs.mit.edu/wp-content/uploads/MITEHS_Laser_Cutter_Guidance.pdf',
+   '','SETUP',...m.steps.map((x,i)=>i+1+'. '+x),'',...m.notes,'',
+   ...m.sheets.flatMap((sh,i)=>['SHEET '+(i+1),...sh.items.map(it=>it.p.label+'   '+fmt(it.p.b.w)+' × '+fmt(it.p.b.h)+(it.turn?'   rotated 90°':'')),''])
+  ].join('\r\n');
+ };
+ // Stored ZIP records keep the tool portable without a compression library.
+ const crc=Uint32Array.from({length:256},(_,i)=>{let a=i;for(let j=0;j<8;j++)a=a&1?0xedb88320^(a>>>1):a>>>1;return a>>>0});
+ L.zip=files=>{
+  const encoder=new TextEncoder(),chunks=[],directory=[];
+  let offset=0,size=0;
+  for(const [path,txt] of Object.entries(files)){
+   const name=encoder.encode(path),bytes=encoder.encode(txt);
+   let sum=-1;for(const b of bytes)sum=(sum>>>8)^crc[(sum^b)&255];sum=(~sum)>>>0;
+   const local=new DataView(new ArrayBuffer(30)),central=new DataView(new ArrayBuffer(46));
+   local.setUint32(0,0x04034b50,true);central.setUint32(0,0x02014b50,true);central.setUint16(4,20,true);
+   for(const [v,j] of [[local,0],[central,2]]){
+    v.setUint16(4+j,20,true);v.setUint16(6+j,2048,true);v.setUint16(12+j,33,true);v.setUint32(14+j,sum,true);
+    v.setUint32(18+j,bytes.length,true);v.setUint32(22+j,bytes.length,true);v.setUint16(26+j,name.length,true);
+   }
+   central.setUint32(42,offset,true);
+   chunks.push(local.buffer,name,bytes);directory.push(central.buffer,name);
+   offset+=30+name.length+bytes.length;size+=46+name.length;
+  }
+  const end=new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true);
+  for(const i of [8,10])end.setUint16(i,directory.length/2,true);
+  end.setUint32(12,size,true);end.setUint32(16,offset,true);
+  return new Blob([...chunks,...directory,end.buffer],{type:'application/zip'});
+ };
+ L.kit=m=>{
+  if(m.missing.length)throw Error('Fit all parts before export.');
+  const files={'project.json':L.project(m.s),'READ-ME.txt':L.guide(m)};
+  m.sheets.forEach((_,i)=>files['sheets/sheet-'+(i+1)+'.svg']=L.svg(m,i));
+  for(const p of m.parts)files['parts/'+p.id+'.svg']=L.partSVG(m,p);
+  return L.zip(files);
+ };
+})(globalThis.Laser);
+</script>
+<script>'use strict';
+(function(L){
+ const {sin,cos,min,max,abs,floor,ceil}=Math;
+ const add=(a,b,t=1)=>a.map((v,i)=>v+t*b[i]);
+ const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+ const canvas=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h});
+ // Birch grain, in the local plane of each sheet. Every panel retains
+ // the same cut contours and line work when the assembly is rotated.
+ let grain;
+ function wood(){
+  if(grain)return grain;
+  const W=1152,H=768,a=grain=canvas(W,H),g=a.getContext('2d'),im=g.createImageData(W,H);
+  let seed=9817;
+  const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+  const rows=Array.from({length:H+201},()=>rand()-.5);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+   const b=y+50+9*sin(x/257+y/76)+2.4*sin(x/126-y/58)+1.2*sin(x/94+y/19);
+   const curve=b*.32+2.4*sin(b/49)+.12*sin(x/35+y/25);
+   const dark=(.5+.5*cos(curve))**7;
+   const v=6*sin(b/32)+5*cos(b/87)+2*cos(b*1.65)-dark*(11+7*sin(x/86+b/20))+8*rows[floor(b)]+10*(rand()-.5)-2;
+   const i=4*(y*W+x);im.data[i]=236+v*.68;im.data[i+1]=194+v;im.data[i+2]=139+v*1.16;im.data[i+3]=255;
+  }
+  g.putImageData(im,0,0);
+  for(let i=0;i<4300;i++){
+   const x=rand()*W,y=rand()*H;
+   g.fillStyle=rand()<.7?'rgba(114,51,12,.13)':'rgba(255,255,242,.31)';
+   g.fillRect(x,y,rand()**3*36+1,rand()*.77+.15);
+  }
+  return a;
+ }
+ function texture(p,index,back=false){
+  const b=p.b,k=Math.min(12,1260/max(b.w,b.h),Math.sqrt(950000/b.w/b.h));
+  const w=ceil(b.w*k),h=ceil(b.h*k),c=canvas(w,h),g=c.getContext('2d',{willReadFrequently:true});
+  const draw=(lines,stroke,width,closed=false)=>{
+   g.strokeStyle=stroke;g.lineWidth=width;g.lineJoin='round';g.lineCap='round';
+   g.beginPath();
+   for(const line of lines){
+    g.moveTo(...line[0]);for(let i=1;i<line.length;i++)g.lineTo(...line[i]);if(closed)g.closePath();
+   }
+   g.stroke();
+  };
+  const tex=wood(),dx=69*(index%4),dy=(index*109)%196;
+  g.drawImage(tex,dx,dy,tex.width-dx,tex.height-dy,0,0,w,h);
+  const wash=g.createLinearGradient(0,0,w*.26,h);
+  wash.addColorStop(0,'rgba(255,253,220,.16)');wash.addColorStop(1,'rgba(122,67,32,.09)');
+  g.fillStyle=wash;g.fillRect(0,0,w,h);
+  g.setTransform(w/b.w,0,0,h/b.h,-b.x*w/b.w,-b.y*h/b.h);
+  const edges=[p.poly,...p.holes.map(q=>q.poly)];
+  draw(edges,'rgba(119,58,17,.18)',max(1.35,4/k),true);
+  draw(edges,'#703c1e',max(.52,1.85/k),true);
+  if(!back){
+   draw(p.score,'#825127',max(.23,1.5/k));
+   const ink=p.id==='gauge'?.23:Math.min(.67,Math.max(.28,b.w/265));
+   draw(p.engrave,'rgba(126,66,22,.35)',ink*1.85);
+   draw(p.engrave,'#452813',ink);
+  }
+  return {data:g.getImageData(0,0,w,h).data,w,h,b};
+ }
+ const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+ // Scan-convert all loops on the same plane together. The parity rule
+ // leaves through holes open. Per-pixel depth handles intersecting views
+ // of the tabs, dividers and the two layers of the lid without WebGL.
+ function plane(frame,o,u,v,loops,tex,light,thickness){
+  const det=u[0]*v[1]-u[1]*v[0];if(abs(det)<1e-6)return;
+  const {w,h,pixels,depth}=frame,edges=[];
+  let low=h,high=0;
+  for(const line of loops){
+   let last;
+   for(let i=0;i<=line.length;i++){
+    const [a,b]=line[i%line.length],x=o[0]+a*u[0]+b*v[0],y=o[1]+a*u[1]+b*v[1];
+    if(i&&abs(last[1]-y)>.00001)edges.push([min(y,last[1]),max(y,last[1]),x,y,(x-last[0])/(y-last[1])]);
+    last=[x,y];low=min(low,y);high=max(high,y);
+   }
+  }
+  const du=v[1]/det,dv=-u[1]/det,dd=u[2]*du+v[2]*dv;
+  const su=tex?tex.w/tex.b.w:0,sv=tex?tex.h/tex.b.h:0;
+  for(let y=max(0,ceil(low-.5));y<min(h,ceil(high-.5));y++){
+   const ay=y+.5,xc=[];
+   for(const e of edges)if(ay>=e[0]&&ay<e[1])xc.push(e[2]+(ay-e[3])*e[4]);
+   xc.sort((a,b)=>a-b);
+   for(let j=0;j+1<xc.length;j+=2){
+    const left=max(0,ceil(xc[j]-.5)),end=min(w,ceil(xc[j+1]-.5));
+    let a=(left+.5-o[0])*du-(ay-o[1])*v[0]/det;
+    let b=(left+.5-o[0])*dv+(ay-o[1])*u[0]/det;
+    let d=o[2]+a*u[2]+b*v[2];
+    for(let x=left,idx=y*w+left;x<end;x++,idx++,a+=du,b+=dv,d+=dd){
+     if(depth[idx]>d+.0001)continue;
+     depth[idx]=d;
+     const pos=4*idx;
+     if(tex){
+      const tx=clamp(floor((a-tex.b.x)*su),0,tex.w-1),ty=clamp(floor((b-tex.b.y)*sv),0,tex.h-1);
+      const k=(ty*tex.w+tx)*4,A=tex.data;
+      pixels[pos]=A[k]*light;pixels[pos+1]=A[k+1]*light;pixels[pos+2]=A[k+2]*light;
+     }else{
+      const z=b/thickness;
+      const f=(z<.08||z>.92?.53:1+cos(z*31)*.105+sin(a*7.8)*.065+sin(a*5.3)*.06)*light;
+      pixels[pos]=127*f;pixels[pos+1]=73*f;pixels[pos+2]=38*f;
+     }
+     pixels[pos+3]=255;
+    }
+   }
+  }
+ }
+ L.viewer=(element,dimensionLayer,shadow)=>{
+  const ctx=element.getContext('2d'),cache=new WeakMap();
+  function paint(m,state){
+   const W=element.clientWidth,H=element.clientHeight;
+   if(W<2||H<2)return;
+   const ratio=state.moving?min(1.2,980/W):min(2.5,Math.sqrt(2500000/(W*H)));
+   const w=element.width=Math.round(W*ratio),h=element.height=Math.round(H*ratio);
+   const im=ctx.createImageData(w,h),depth=new Float32Array(w*h);depth.fill(-1e6);
+   const frame={w,h,pixels:im.data,depth};
+   const a=state.az,e=state.el,t=m.s.t;
+   const right=[cos(a),sin(a),0],down=[sin(a)*sin(e),-cos(a)*sin(e),-cos(e)],eye=[sin(a)*cos(e),-cos(a)*cos(e),sin(e)];
+   const project=q=>[dot(right,q),dot(down,q),dot(eye,q)];
+   const [X,Y,Z]=m.outer,ext=min(Math.max(25,Z*.64),max(X,Y)*.41)*state.explode;
+   const list=[];
+   let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;
+   for(const [i,p] of m.parts.entries()){
+    if(state.hideLid&&['lip','lid'].includes(p.id))continue;
+    const [O,U,V,N,burst]=p.pose;
+    const o=project(add(O,burst,ext)),u=project(U),v=project(V),n=project(N);
+    const b=p.b;
+    for(const x of [b.x,b.x+b.w])for(const y of [b.y,b.y+b.h])for(const z of [0,-t]){
+     const sx=o[0]+u[0]*x+v[0]*y+n[0]*z,sy=o[1]+u[1]*x+v[1]*y+n[1]*z;
+     x0=min(sx,x0);y0=min(sy,y0);x1=max(sx,x1);y1=max(sy,y1);
+    }
+    list.push({p,i,o,u,v,n,N});
+   }
+   const scale=min(w*.785/(x1-x0),h*.692/(y1-y0))*state.zoom;
+   const ox=w/2-scale*(x0+x1)/2,oy=h*.48-scale*(y0+y1)/2;
+   const vec=q=>[q[0]*scale,q[1]*scale,q[2]],pos=q=>add(vec(q),[ox,oy,0]);
+   for(const it of list){
+    const {p,i,N}=it,o=pos(it.o),u=vec(it.u),v=vec(it.v),n=vec(it.n),back=n[2]<0;
+    let tx=cache.get(p);
+    if(!tx)cache.set(p,tx={});
+    const k=back&&p.engrave.length?'back':'face';
+    if(!tx[k])tx[k]=texture(p,i,back);
+    const contour=[p.poly,...p.holes.map(h=>h.poly)];
+    let light=N[2]?(back?.72:1.065):N[0]?.74:.9;
+    if(p.id==='bottom'&&m.inner)light=.79;
+    if(p.id.startsWith('guide-'))light=.85;
+    plane(frame,back?add(o,n,-t):o,u,v,contour,tx[k],light,t);
+    for(const [index,line] of contour.entries()){
+     for(let j=0;j<line.length;j++){
+      const [x,y]=line[j],[a,b]=line[(j+1)%line.length],len=Math.hypot(a-x,b-y);
+      const dx=(a-x)/len,dy=(b-y)/len;
+      if((dy*u[2]-dx*v[2])*(index?-1:1)<=0)continue;
+      const P=add(add(o,u,x),v,y),U=add(u.map(k=>k*dx),v,dy);
+      plane(frame,P,U,n.map(k=>-k),[[[0,0],[len,0],[len,t],[0,t]]],null,.91+abs(U[1]/scale)*.14,t);
+     }
+    }
+   }
+   ctx.putImageData(im,0,0);
+   shadow.style.width=min(W*.95,(x1-x0)*scale/ratio*.85)+'px';
+   shadow.style.height=max(10,min(50,(y1-y0)*scale/ratio*.15))+'px';
+   shadow.style.top=(oy+y1*scale)/ratio-20+'px';
+   shadow.style.opacity=String(.23-state.explode*.16);
+   dimensionLayer.replaceChildren();
+   if(!state.measure||state.explode>.01||state.zoom>1.18||a<.13||a>1.39||e<.18||e>1.32)return;
+   const point=q=>pos(project(q)).map(n=>n/ratio);
+   const label=(q,r,offset,value)=>{
+    const [ax,ay]=point(q),[bx,by]=point(r),dx=bx-ax,dy=by-ay,len=Math.hypot(dx,dy);
+    if(len<41)return '';
+    const ux=-dy/len,uy=dx/len,X=ax+ux*offset,Y=ay+uy*offset,A=bx+ux*offset,B=by+uy*offset;
+    const angle=Math.atan2(dy,dx)*180/Math.PI;
+    const txt=L.display(value,m.s.unit)+' '+m.s.unit;
+    const width=txt.length*6.65+12;
+    return '<path d="M'+X+' '+Y+'L'+A+' '+B+' M'+(X-ux*5)+' '+(Y-uy*5)+'l'+ux*10+' '+uy*10+' M'+(A-ux*5)+' '+(B-uy*5)+'l'+ux*10+' '+uy*10+'" stroke="#849894" stroke-width="1"/><g transform="translate('+(X+A)/2+' '+(Y+B)/2+') rotate('+angle+')"><rect x="'+(-width/2)+'" y="-10" width="'+width+'" height="20" rx="5" fill="#f6f9f8"/><text text-anchor="middle" y="4" fill="#425e58" font-size="12" font-weight="600">'+txt+'</text></g>';
+   };
+   const p=[0,0,0],q=[X,0,0];
+   dimensionLayer.innerHTML=label(p,q,28,X)+label(q,[X,Y,0],28,Y)+(m.inner?label([0,0,Z],p,25,Z):'');
+  }
+  return paint;
+ };
+})(globalThis.Laser);
+</script>
+<script>'use strict';
+(function(L){
+ const icons={
+  pen:'M4 16 16 4 20 8 8 20 3 21Z M13 7 17 11',undo:'M9 5 4 10 9 15 M4 10H14A6 6 0 0 1 20 16V19',redo:'M15 5 20 10 15 15 M20 10H10A6 6 0 0 0 4 16V19',
+  plus:'M12 5V19M5 12H19',minus:'M5 12H19',folder:'M2 6Q2 4 4 4H10L12 7H20Q22 7 22 9V18Q22 20 20 20H4Q2 20 2 18Z M3 10H21',
+  save:'M4 3H16L21 8V21H3V3Z M8 3V9H16V3 M7 21V14H17V21',download:'M12 3V15M7 10 12 15 17 10M4 15V20H20V15',down:'M6 9 12 15 18 9',
+  left:'M15 6 9 12 15 18',right:'M9 6 15 12 9 18',sheet:'M4 3H20V21H4ZM4 9H20M11 9V21',
+  package:'M3 6H21V10H3ZM5 10V21H19V10M8 6V3H16V6M10 14H14',file:'M5 3H14L19 8V21H5ZM14 3V9H19M9 13H15M9 17H15',
+  book:'M2 5Q6 3 12 6Q18 3 22 5V19Q17 17 12 20Q7 17 2 19ZM12 6V20',
+  tools:'M3 6H7M11 6H21M3 12H13M17 12H21M3 18H7M11 18H21M7 4V8H11V4ZM13 10V14H17V10ZM7 16V20H11V16Z',
+  sun:'M12 3 14 10 21 12 14 14 12 21 10 14 3 12 10 10ZM19 3V7M17 5H21M5 17V21M3 19H7',
+  layers:'M2 8 12 3 22 8 12 13ZM2 12 12 17 22 12 M2 16 12 21 22 16',
+  size:'M3 8V3H8M16 3H21V8M3 16V21H8M16 21H21V16M8 16 16 8M12 8H16V12M8 12V16H12',
+  info:'M22 12A10 10 0 1 1 2 12 10 10 0 1 1 22 12ZM12 11V17M12 7V7.5',
+  mountain:'M2 19 10 6 14 12 17 9 22 19ZM7 11 10 13 12 10M14 12 17 16M19 4A2 2 0 1 1 15 4 2 2 0 1 1 19 4Z',
+  tree:'M12 2 7 9H9L5 14H8L4 19H20L16 14H19L15 9H17ZM12 19V22',
+  compass:'M21 12A9 9 0 1 1 3 12 9 9 0 1 1 21 12ZM12 2 14 10 22 12 14 14 12 22 10 14 2 12 10 10Z',
+  none:'M21 12A9 9 0 1 1 3 12 9 9 0 1 1 21 12ZM5.7 5.7 18.3 18.3',
+  ruler:'M2 16 16 2 22 8 8 22ZM6 12 9 15M10 8 13 11M14 4 17 7',sliders:'M4 7H10M14 7H20M4 17H13M17 17H20M10 5V9H14V5ZM13 15V19H17V15Z',
+  cube:'M12 2 21 7V17L12 22 3 17V7ZM3 7 12 12 21 7M12 12V22',
+  layout:'M3 3H11V12H3ZM14 3H21V8H14ZM3 15H11V21H3ZM14 11H21V21H14Z',
+  expand:'M8 4H4V8M16 4H20V8M20 16V20H16M4 16V20H8',warn:'M12 3 22 21H2ZM12 10V15M12 18V18.3',
+  lid:'M2 8 12 3 22 8 12 13ZM4 13 12 17 20 13M4 13V17L12 21 20 17V13',
+  tag:'M3 3H12L22 13 13 22 3 12ZM9 7.5A1.5 1.5 0 1 1 6 7.5 1.5 1.5 0 1 1 9 7.5Z',
+  focus:'M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15M9 9H15V15H9Z',
+  check:'M22 12A10 10 0 1 1 2 12 10 10 0 1 1 22 12ZM7.5 12 11 15.5 17 9',x:'M5 5 19 19M19 5 5 19'
+ };
+ L.icons=(scope=document)=>scope.querySelectorAll('[data-i]').forEach(node=>{
+  node.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[node.dataset.i]+'"/></svg>';
+ });
+ L.drawing=id=>{
+  const top='<path fill="#f8deb0" d="M6 18 28 7 62 20 40 32Z"/>';
+  const joints='<path d="m6 23 3 1v4l-3-1m0 5 3 1v3m31-2-3-1v4l3 1v4l-3-1v4m3-3 3-1v-4l-3 1m22-11-3 1.5V33l3-1.5" fill="none"/>';
+  let box='<path fill="#e4b779" d="M6 18 40 32V46L6 32Z"/><path fill="#c78e56" d="M40 32 62 20V34L40 46Z"/>'+top+joints;
+  const hollow='<path fill="#b9804e" d="M11 18 28 9.5 57 20 40 29Z"/><path fill="#f0c991" d="M11 18 28 16 49 24 40 29Z"/><path d="M28 10V16"/>';
+  if(id==='lift')box+='<path fill="#edc28b" d="M5 12 40 26 63 14V17L40 29 5 15Z"/><path fill="#ffe9bd" d="M5 12 28 1 63 14 40 26Z"/>';
+  if(id==='open'||id==='grid'||id==='slide')box+=hollow;
+  if(id==='slide')box+='<path d="M3 22 22 12 53 23 34 34Z" fill="#ffe7bb"/><ellipse cx="21" cy="25" rx="3" ry="1.25" fill="#a97345"/>';
+  if(id==='grid')box+='<path fill="none" d="M20 22 38 13M30 25 48 17M19 14 50 24"/>';
+  if(id==='tag')box='<rect x="7" y="13" width="54" height="24" rx="5" fill="#f7daad"/><circle cx="15" cy="25" r="3" fill="white"/><path d="M25 22H52M25 27H45"/>';
+  if(id==='gauge')box='<path fill="#f7daad" d="M4 12H10V23H14V12H20V23H24V12H30V23H34V12H40V23H44V12H64V37H4Z"/><path d="M49 18H60V30H49Z" fill="white"/>';
+  return '<svg viewBox="0 0 68 49" stroke="#795238" stroke-width="1.1" stroke-linejoin="round" aria-hidden="true">'+box+'</svg>';
+ };
+ L.display=(mm,unit)=>String(+(mm/(unit==='in'?25.4:1)).toFixed(unit==='in'?4:3));
+ L.partIcon=p=>'<svg viewBox="'+[p.b.x-2,p.b.y-2,p.b.w+4,p.b.h+4].join(' ')+'" aria-hidden="true"><path d="'+[p.poly,...p.holes.map(h=>h.poly)].map(a=>L.d(a)).join(' ')+'" fill="#ebf2ef" fill-rule="evenodd" stroke="#57766f" vector-effect="non-scaling-stroke" stroke-width="1.05"/></svg>';
+ L.sheetDrawing=(m,state,small)=>{
+  const sheet=m.sheets[state.sheet],{bedW:W,bedH:H,margin}=m.s;
+  if(!sheet)return '<span>Adjust stock or dimensions</span>';
+  const unit=Math.max(W,H)/400;
+  const z=small?1:state.planZoom,viewW=W/z,viewH=H/z;
+  const view=small?[0,0,W,H]:[(W-viewW)/2+state.panX,(H-viewH)/2+state.panY,viewW,viewH];
+  let data='<rect width="'+W+'" height="'+H+'" fill="white" stroke="#b7c7c1" stroke-width="'+unit+'"/>';
+  if(!small&&margin>0)data+='<rect x="'+margin+'" y="'+margin+'" width="'+(W-margin*2)+'" height="'+(H-margin*2)+'" fill="none" stroke="#d5ded8" stroke-dasharray="3 3" stroke-width="'+.8*unit+'"/>';
+  for(const it of sheet.items){
+   const ops=L.ops(it),p=it.p,selected=p.id===state.selected;
+   data+='<g data-part="'+p.id+'"><title>'+p.label+'</title><path class="panelFill" fill="'+(selected?'#d0eee3':small?'#fff7f1':'#fffaf5')+'" fill-rule="evenodd" d="'+[...ops.outer,...ops.inner].join(' ')+'"/>';
+   for(const key of ['outer','inner','score','engrave'])if(ops[key].length){
+    const color=key==='engrave'?'#222927':key==='score'?'#215ce7':'#d44336';
+    data+='<path fill="none" stroke="'+color+'" stroke-width="'+(small?1.6*unit:(key==='engrave'?.49:.78)*unit/Math.sqrt(z))+'" d="'+ops[key].join(' ')+'"/>';
+   }
+   if(!small&&state.labels&&it.w>24*unit&&it.h>11*unit){
+    const v=Math.min(unit*8.3,it.w/(p.label.length*.64+1.5)),cx=it.x+it.w/2,cy=it.y+it.h/2;
+    const y=ops.engrave.length?it.y+it.h-v*1.3:cy;
+    data+='<text pointer-events="none" text-anchor="middle" x="'+cx+'" y="'+(y+.32*v)+'" font-weight="600" font-size="'+v+'" fill="#405b56" paint-order="stroke" stroke="white" stroke-width="'+.32*v+'">'+p.label+'</text>';
+   }
+   data+='</g>';
+  }
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+view.join(' ')+'" aria-label="Sheet '+(state.sheet+1)+' layout" preserveAspectRatio="xMidYMid meet">'+data+'</svg>';
+ };
+})(globalThis.Laser);
+</script>
+<script>'use strict';
+(function(L){
+ const $=id=>document.getElementById(id),all=sel=>Array.from(document.querySelectorAll(sel)),txt=(id,text)=>$(id).textContent=text;
+ const pose=()=>({az:.60,el:.58,measure:true,hideLid:false,zoom:1,planZoom:1,panX:0,panY:0,labels:true,sheet:0,selected:'',explode:0,mode:'assembly',moving:false});
+ const paint=L.viewer($('model'),$('measure'),$('shadow'));
+ const ss='laser-parts-studio-v1',values=all('[data-key]'),esc=L.escape,icon=name=>'<i data-i="'+name+'"></i>';
+ let s={...L.defaults},m,view=pose(),frame,history=[s],position=0,lastKey='',token=null,baseline=JSON.stringify(s),tab='design',lastGood=s;
+ const size=mm=>L.display(mm,s.unit),dims=ns=>ns.map(size).join(' × ')+' '+s.unit;
+ const plain=k=>['cols','rows'].includes(k);
+ const dirty=()=>baseline!==JSON.stringify(s);
+ function msg(t){
+  txt('toast',t);$('toast').hidden=false;clearTimeout(msg.timer);msg.timer=setTimeout(()=>$('toast').hidden=true,3800);
+ }
+ function showDialog(title,html){
+  txt('modalTitle',title);$('modalBody').innerHTML=html;L.icons($('modalBody'));
+  if(!$('modal').open)$('modal').showModal();
+ }
+ function close(){$('modal').close()}
+ $('close').onclick=close;
+ $('modal').addEventListener('click',e=>{if(e.target===$('modal')){const b=$('modal').getBoundingClientRect();if(e.clientX<b.x||e.clientX>b.right||e.clientY<b.y||e.clientY>b.bottom)close()}});
+ L.icons();all('.types button').forEach(el=>el.firstElementChild.innerHTML=L.drawing(el.dataset.kind));
+ const press=(el,yes)=>el.setAttribute('aria-pressed',String(yes));
+ function tabTo(id){
+  tab=id;all('[data-tab]').forEach(el=>press(el,el.dataset.tab===id));
+  all('.pane').forEach(el=>el.hidden=el.id!==id);
+  $('parameters').scrollTop=0;
+  if(innerWidth<=720)$('parameters').scrollIntoView({block:'nearest'});
+ }
+ all('[data-tab]').forEach(el=>el.onclick=()=>tabTo(el.dataset.tab));
+ all('[data-go]').forEach(el=>el.onclick=()=>tabTo(el.dataset.go));
+ $('stockLink').onclick=()=>tabTo('stock');
+ function sync(skip){
+  txt('title',s.name);document.title=s.name+' · Laser Parts Studio';
+  txt('saved',dirty()?'Modified':token?'Saved':'Unsaved');
+  $('undo').disabled=position===0;$('redo').disabled=position>=history.length-1;
+  const box=!['tag','gauge'].includes(s.kind);
+  for(const k of ['types','dim','unit','art']){
+   const key=k==='types'?'kind':k;
+   all('[data-'+key+']').forEach(el=>press(el,el.dataset[key]===s[key]));
+  }
+  for(const el of values){
+   const k=el.dataset.key;
+   if(el===skip||k==='face')continue;
+   el.removeAttribute('aria-invalid');
+   if(el.type==='checkbox')el.checked=s[k];
+   else if(el.type==='number'&&!plain(k)){
+    el.value=size(s[k]);el.parentElement.dataset.suffix=s.unit;
+   }else el.value=s[k];
+  }
+  $('boxStyles').hidden=$('boxDims').hidden=$('features').hidden=!box;
+  all('.boxonly').forEach(el=>el.hidden=!box);
+  $('lidSwitch').hidden=$('gapField').hidden=s.kind==='open';
+  $('tagSettings').hidden=s.kind!=='tag';$('gaugeSettings').hidden=s.kind!=='gauge';
+  $('dividerSettings').hidden=!s.grid;
+  $('artControls').hidden=s.kind==='gauge';$('gaugeArt').hidden=s.kind!=='gauge';$('artChoices').hidden=!s.engrave;
+  txt('fitHeading',box?'Finger joints':'Material & fit');
+  txt('material',(s.material||'Custom material')+' · '+size(s.t)+' '+s.unit);
+  txt('stockLabel',dims([s.bedW,s.bedH])+' work area');
+  $('fitHelp').title='About kerf and joint clearance';
+ }
+ function renderStage(){
+  const layout=view.mode==='layout';
+  $('model').hidden=$('shadow').hidden=layout||!m;
+  $('measure').toggleAttribute('hidden',layout||!m);
+  $('modelTools').hidden=layout||!m;$('layoutTools').hidden=!layout||!m;
+  $('plan').hidden=!layout||!m;
+  $('explodeLabel').hidden=$('dimensions').hidden=!m?.inner;
+  $('lidVisibility').hidden=!['lift','slide'].includes(s.kind);
+  press($('dimensions'),view.measure);press($('labels'),view.labels);press($('lidVisibility'),view.hideLid);
+  $('lidVisibility').title=view.hideLid?'Show lid':'Hide lid';
+  $('lidVisibility').setAttribute('aria-label',$('lidVisibility').title);
+  $('explode').value=Math.round(view.explode*100);
+  all('[data-mode]').forEach(el=>press(el,el.dataset.mode===view.mode));
+  txt('hint',layout?'Drag to pan · Scroll to zoom':'Drag to rotate · Scroll to zoom');
+  txt('sheetSize',dims([s.bedW,s.bedH]));
+  txt('zoom',Math.round(100*(layout?view.planZoom:view.zoom))+'%');
+  cancelAnimationFrame(frame);
+  if(!m)return;
+  if(layout){
+   $('plan').innerHTML=L.sheetDrawing(m,view,false);
+   const svg=$('plan').firstElementChild;
+   if(svg?.tagName==='svg')svg.style.overflow='hidden';
+  }else frame=requestAnimationFrame(()=>{if(m)paint(m,view)});
+ }
+ function status(){
+  const ok=m&&!m.missing.length;
+  $('export').disabled=$('sheetExport').disabled=$('kit').disabled=!ok;
+  $('backup').disabled=$('save').disabled=$('instructions').disabled=!m;
+  $('status').classList.toggle('warn',!ok||!!m?.notes.length);
+  $('status').innerHTML=icon(!ok||m.notes.length?'warn':'check')+'<span>'+(ok?(m.notes.length?'Review notes':'All parts fit'):m?'Parts exceed sheet':'Check settings')+'</span>';
+  L.icons($('status'));
+  txt('statusText',m?m.parts.length+(m.parts.length===1?' part · ':' parts · ')+m.sheets.length+' sheet'+(m.sheets.length===1?'':'s')+' · '+size(s.kerf)+' '+s.unit+' kerf':'Export paused');
+  $('warnings').hidden=!m?.notes.length;
+  $('warnings').innerHTML=m?.notes.length?'<h2>Review</h2>'+m.notes.map(t=>'<p>'+esc(t)+'</p>').join(''):'';
+ }
+ function renderSide(){
+  const count=m?.sheets.length||0;
+  view.sheet=Math.max(0,Math.min(view.sheet,count-1));
+  $('prev').disabled=view.sheet===0;$('next').disabled=view.sheet>=count-1;
+  txt('sheetCount',count?(view.sheet+1)+' / '+count:'—');
+  $('mini').innerHTML=m?L.sheetDrawing(m,view,true):'No cut layout';
+  $('mini').disabled=!count;
+  txt('bedSize',dims([s.bedW,s.bedH]));
+  txt('coverage',count&&!m.missing.length?Math.round(m.fill)+'% used':'');
+  txt('length',m?L.mm(m.cutLength/1000)+' m cut':'');txt('count',m?.parts.length||0);
+  $('partList').innerHTML=m?m.parts.map(p=>{
+   const page=m.sheets.findIndex(sh=>sh.items.some(it=>it.p===p));
+   const note=page<0?'Oversize · ':count>1?'S'+(page+1)+' · ':'';
+   return '<div class="partRow '+(p.id===view.selected?'active':'')+'"><button class="part" data-select="'+p.id+'" title="Locate '+p.label+' on the sheet">'+L.partIcon(p)+'<span>'+p.label+'<small>'+note+dims([p.b.w,p.b.h])+'</small></span></button><button class="icon" data-download="'+p.id+'" title="Export '+p.label+' SVG" aria-label="Export '+p.label+' SVG">'+icon('download')+'</button></div>';
+  }).join(''):'';
+  L.icons($('partList'));
+  all('[data-select]').forEach(el=>el.onclick=()=>locate(el.dataset.select));
+  all('[data-download]').forEach(el=>el.onclick=()=>{
+   const p=m.parts.find(p=>p.id===el.dataset.download);
+   if(m.missing.includes(p)&&!confirm('This panel exceeds the current sheet. Export a separate SVG for a larger work area?'))return;
+   saveFile(L.partSVG(m,p),L.filename(s)+'-'+p.id+'.svg','image/svg+xml');
+  });
+ }
+ function render(skip){
+  sync(skip);
+  try{
+   m=L.compile(s);lastGood=s;
+   $('invalid').hidden=true;
+  }catch(e){
+   m=null;$('invalid').hidden=false;$('invalid').querySelector('p').textContent=e.message;
+  }
+  if(m){
+   const face=$('face');
+   face.innerHTML=m.parts.filter(p=>p.safe&&Math.min(p.safe[2],p.safe[3])>=6).map(p=>'<option value="'+p.id+'">'+p.label+'</option>').join('');
+   face.value=m.target||'';
+   $('inspectArt').disabled=!m.target;
+   txt('artInfo',m.artActual?'Mark width '+size(m.artActual)+' '+s.unit+' · Auto-fitted to the panel. Lettering is uppercase.':'Use A–Z, digits and simple punctuation. Choose None to engrave text alone.');
+   txt('sizeInfo',m.inner?(s.dim==='outer'?'Inside  '+dims(m.inner):'Outside  '+dims(m.outer)):'');
+   txt('pitchInfo',m.joints.width?'Actual finger width along the base is '+size(m.joints.width.step)+' '+s.unit+'.':'Enter measured stock thickness and full cut width.');
+   txt('cellInfo',m.cells?'Each cell  '+dims(m.cells):'');
+  }else for(const k of ['sizeInfo','pitchInfo','cellInfo','artInfo'])txt(k,'');
+  status();renderSide();renderStage();
+ }
+ function edit(patch,el){
+  const next={...s,...patch},key=el?.dataset.key;
+  if(JSON.stringify(next)===JSON.stringify(s)&&m)return;
+  s=next;
+  if(key&&key===lastKey&&position>0)history[position]=s;
+  else{
+   history=history.slice(0,position+1);history.push(s);
+   if(history.length>70)history.shift();
+   position=history.length-1;
+  }
+  lastKey=key||'';render(el);
+ }
+ function restoreHistory(dir){
+  if(!history[position+dir])return;
+  s=history[position+=dir];lastKey='';view.hideLid=false;view.selected='';render();
+ }
+ $('undo').onclick=()=>restoreHistory(-1);$('redo').onclick=()=>restoreHistory(1);
+ $('revert').onclick=()=>{if(!m)edit({...lastGood})};
+ for(const el of values){
+  const key=el.dataset.key;
+  const apply=()=>{
+   let v=el.type==='checkbox'?el.checked:el.value;
+   if(el.type==='number'){
+    if(v===''||!Number.isFinite(+v)){
+     el.setAttribute('aria-invalid','true');m=null;status();renderStage();renderSide();$('invalid').hidden=false;$('invalid').querySelector('p').textContent='Enter a value for '+el.parentElement.textContent.toLowerCase()+'.';return;
+    }
+    el.removeAttribute('aria-invalid');
+    v=L.round(Number(v)*(s.unit==='in'&&!plain(key)?25.4:1));
+   }
+   edit({[key]:v},el);
+  };
+  el.addEventListener(el.type==='checkbox'||el.tagName==='SELECT'?'change':'input',apply);
+  el.addEventListener('blur',()=>{lastKey='';if(el.type==='number'&&el.value===''){el.removeAttribute('aria-invalid');render()}});
+ }
+ all('[data-kind]').forEach(el=>el.onclick=()=>{
+  const kind=el.dataset.kind;
+  if(s.kind===kind)return;
+  view.hideLid=false;view.selected='';
+  edit({kind,face:kind==='open'&&s.face==='lid'?'front':s.face});
+ });
+ all('[data-unit]').forEach(el=>el.onclick=()=>edit({unit:el.dataset.unit}));
+ all('[data-art]').forEach(el=>el.onclick=()=>edit({art:el.dataset.art}));
+ all('[data-dim]').forEach(el=>el.onclick=()=>{
+  const dim=el.dataset.dim;if(dim===s.dim)return;
+  const [w,d,h]=L.dimensions(s)[dim];
+  edit({dim,w,d,h});
+ });
+ function stageIntoView(){
+  if(innerWidth<=720)window.scrollTo({top:$('stage').getBoundingClientRect().top+scrollY-58,behavior:'instant'});
+ }
+ function locate(id){
+  if(!m)return;
+  const idx=m.sheets.findIndex(sh=>sh.items.some(it=>it.p.id===id));
+  if(idx<0){msg('This panel needs a larger sheet.');tabTo('stock');return}
+  view.sheet=idx;view.mode='layout';view.selected=id;view.panX=view.panY=0;view.planZoom=1;
+  renderSide();renderStage();stageIntoView();
+ }
+ $('inspectArt').onclick=()=>{if(m)locate(m.target)};
+ function page(delta){
+  view.sheet+=delta;view.selected='';view.panX=view.panY=0;view.planZoom=1;view.mode='layout';renderSide();renderStage();stageIntoView();
+ }
+ $('prev').onclick=()=>page(-1);$('next').onclick=()=>page(1);$('mini').onclick=()=>page(0);
+ all('[data-mode]').forEach(el=>el.onclick=()=>{view.mode=el.dataset.mode;renderStage()});
+ $('labels').onclick=()=>{view.labels=!view.labels;renderStage()};
+ $('dimensions').onclick=()=>{view.measure=!view.measure;renderStage()};
+ $('lidVisibility').onclick=()=>{view.hideLid=!view.hideLid;renderStage()};
+ function move(){
+  view.moving=true;renderStage();clearTimeout(move.done);move.done=setTimeout(()=>{view.moving=false;renderStage()},120);
+ }
+ $('explode').oninput=()=>{view.explode=+$('explode').value/100;move()};
+ function expand(){press($('maximize'),document.body.classList.toggle('expanded'));renderStage();stageIntoView()}
+ $('maximize').onclick=expand;
+ function reset(){
+  const x=pose();for(const k of ['az','el','zoom','planZoom','panX','panY','explode','hideLid'])view[k]=x[k];renderStage()
+ }
+ $('reset').onclick=reset;
+ function zoom(k){
+  const key=view.mode==='layout'?'planZoom':'zoom';
+  view[key]=k?Math.min(5,Math.max(.55,view[key]*k)):1;
+  if(key==='planZoom'&&view[key]<=1)view.panX=view.panY=0;
+  move();
+ }
+ $('plus').onclick=()=>zoom(1.18);$('minus').onclick=()=>zoom(1/1.18);$('zoom').onclick=()=>zoom(0);
+ function turn(dx,dy){
+  view.az=(view.az+dx*.009+Math.PI*2)%(Math.PI*2);
+  view.el=Math.max(-1.47,Math.min(1.55,view.el+dy*.008));
+  move();
+ }
+ let pointer;
+ for(const node of [$('model'),$('plan')]){
+  node.addEventListener('wheel',e=>{if(!m)return;e.preventDefault();zoom(e.deltaY<0?1.12:1/1.12)},{passive:false});
+  node.onpointerdown=e=>{
+   if(!m)return;
+   node.setPointerCapture(e.pointerId);
+   pointer={x:e.clientX,y:e.clientY,id:e.target.closest('[data-part]')?.dataset.part,dist:0};
+  };
+  node.onpointermove=e=>{
+   if(!pointer||!node.hasPointerCapture(e.pointerId))return;
+   const dx=e.clientX-pointer.x,dy=e.clientY-pointer.y;
+   pointer.x=e.clientX;pointer.y=e.clientY;pointer.dist+=Math.abs(dx)+Math.abs(dy);
+   if(node===$('model'))turn(dx,dy);
+   else{
+    const svg=node.querySelector('svg');if(!svg)return;
+    const scale=svg.getScreenCTM().a;
+    view.panX-=dx/scale;view.panY-=dy/scale;renderStage();
+   }
+  };
+  node.onpointerup=()=>{if(pointer?.id&&pointer.dist<4){view.selected=pointer.id;renderSide();renderStage()}pointer=null};
+  node.onpointercancel=()=>{pointer=null};
+ }
+ $('model').onkeydown=e=>{
+  if(e.key==='Home')reset();
+  if(e.key.startsWith('Arrow')){e.preventDefault();turn(e.key==='ArrowLeft'?-12:e.key==='ArrowRight'?12:0,e.key==='ArrowUp'?12:e.key==='ArrowDown'?-12:0)}
+ };
+ new ResizeObserver(()=>renderStage()).observe($('stage'));
+ function saveFile(content,name,type){
+  const file=content instanceof Blob?content:new Blob([content],{type});
+  const url=URL.createObjectURL(file),a=document.createElement('a');a.href=url;a.download=name;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  msg('Download requested · '+name);
+ }
+ $('menuBtn').onclick=()=>{$('menu').hidden=!$('menu').hidden;$('menuBtn').setAttribute('aria-expanded',String(!$('menu').hidden))};
+ document.addEventListener('click',e=>{if(!e.target.closest('#menuBtn')){$('menu').hidden=true;$('menuBtn').setAttribute('aria-expanded','false')}});
+ function exportSheet(){
+  if(m&&!m.missing.length)saveFile(L.svg(m,view.sheet),L.filename(s)+'-sheet-'+(view.sheet+1)+'.svg','image/svg+xml');
+ }
+ function exportKit(){if(m&&!m.missing.length)saveFile(L.kit(m),L.filename(s)+'-kit.zip')}
+ $('export').onclick=()=>{if(!m)return;if(m.sheets.length===1)exportSheet();else{
+  showDialog('Export SVG files','<p>This project spans '+m.sheets.length+' sheets. The ZIP contains each sheet, replacement parts, an editable project and assembly instructions.</p><button class="primary wide" id="allSheets">All '+m.sheets.length+' sheets · ZIP</button><button class="border wide" id="oneSheet">Only sheet '+(view.sheet+1)+' · SVG</button>');
+  $('allSheets').onclick=()=>{close();exportKit()};$('oneSheet').onclick=()=>{close();exportSheet()};
+ }};
+ $('kit').onclick=exportKit;$('sheetExport').onclick=exportSheet;
+ $('instructions').onclick=()=>{if(m)saveFile(L.guide(m),L.filename(s)+'-guide.txt','text/plain')};
+ function backup(){if(m)saveFile(L.project(s),L.filename(s)+'.json','application/json')}
+ $('backup').onclick=backup;
+
+ function replace(next,id=null){
+  s={...L.defaults,...next};view=pose();lastKey='';token=id;
+  if(!['slide','lift','open'].includes(s.kind))view.el=1.23;
+  if(s.kind==='gauge'){view.mode='assembly';view.labels=false;view.el=1.35;view.az=.12}
+  baseline=JSON.stringify(s);history=[s];position=0;lastGood=s;
+  tabTo('design');close();render();stageIntoView();
+ }
+ function leave(){return !dirty()||confirm('Replace the current design and its unsaved changes?')}
+ function start(k){
+  if(!leave())return;
+  const next={...L.defaults};
+  for(const key of ['laser','material','bedW','bedH','margin','gap','rotate','unit','t','kerf','fit','pitch'])next[key]=s[key];
+  Object.assign(next,({
+   open:{name:'Desk tray',kind:'open',h:58,face:'front',art:'none',text:'NOTES',artWidth:54},
+   lift:{},grid:{kind:'open',name:'Parts organizer',w:210,d:150,h:62,face:'front',engrave:false,grid:true},
+   slide:{kind:'slide',name:'Sliding box',d:115,h:82,pull:true,art:'forest',text:'EXPLORE'},
+   tag:{name:'Custom tag',kind:'tag',face:'tag',text:'TRAIL 01',art:'none',artWidth:51},
+   gauge:{name:'Fit gauge',kind:'gauge'}
+  })[k]);
+  replace(next);
+ }
+ function designs(){
+  showDialog('New design','<div class="designs">'+Object.entries({lift:'Keepsake box',open:'Open tray',slide:'Sliding box',grid:'Parts organizer',tag:'Tags & signs',gauge:'Fit gauge'}).map(([key,title])=>'<button data-template="'+key+'"><span>'+L.drawing(key)+'</span>'+title+'</button>').join('')+'</div><p>New designs keep your machine, stock and joint settings.</p>');
+  all('[data-template]').forEach(el=>el.onclick=()=>start(el.dataset.template));
+ }
+ $('new').onclick=$('moreDesigns').onclick=designs;all('[data-new]').forEach(el=>el.onclick=designs);
+ $('gauge').onclick=()=>start('gauge');
+ function documents(){
+  try{
+   const rows=JSON.parse(localStorage.getItem(ss)||'[]');
+   return Array.isArray(rows)?rows.filter(r=>r&&typeof r.id==='string'&&r.project?.settings?.name):[];
+  }catch{return []}
+ }
+ function nameDialog(save){
+  if(save&&!m)return;
+  showDialog(save?'Save project':'Rename project','<form id="named"><label>Project name<input type="text" id="newName" maxlength="62" required></label><p id="saveInfo">'+(save?'Projects are saved in this browser on this device. Use a JSON backup for a portable copy.':'This name is used for your project and exported files.')+'</p><button class="primary wide" type="submit">'+(save?'Save project':'Rename')+'</button></form>'+(save&&token?'<button class="wide border" id="copy">Save a copy</button>':'')+(save?'<button class="wide clean" id="fileBackup">Download JSON backup</button>':''));
+  const input=$('newName');input.value=s.name;input.focus();input.select();
+  function finish(copy){
+   const name=input.value.trim();if(!name){txt('saveInfo','Enter a project name.');return}
+   if(!save){close();edit({name});return}
+   const id=!copy&&token?token:String(Date.now())+'-'+Math.random().toString(36).slice(2),rows=documents().filter(r=>r.id!==id);
+   const next={...s,name};rows.unshift({id,date:Date.now(),project:JSON.parse(L.project(next))});
+   try{localStorage.setItem(ss,JSON.stringify(rows));}catch{txt('saveInfo','This browser could not save the project. Use Download JSON backup.');return}
+   close();token=id;baseline=JSON.stringify(next);edit({name});sync();msg('Saved on this device · '+name);
+  }
+  $('named').onsubmit=e=>{e.preventDefault();finish(false)};
+  if($('copy'))$('copy').onclick=()=>finish(true);
+  if($('fileBackup'))$('fileBackup').onclick=()=>{if(input.value.trim())edit({name:input.value.trim()});close();backup()};
+ }
+ $('rename').onclick=()=>nameDialog(false);$('save').onclick=()=>nameDialog(true);
+ function library(){
+  const rows=documents();
+  showDialog('Projects','<p>Saved in this browser profile. Download JSON backups before clearing site data or switching devices.</p><div id="savedList"></div><p id="projectError"></p><button class="primary wide" id="chooseFile">Open project JSON</button><button class="border wide" id="jsonCopy">Download current project JSON</button>');
+  const list=$('savedList');
+  if(!rows.length)list.innerHTML='<p>No saved projects yet.</p>';
+  for(const r of rows){
+   const row=document.createElement('div');row.className='fileRow';
+   row.innerHTML='<button><span>'+esc(r.project.settings.name)+'</span><small>'+esc(new Date(r.date).toLocaleString())+'</small></button><button class="danger">Delete</button>';
+   row.firstChild.onclick=()=>{try{const next=L.decode(r.project);if(leave())replace(next,r.id)}catch(e){txt('projectError',e.message)}};
+   row.lastChild.onclick=()=>{
+    if(!confirm('Delete “'+r.project.settings.name+'” from this browser?'))return;
+    try{localStorage.setItem(ss,JSON.stringify(documents().filter(q=>q.id!==r.id)));if(token===r.id){token=null;baseline='';sync()}library()}catch{txt('projectError','The browser could not remove this project.')}
+   };
+   list.append(row);
+  }
+  $('chooseFile').onclick=()=>$('load').click();$('jsonCopy').disabled=!m;
+  $('jsonCopy').onclick=()=>{close();backup()};
+ }
+ $('projects').onclick=library;
+ $('load').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;e.target.value='';
+  try{
+   if(f.size>100000)throw Error('Choose a Laser Parts Studio JSON file below 100 KB.');
+   const imported=L.decode(JSON.parse(await f.text()));
+   if(leave())replace(imported);
+  }catch(e){if($('projectError'))txt('projectError',e.message);else msg(e.message)}
+ };
+ function calculator(){
+  showDialog('Measure kerf','<p>Cut the fit gauge first. Use calipers to measure the opening and the loose square along the same axis. Enter both readings in millimeters.</p><form id="measureKerf"><div class="fields"><label>Opening (mm)<input id="opening" type="number" step="any" min="18" max="22" required placeholder="20.15"></label><label>Square (mm)<input id="plug" type="number" step="any" min="18" max="22" required placeholder="19.85"></label></div><p id="computed"></p><button class="primary wide" type="submit">Apply measured kerf</button></form><button class="border wide" id="fitGauge">New fit gauge</button>');
+  $('fitGauge').onclick=()=>start('gauge');
+  $('measureKerf').oninput=()=>{
+   const k=(+$('opening').value-Number($('plug').value))/2;
+   txt('computed',$('opening').value&&$('plug').value?'Measured kerf  ·  '+L.round(k)+' mm':'');
+  };
+  $('measureKerf').onsubmit=e=>{
+   e.preventDefault();const kerf=L.round((+$('opening').value-Number($('plug').value))/2);
+   if(kerf<0||kerf>Math.min(s.t*.6,.95)){txt('computed','Check your readings. The hole should be larger than the square.');return}
+   close();edit({kerf});msg('Kerf updated · '+kerf+' mm');
+  };
+ }
+ all('[data-calc]').forEach(el=>el.onclick=calculator);
+ function guide(){
+  showDialog('Cutting & assembly',
+   (m?.notes.length?'<p>'+m.notes.map(esc).join(' ')+'</p>':'')+
+   '<h3>Fit and scale</h3><p>Use measured stock thickness. Finger width is a target. Matching edges use the same odd number of segments. Clearance adds to the total socket width. Test one joint before committing a sheet.</p>'+
+   '<p>SVG files use millimeters at 1:1 scale. The tool moves outer cuts out and holes in by half the kerf. Turn off extra kerf offsets in your laser software. The 20 mm gauge square is a raw cut.</p>'+
+   '<button class="link" id="calcGuide">Calculate kerf from a test cut →</button>'+
+   '<h3>Set the operations in your laser software</h3><p>Black paths are line engraving. Blue paths score the border. Cut red holes before red outlines. Confirm scale, operation order and settings in the machine preview. Sheet labels, dimensions and wood textures are for preview only.</p>'+
+   (m?'<h3>Assembly</h3><ol>'+m.steps.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol>':'')+
+   '<h3>Laser safety</h3><p>Use only approved stock and the manufacturer’s exhaust setup. Stay with the machine throughout the job. The design does not set power or speed. <a href="https://ehs.mit.edu/wp-content/uploads/MITEHS_Laser_Cutter_Guidance.pdf" target="_blank" rel="noopener noreferrer">MIT laser safety guidance ↗</a></p>'+
+   '<h3>Laser Parts Studio 1.0 · Innov810</h3><p>Saved designs stay in this browser, separate from 3D Parts Studio accounts. Save JSON backups to keep editable copies. Check the physical fit before relying on a part. <a href="mailto:contact@innov810.com">contact@innov810.com</a> · <a href="Parts_Studio_V6_0.html#privacy" target="_blank" rel="noopener">Site policies</a></p>');
+  $('calcGuide').onclick=calculator;
+ }
+ $('fitHelp').onclick=$('help').onclick=$('guide').onclick=guide;
+ $('status').onclick=()=>{if(m?.missing.length)tabTo('stock');else guide()};
+ document.addEventListener('keydown',e=>{
+  if($('modal').open)return;
+  const key=e.key.toLowerCase();
+  if(key==='escape'){
+   if(!$('menu').hidden)$('menuBtn').click();
+   else if(document.body.classList.contains('expanded'))expand();
+  }
+  if((e.metaKey||e.ctrlKey)&&key==='s'){e.preventDefault();nameDialog(true);return}
+  if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+  if((e.metaKey||e.ctrlKey)&&['z','y'].includes(key)){e.preventDefault();restoreHistory(key==='y'||e.shiftKey?1:-1)}
+ });
+ window.addEventListener('beforeunload',ev=>{if(dirty()){ev.preventDefault();ev.returnValue=true}});
+ render();
+})(globalThis.Laser);
+</script>
+</body>
+</html>
