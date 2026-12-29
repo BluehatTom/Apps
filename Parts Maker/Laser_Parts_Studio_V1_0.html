@@ -250,6 +250,32 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
 #burnPanel p{font-size:12.5px;margin-block:11px}
 #burnPanel summary{cursor:pointer;color:var(--teal);font-size:13px;font-weight:600}
 @media(max-width:450px){#modal:has(#burnPanel){padding:15px}#burnResults :is(td,th){padding:8px 3px;font-size:11.5px}.burnControls .seg button{padding-inline:6px}.burnControls label{font-size:11px}}
+
+#stage{container-type:inline-size}
+#zoomRange{width:clamp(62px,12cqw,110px);margin-inline:3px;touch-action:pan-y}
+@container (max-width:550px){
+ .bottomBar{left:8px;right:8px;gap:5px}
+ .bottomBar label{font-size:0;gap:0;padding-inline:5px}
+ .bottomBar label input[type=range]{width:48px}
+ .bottomBar .float{padding:3px;gap:0}
+ .bottomBar button.icon{width:27px;height:28px}
+ .bottomBar #zoom{min-width:36px}
+ #zoomRange{width:clamp(48px,16cqw,84px)}
+}
+@container (max-width:346px){.bottomBar{flex-wrap:wrap}.bottomBar .zoom{margin-left:0}.bottomBar{justify-content:center}}
+#testCorner{color:var(--deep);background:var(--wash);border-color:#bdddd3}
+#cornerPanel .row{font-size:13px;overflow-wrap:anywhere}
+#cornerPanel .seg{flex:none}
+#cornerPanel .seg button{padding-inline:10px;white-space:nowrap}
+#cornerPreview{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:14px 0;border:1px solid var(--line);border-radius:12px;background:var(--line);overflow:hidden}
+#cornerPreview figure{margin:0;min-width:0;text-align:center;background:var(--screen);padding:8px}
+#cornerCuts,#cornerModel{display:block;width:100%;height:clamp(115px,23vh,195px)}
+#cornerPreview figcaption{font-size:12px;color:#365754;font-weight:600;padding-bottom:4px}
+#cornerSpecs{display:flex;justify-content:space-between;font-size:12px;color:#526b65;gap:6px}
+#cornerSpecs b{display:block;color:var(--ink);font-size:14px}
+#cornerPanel #cornerInfo{color:var(--teal);font-weight:600;font-size:12px}
+#cornerPanel p{font-size:13px}
+@media(max-width:420px){#modal:has(#cornerPanel){padding:16px}#cornerSpecs b{font-size:12px}#cornerPreview figcaption{font-size:11px}}
 </style>
 </head>
 <body>
@@ -264,6 +290,7 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
   <div class="split"><button id="export"><i data-i="download"></i><span>Export SVG</span></button><button id="menuBtn" title="More export options" aria-expanded="false" aria-label="More export options"><i data-i="down"></i></button>
   <div id="menu" hidden>
     <button id="sheetExport"><i data-i="sheet"></i>Current sheet SVG</button>
+    <button id="testMenu" data-corner hidden><i data-i="ruler"></i>Corner fit test SVG</button>
     <button id="kit"><i data-i="package"></i>Complete kit ZIP</button>
     <button id="backup"><i data-i="file"></i>Project JSON</button>
     <button id="instructions"><i data-i="book"></i>Assembly guide</button>
@@ -320,6 +347,7 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
       <label class="boxonly">Joint clearance<input data-key="fit" type="number" step="any"></label>
      </div>
      <p id="pitchInfo"></p>
+     <button id="testCorner" class="border wide" data-corner hidden><i data-i="ruler"></i>Corner fit test SVG</button>
      <p class="boxonly">For a glue-free fit, test zero joint clearance on scrap. A small negative value tightens the joints.</p>
     </section>
     <section id="features">
@@ -403,7 +431,7 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
  </aside>
  <section id="stage" aria-label="Project preview">
   <div id="shadow"></div>
-  <canvas id="model" aria-label="Assembly view. Drag to rotate. Use arrow keys to rotate and Home to reset." tabindex="0"></canvas>
+  <canvas id="model" aria-label="Assembly view. Drag with either mouse button to rotate. Use the wheel or zoom slider to zoom. Use arrow keys to rotate and Home to reset." tabindex="0"></canvas>
   <svg id="measure" aria-hidden="true"></svg>
   <div id="plan" hidden></div>
   <div class="modes float"><button data-mode="assembly" aria-pressed="true"><i data-i="cube"></i>Assembly</button><button data-mode="layout" aria-pressed="false"><i data-i="layout"></i>Cut layout</button></div>
@@ -416,7 +444,7 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
     <label id="explodeLabel">Explode<input type="range" id="explode" min="0" max="100" value="0" step="1"></label>
    </div>
    <div class="float" id="layoutTools" hidden><button id="labels" aria-pressed="true"><i data-i="tag"></i>Labels</button><span id="sheetSize"></span></div>
-   <div class="float zoom"><button class="icon" id="minus" aria-label="Zoom out"><i data-i="minus"></i></button><button class="clean" id="zoom" title="Reset zoom">100%</button><button class="icon" id="plus" aria-label="Zoom in"><i data-i="plus"></i></button><button class="icon" id="reset" title="Fit and reset view" aria-label="Fit and reset view"><i data-i="focus"></i></button></div>
+   <div class="float zoom"><button class="icon" id="minus" aria-label="Zoom out"><i data-i="minus"></i></button><input id="zoomRange" type="range" aria-label="Zoom percentage" min="55" max="500" value="100" step="1"><button class="clean" id="zoom" title="Reset zoom">100%</button><button class="icon" id="plus" aria-label="Zoom in"><i data-i="plus"></i></button><button class="icon" id="reset" title="Fit and reset view" aria-label="Fit and reset view"><i data-i="focus"></i></button></div>
   </div>
  </section>
  <aside class="right">
@@ -439,7 +467,7 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
   </div>
  </aside>
 </main>
-<footer><button id="status"><i data-i="check"></i><span></span></button><span id="statusText"></span><span class="spacer"></span><span id="hint">Drag to rotate · Scroll to zoom</span><button id="guide"><i data-i="book"></i>Guide</button><a class="back3d" href="Parts_Studio_V6_0.html#studio" target="_blank" rel="noopener">3D Parts Studio ↗</a><span class="version">v1.4</span></footer>
+<footer><button id="status"><i data-i="check"></i><span></span></button><span id="statusText"></span><span class="spacer"></span><span id="hint">Drag to rotate · Scroll to zoom</span><button id="guide"><i data-i="book"></i>Guide</button><a class="back3d" href="Parts_Studio_V6_0.html#studio" target="_blank" rel="noopener">3D Parts Studio ↗</a><span class="version">v1.5</span></footer>
 <dialog id="modal" aria-labelledby="modalTitle"><div class="dialog-head"><h2 id="modalTitle"></h2><button id="close" class="icon" aria-label="Close"><i data-i="x"></i></button></div><div id="modalBody"></div></dialog>
 <input type="file" id="load" accept=".json,application/json" hidden>
 <div role="status" id="toast" hidden></div>
@@ -644,6 +672,7 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
     return {tab,socket};
    }
    const x=joints('width',W,t),y=joints('depth',D,t),a=joints('front',fh-t,0),b=joints('back',wall-t,0);
+   m.cornerJoints={front:a,back:b};
    const shift=(rs,d)=>rs.map(([x,y,t])=>[x+d,y+d,t]);
    const pad=t+3;
    // Front and back rim tabs register a single lift-off panel in both axes.
@@ -765,6 +794,11 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
    m.notes.push('The entered travel exceeds an axis of the local machine preset. Verify it with the installed head.');
   if(s.kerf===0)m.notes.push('Kerf compensation is off. Check the size in your laser software.');
   if(s.gap<2*s.kerf)m.notes.push('The spacing is small relative to kerf. Check the scrap between cuts.');
+  compensate(parts,kerf);
+  if(L.decorate)L.decorate(m);
+  return m;
+ };
+ function compensate(parts,kerf){
   for(const p of parts){
    p.cut=L.offset(p.poly,kerf/2);
    p.cutBox=L.bounds(p.cut);
@@ -773,8 +807,39 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
     h.cut=rounded(h.x+k,h.y+k,h.w-2*k,h.h-2*k,Math.max(0,h.r-k));
    }
   }
-  if(L.decorate)L.decorate(m);
-  return m;
+ }
+ // Use the mating edge runs from this box. Never re-fit a smaller box to
+ // the target pitch, which would change both the tab and socket widths.
+ L.cornerTest=(m,end='front')=>{
+  check(m?.cornerJoints&&['front','back'].includes(end),'Select a box to test a corner.');
+  const {tab,socket}=m.cornerJoints[end],{t,kerf,fit,margin}=m.s;
+  const step=tab[0][0],width=round(Math.max(20,3*t+8));
+  const count=Math.min(tab.length,step*5<=72?2:1);
+  const name=(end==='front'?'Front':'Back')+' corner fit test';
+  // Trim only the plain stock beyond the last finger. On a small blank
+  // try one complete tab before asking for a larger offcut.
+  for(let n=count;n>=1;n--){
+   const high=round(tab[n-1][1]+Math.min(step,Math.max(t+2,8)));
+   const panel=(id,label,poly,pose)=>({id,label,poly,pose,b:L.bounds(poly),holes:[],engrave:[],score:[]});
+   const parts=[
+    panel('wall-socket','Socket wall',outline(0,0,width,high,{right:socket.slice(0,n)}),front(0,high)),
+    panel('wall-tab','Tab wall',outline(t,0,width,high,{left:tab.slice(0,n)}),side(width,high))
+   ];
+   compensate(parts,kerf);
+   const s={...m.s,name:name+' · '+m.s.name+' · Joint clearance '+fit+' mm · Finger '+round(step)+' mm',engrave:false,score:false};
+   s.sheetW=Math.min(s.sheetW,s.bedW);s.sheetH=Math.min(s.sheetH,s.bedH);
+   const across=round(2*(width+kerf+margin)+s.gap),down=round(high+kerf+2*margin);
+   if(across<=s.sheetW&&down<=s.sheetH){s.sheetW=across;s.sheetH=down;s.rotate=false}
+   const sample=L.pack({s,parts,outer:[width,width,high],inner:null,notes:[],end,step:round(step),count:n});
+   if(sample.missing.length||sample.sheets.length!==1)continue;
+   const sh=sample.sheets[0];
+   // A compact 1:1 page for scrap, with the project's margin on all sides.
+   s.sheetW=round(sh.right+margin);s.sheetH=round(sh.bottom+margin);
+   check(s.sheetW<=s.bedW&&s.sheetH<=s.bedH,'The corner test exceeds laser travel. Check the margin or machine setup.');
+   sh.fill=sample.fill=parts.reduce((sum,p)=>sum+L.area(p.poly),0)/(s.sheetW*s.sheetH);
+   return sample;
+  }
+  throw Error('Both samples must fit on one blank within laser travel. Check the stock size, margin and spacing.');
  };
 })(globalThis);
 </script>
@@ -966,7 +1031,7 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
  };
  function documentSVG(m,items,w,h,name){
   const lines=['<?xml version="1.0" encoding="UTF-8"?>','<svg xmlns="http://www.w3.org/2000/svg" width="'+n(w)+'mm" height="'+n(h)+'mm" viewBox="0 0 '+n(w)+' '+n(h)+'">',
-   '<title>'+escape(m.s.name)+' · '+escape(name)+'</title>','<desc>Laser Parts Studio 1.4. Units mm. Stock '+n(m.s.t)+' mm. Kerf '+n(m.s.kerf)+' mm applied to cuts'+(m.s.kind==='gauge'?' except the raw 20 mm square':'')+'. Black line engraving, blue score, red cuts. Confirm operations before cutting.</desc>'];
+   '<title>'+escape(m.s.name)+' · '+escape(name)+'</title>','<desc>Laser Parts Studio 1.5. Units mm. Stock '+n(m.s.t)+' mm. Kerf '+n(m.s.kerf)+' mm applied to cuts'+(m.s.kind==='gauge'?' except the raw 20 mm square':'')+'. Black line engraving, blue score, red cuts. Confirm operations before cutting.</desc>'];
   const groups=items.map(it=>[it.p.id,L.ops(it)]);
   for(const op of Object.keys(L.colors)){
    const paths=[];
@@ -1006,7 +1071,7 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
  };
  L.guide=m=>{
   const s=m.s;return [
-   'LASER PARTS STUDIO 1.4    /    Innov810','',s.name,'All sizes are in millimeters.',
+   'LASER PARTS STUDIO 1.5    /    Innov810','',s.name,'All sizes are in millimeters.',
    'Design   '+L.names[s.kind],...(m.slide?['Mechanism   '+(m.slide.type==='snap'?'Removable snap-in':'Captive'),'Lid clearance   '+s.lidGap+' mm']:[]),'Stock   '+s.material+' · '+s.t+' mm','Machine   '+s.laser,
    ...(s.laserModule||s.opticalW?['Laser module   '+s.laserModule+(s.opticalW?' · '+s.opticalW+' W rated optical output':''),'Confirm usable X and Y travel with the installed module and mount before cutting.']:[]),
    'Laser travel   '+s.bedW+' × '+s.bedH+' mm','Material blank   '+s.sheetW+' × '+s.sheetH+' mm','Blanks needed   '+m.sheets.length,'Margin   '+s.margin+' mm     Part gap   '+s.gap+' mm',
@@ -1271,6 +1336,58 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
    }
   }
  }
+ L.bindControls=({$,current,ready,move,renderSide,renderStage,reset})=>{
+ function zoom(k,absolute){
+  const view=current(),key=view.mode==='layout'?'planZoom':'zoom';
+  view[key]=Math.min(5,Math.max(.55,absolute??(k?view[key]*k:1)));
+  if(key==='planZoom'&&view[key]<=1)view.panX=view.panY=0;
+  move();
+ }
+ $('plus').onclick=()=>zoom(1.18);$('minus').onclick=()=>zoom(1/1.18);$('zoom').onclick=()=>zoom(0);
+ $('zoomRange').oninput=e=>zoom(1,+e.target.value/100);
+ function turn(dx,dy){
+  const view=current();
+  view.az=(view.az+dx*.009+Math.PI*2)%(Math.PI*2);
+  view.el=Math.max(-1.47,Math.min(1.55,view.el+dy*.008));
+  move();
+ }
+ let pointer;
+ for(const node of [$('model'),$('plan')]){
+  node.addEventListener('wheel',e=>{
+   if(!ready())return;
+   e.preventDefault();
+   if(!pointer&&e.deltaY)zoom(e.deltaY<0?1.12:1/1.12);
+  },{passive:false});
+  if(node===$('model'))node.oncontextmenu=e=>e.preventDefault();
+  node.onpointerdown=e=>{
+   if(!ready()||pointer||!(e.button===0||e.button===2&&node===$('model')))return;
+   node.setPointerCapture(e.pointerId);
+   pointer={pid:e.pointerId,x:e.clientX,y:e.clientY,id:e.target.closest('[data-part]')?.dataset.part,dist:0};
+  };
+  node.onpointermove=e=>{
+   if(pointer?.pid!==e.pointerId||!node.hasPointerCapture(e.pointerId))return;
+   const view=current();
+   const dx=e.clientX-pointer.x,dy=e.clientY-pointer.y;
+   pointer.x=e.clientX;pointer.y=e.clientY;pointer.dist+=Math.abs(dx)+Math.abs(dy);
+   if(node===$('model'))turn(dx,dy);
+   else{
+    const svg=node.querySelector('svg');if(!svg)return;
+    const scale=svg.getScreenCTM().a;
+    view.panX-=dx/scale;view.panY-=dy/scale;renderStage();
+   }
+  };
+  node.onpointerup=e=>{
+   if(pointer?.pid!==e.pointerId)return;
+   if(pointer.id&&pointer.dist<4){current().selected=pointer.id;renderSide();renderStage()}
+   pointer=null;
+  };
+  node.onpointercancel=node.onlostpointercapture=e=>{if(pointer?.pid===e.pointerId)pointer=null};
+ }
+ $('model').onkeydown=e=>{
+  if(e.key==='Home')reset();
+  if(e.key.startsWith('Arrow')){e.preventDefault();turn(e.key==='ArrowLeft'?-12:e.key==='ArrowRight'?12:0,e.key==='ArrowUp'?12:e.key==='ArrowDown'?-12:0)}
+ };
+ };
  L.viewer=(element,dimensionLayer,shadow)=>{
   const ctx=element.getContext('2d'),cache=new WeakMap();
   function paint(m,state){
@@ -1285,6 +1402,7 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
    const project=q=>[dot(right,q),dot(down,q),dot(eye,q)];
    const [X,Y,Z]=m.outer,ext=min(Math.max(25,Z*.64),max(X,Y)*.41)*state.explode;
    const list=[];
+   const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
    let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;
    for(const [i,p] of m.parts.entries()){
     if(state.hideLid&&p.id==='lid')continue;
@@ -1295,16 +1413,23 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
      if(m.slide.type==='snap'&&state.slide===1&&state.lifted)
       origin=add(origin,[0,0,1],m.slide.top+m.slide.height+max(10,min(Z*.45,45)));
     }
-    const o=project(add(origin,burst,ext)),u=project(U),v=project(V),n=project(N);
+    const world=add(origin,burst,ext),o=project(world),u=project(U),v=project(V),n=project(N);
     const b=p.b;
     for(const x of [b.x,b.x+b.w])for(const y of [b.y,b.y+b.h])for(const z of [0,-t]){
+     for(let k=0;k<3;k++){
+      const q=world[k]+U[k]*x+V[k]*y-N[k]*z;
+      lo[k]=min(lo[k],q);hi[k]=max(hi[k],q);
+     }
      const sx=o[0]+u[0]*x+v[0]*y+n[0]*z,sy=o[1]+u[1]*x+v[1]*y+n[1]*z;
      x0=min(sx,x0);y0=min(sy,y0);x1=max(sx,x1);y1=max(sy,y1);
     }
     list.push({p,i,o,u,v,n,N});
    }
-   const scale=min(w*.785/(x1-x0),h*.692/(y1-y0))*state.zoom;
-   const ox=w/2-scale*(x0+x1)/2,oy=h*.48-scale*(y0+y1)/2;
+   // Fit a world-space envelope, not each rotated silhouette. Keep
+   // both the pivot and CSS pixels per millimeter independent of orbit.
+   const span=hi.map((x,k)=>x-lo[k]),center=project(hi.map((x,k)=>(x+lo[k])/2));
+   const scale=ratio*min(W*.82/Math.hypot(span[0],span[1]),H*.76/Math.hypot(...span))*state.zoom;
+   const ox=w/2-scale*center[0],oy=h*.48-scale*center[1];
    const vec=q=>[q[0]*scale,q[1]*scale,q[2]],pos=q=>add(vec(q),[ox,oy,0]);
    for(const it of list){
     const {p,i,N}=it,o=pos(it.o),u=vec(it.u),v=vec(it.v),n=vec(it.n),back=n[2]<0;
@@ -1585,6 +1710,52 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
 </script>
 <script>'use strict';
 (function(L){
+ L.cornerDialog=(m,showDialog,saveFile)=>{
+  const $=id=>document.getElementById(id),s=m.s;
+  const fmt=x=>L.display(x,s.unit)+' '+s.unit;
+  const choice=m.joints.front.step!==m.joints.back.step;
+  showDialog('Corner fit test',`<div id="cornerPanel">
+   <div class="row"><b>${L.escape(s.material||'Stock')} · ${fmt(s.t)}</b>
+    ${choice?'<div class="seg"><button id="frontTest">Front</button><button id="backTest">Back</button></div>':'<small>Wall to wall</small>'}
+   </div>
+   <div id="cornerPreview">
+    <figure><svg id="cornerCuts" role="img" aria-label="Two cut outlines"></svg><figcaption>Cut from scrap</figcaption></figure>
+    <figure><canvas id="cornerModel" aria-label="Interlocking corner"></canvas><figcaption>Press together at 90°</figcaption></figure>
+   </div>
+   <div id="cornerSpecs"><span>Finger width<b id="cornerWidth"></b></span><span>Kerf<b>${fmt(s.kerf)}</b></span><span>Clearance<b>${fmt(s.fit)}</b></span></div>
+   <p id="cornerInfo" role="status"></p>
+   <p>Use the same stock and cut settings as the box. Import at 100% with no extra kerf offset. Match the two fingered edges and press gently.</p>
+   <p>Too loose? Reduce <b>Joint clearance</b>. Too tight? Increase it. Retest before cutting the box.</p>
+   <button class="primary wide" id="cornerSave"><i data-i="download"></i>Download fit test SVG</button>
+  </div>`);
+  const paint=L.viewer($('cornerModel'),document.createElement('div'),document.createElement('div'));
+  function select(end){
+   if(choice)for(const k of ['front','back'])$(k+'Test').setAttribute('aria-pressed',String(k===end));
+   $('cornerWidth').textContent=fmt(m.joints[end].step);
+   const save=$('cornerSave'),info=$('cornerInfo');
+   try{
+    const test=L.cornerTest(m,end),{sheetW:w,sheetH:h}=test.s;
+    const flat=$('cornerCuts');
+    flat.setAttribute('viewBox','0 0 '+w+' '+h);
+    flat.innerHTML=test.sheets[0].items.map(q=>'<path d="'+L.ops(q).outer[0]+'" fill="#fff1d8" stroke="#ce4d38" stroke-width="1.4" vector-effect="non-scaling-stroke"/>').join('');
+    $('cornerPreview').hidden=false;
+    paint(test,{az:.77,el:.36,zoom:1.08,explode:0,measure:false});
+    info.textContent='Two pieces · '+L.display(w,s.unit)+' × '+fmt(h)+' including margins. '+(test.count===1?'One tab':'Two tabs')+' from the '+end+' corner.';
+    const svg=L.svg(test,0);
+    save.disabled=false;
+    save.onclick=()=>saveFile(svg,L.filename(s)+'-'+end+'-corner-fit-test.svg','image/svg+xml');
+   }catch(e){
+    $('cornerPreview').hidden=true;info.textContent=e.message;
+    save.disabled=true;save.onclick=null;
+   }
+  }
+  if(choice)for(const end of ['front','back'])$(end+'Test').onclick=()=>select(end);
+  select('front');
+ };
+})(globalThis.Laser);
+</script>
+<script>'use strict';
+(function(L){
  const $=id=>document.getElementById(id),all=sel=>Array.from(document.querySelectorAll(sel)),txt=(id,text)=>$(id).textContent=text;
  const pose=()=>({az:.60,el:.58,measure:true,slide:0,lifted:false,hideLid:false,zoom:1,planZoom:1,panX:0,panY:0,labels:true,sheet:0,selected:'',explode:0,mode:'assembly',moving:false});
  const paint=L.viewer($('model'),$('measure'),$('shadow'));
@@ -1696,7 +1867,8 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
   all('[data-mode]').forEach(el=>press(el,el.dataset.mode===view.mode));
   txt('hint',layout?'Drag to pan · Scroll to zoom':'Drag to rotate · Scroll to zoom');
   txt('sheetSize',dims([s.sheetW,s.sheetH]));
-  txt('zoom',Math.round(100*(layout?view.planZoom:view.zoom))+'%');
+  const percent=Math.round(100*(layout?view.planZoom:view.zoom));
+  txt('zoom',percent+'%');$('zoomRange').value=percent;$('zoomRange').setAttribute('aria-valuetext',percent+'%');
   cancelAnimationFrame(frame);
   if(!m)return;
   if(layout){
@@ -1711,6 +1883,7 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
  })};
  function status(){
   L.burnSummary(m);
+  for(const b of all('[data-corner]')){b.hidden=!['open','lift','slide'].includes(s.kind);b.disabled=!m?.cornerJoints}
   const ok=m&&!m.missing.length&&!m.overTravel;
   const other=s.unit==='in'?'mm':'in';
   const alt=[s.sheetW,s.sheetH].map(n=>L.display(n,other)).join(' × ')+' '+other;
@@ -1858,51 +2031,15 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
   const x=pose();for(const k of ['az','el','zoom','planZoom','panX','panY','explode','slide','lifted','hideLid'])view[k]=x[k];renderStage()
  }
  $('reset').onclick=reset;
- function zoom(k){
-  const key=view.mode==='layout'?'planZoom':'zoom';
-  view[key]=k?Math.min(5,Math.max(.55,view[key]*k)):1;
-  if(key==='planZoom'&&view[key]<=1)view.panX=view.panY=0;
-  move();
- }
- $('plus').onclick=()=>zoom(1.18);$('minus').onclick=()=>zoom(1/1.18);$('zoom').onclick=()=>zoom(0);
- function turn(dx,dy){
-  view.az=(view.az+dx*.009+Math.PI*2)%(Math.PI*2);
-  view.el=Math.max(-1.47,Math.min(1.55,view.el+dy*.008));
-  move();
- }
- let pointer;
- for(const node of [$('model'),$('plan')]){
-  node.addEventListener('wheel',e=>{if(!m)return;e.preventDefault();zoom(e.deltaY<0?1.12:1/1.12)},{passive:false});
-  node.onpointerdown=e=>{
-   if(!m)return;
-   node.setPointerCapture(e.pointerId);
-   pointer={x:e.clientX,y:e.clientY,id:e.target.closest('[data-part]')?.dataset.part,dist:0};
-  };
-  node.onpointermove=e=>{
-   if(!pointer||!node.hasPointerCapture(e.pointerId))return;
-   const dx=e.clientX-pointer.x,dy=e.clientY-pointer.y;
-   pointer.x=e.clientX;pointer.y=e.clientY;pointer.dist+=Math.abs(dx)+Math.abs(dy);
-   if(node===$('model'))turn(dx,dy);
-   else{
-    const svg=node.querySelector('svg');if(!svg)return;
-    const scale=svg.getScreenCTM().a;
-    view.panX-=dx/scale;view.panY-=dy/scale;renderStage();
-   }
-  };
-  node.onpointerup=()=>{if(pointer?.id&&pointer.dist<4){view.selected=pointer.id;renderSide();renderStage()}pointer=null};
-  node.onpointercancel=()=>{pointer=null};
- }
- $('model').onkeydown=e=>{
-  if(e.key==='Home')reset();
-  if(e.key.startsWith('Arrow')){e.preventDefault();turn(e.key==='ArrowLeft'?-12:e.key==='ArrowRight'?12:0,e.key==='ArrowUp'?12:e.key==='ArrowDown'?-12:0)}
- };
- new ResizeObserver(()=>renderStage()).observe($('stage'));
+ L.bindControls({$,current:()=>view,ready:()=>!!m,move,renderSide,renderStage,reset});
+  new ResizeObserver(()=>renderStage()).observe($('stage'));
  function saveFile(content,name,type){
   const file=content instanceof Blob?content:new Blob([content],{type});
   const url=URL.createObjectURL(file),a=document.createElement('a');a.href=url;a.download=name;
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
   msg('Download requested · '+name);
  }
+ all('[data-corner]').forEach(b=>b.onclick=()=>{if(m?.cornerJoints)L.cornerDialog(m,showDialog,saveFile)});
  $('menuBtn').onclick=()=>{$('menu').hidden=!$('menu').hidden;$('menuBtn').setAttribute('aria-expanded',String(!$('menu').hidden))};
  document.addEventListener('click',e=>{if(!e.target.closest('#menuBtn')){$('menu').hidden=true;$('menuBtn').setAttribute('aria-expanded','false')}});
  function exportSheet(){
@@ -2018,7 +2155,7 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
    '<h3>Set the operations in your laser software</h3><p>Black paths are line engraving. Blue paths score the border. Cut red holes before red outlines. Confirm scale, operation order and settings in the machine preview. Sheet labels, dimensions and wood textures are for preview only.</p>'+
    (m?'<h3>Assembly</h3><ol>'+m.steps.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol>':'')+
    '<h3>Laser safety</h3><p>Use only approved stock and the manufacturer’s exhaust setup. Stay with the machine throughout the job. The design does not set power or speed. <a href="https://ehs.mit.edu/wp-content/uploads/MITEHS_Laser_Cutter_Guidance.pdf" target="_blank" rel="noopener noreferrer">MIT laser safety guidance ↗</a></p>'+
-   '<h3>Laser Parts Studio 1.4 · Innov810</h3><p>Saved designs stay in this browser, separate from 3D Parts Studio accounts. Save JSON backups to keep editable copies. Check the physical fit before relying on a part. <a href="mailto:contact@innov810.com">contact@innov810.com</a> · <a href="Parts_Studio_V6_0.html#privacy" target="_blank" rel="noopener">Site policies</a></p>');
+   '<h3>Laser Parts Studio 1.5 · Innov810</h3><p>Saved designs stay in this browser, separate from 3D Parts Studio accounts. Save JSON backups to keep editable copies. Check the physical fit before relying on a part. <a href="mailto:contact@innov810.com">contact@innov810.com</a> · <a href="Parts_Studio_V6_0.html#privacy" target="_blank" rel="noopener">Site policies</a></p>');
   $('calcGuide').onclick=calculator;
  }
  $('fitHelp').onclick=calculator;
