@@ -165,6 +165,91 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
 #plan svg{filter:drop-shadow(0 3px 8px #30493f0d)}
 #artwork .row .toggle{margin:0}
 @media(max-width:720px){#plan{padding:63px 6% 56px}}
+
+.machine-fields{grid-template-columns:1.25fr 1fr}
+#localMachine{background:#edf6f2;color:#315c52;padding:9px 11px;border-radius:8px}
+#moduleLine{color:var(--teal);font-weight:550}
+
+/* Material blank and calibration */
+.blankHead{margin-top:15px}.blankHead label{margin:0}
+#blankFit{font-size:12px;color:var(--teal);font-weight:550}
+#blankFit.bad,#kerfLesson .bad{color:#a73921}
+.kerfHelp{display:flex;width:100%;justify-content:flex-start;text-align:left;gap:8px;padding:8px 9px;margin-top:12px;background:#edf6f2;color:var(--teal)}
+.kerfHelp:hover{background:#e0f0ea}
+.kerfHelp svg{flex:none}.kerfHelp small{display:block;margin-top:2px;color:#456760;font-size:11.5px;font-weight:400;line-height:1.35}
+.kerfHelp i{margin-left:auto;width:15px;height:15px}
+#modal:has(#kerfLesson){width:min(725px,95vw);padding:0 24px 20px;max-height:94dvh}
+#modal:has(#kerfLesson) .dialog-head{position:sticky;top:0;background:white;padding:16px 0 12px;z-index:2;margin-bottom:0}
+#kerfLesson .kerfIntro{display:grid;grid-template-columns:35% 1fr;gap:18px;align-items:center}
+.kerfIntro svg{width:100%;display:block}
+#kerfLesson p{font-size:13px;line-height:1.48;color:#425752;margin-top:6px}
+#kerfLesson p:first-child{margin:0}
+#kerfLesson .kStep{margin-top:15px;padding-top:13px;border-top:1px solid var(--line)}
+#kerfLesson h3{display:flex;align-items:center;gap:9px;margin:0;font-size:15px;letter-spacing:-.25px}
+#kerfLesson h3 span,.readTitle b{display:inline-grid;place-items:center;flex:none;background:var(--teal);color:white;width:22px;height:22px;font-size:12px;border-radius:50%}
+#gaugeSVG{color:var(--teal);font-weight:600;padding:7px 12px}
+#gaugeStatus:not(:empty){margin-top:8px;font-size:12px;font-weight:600;color:var(--teal)}
+#kerfLesson .readings{gap:14px}
+#kerfLesson .reading{margin:12px 0 0;padding:10px 12px 12px;background:#f4f8f6;border:1px solid #dfebe5;border-radius:10px;line-height:1.4}
+#kerfLesson .reading:after{right:23px;bottom:22px}
+.readTitle{font-size:13px;font-weight:650;display:flex;align-items:center;color:var(--ink);gap:7px}
+.readTitle b{background:#d5ebe2;color:var(--deep);width:20px;height:20px}
+.caliper{width:100%;height:clamp(100px,13dvh,132px);display:block;margin:3px auto}
+.jawHint{display:block;text-align:center;font-size:12px;font-weight:500;color:#425852}
+#kerfLesson .resultBar{margin:12px 0 0;padding:12px 15px;background:#e8f5ef;border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+#computed{font-size:13px;line-height:1.5;font-variant-numeric:tabular-nums;color:#224540}
+#computed b,#computed small,#computed span{display:block}
+#computed strong{color:var(--deep);font-size:15px;font-weight:700}
+#kerfLesson #applyKerf{margin:0;padding:12px 20px;flex:none}
+#kerfLesson .kerfWhy{margin-top:12px}
+@media(max-width:600px){
+ #modal:has(#kerfLesson){padding:0 15px 16px}
+ #kerfLesson .kerfIntro{grid-template-columns:1fr;gap:10px}
+ .kerfIntro svg{width:min(100%,235px);margin:auto}
+ #kerfLesson .kStep .row{flex-wrap:wrap}
+ #kerfLesson .reading{padding:8px}
+ #kerfLesson .reading:after{right:15px;bottom:18px}
+ #kerfLesson .reading input{font-size:13px;padding-left:7px}
+ #kerfLesson .readings{gap:8px}
+ .caliper{height:auto;margin-block:9px}
+ .jawHint{min-height:32px;display:grid;place-items:center;line-height:1.3;font-size:11.5px}
+ #kerfLesson .resultBar{flex-direction:column;align-items:stretch;padding:11px 12px}
+ #kerfLesson h3{font-size:14px;gap:6px}
+ #gaugeSVG{font-size:12px;padding:7px 9px;gap:4px}
+ .readTitle{font-size:12px;gap:5px}
+}
+@media(max-width:360px){#kerfLesson .readings{grid-template-columns:1fr}.jawHint{min-height:0}}
+
+#slideControl{margin-top:12px;padding:10px 12px;background:var(--wash);border-radius:9px}
+#slideControl label,#travelLabel{font-size:12px;font-weight:600;color:var(--deep);margin:0}
+#travelLabel{font-variant-numeric:tabular-nums}
+#slideTravel{width:100%;display:block;margin:7px 0 5px;touch-action:pan-y}
+#slideNote{margin:0;color:#355750;line-height:1.4}
+#slideChoice{display:block;margin-top:12px}
+#alignTabs{margin-top:6px;padding:2px 0;color:var(--deep);text-decoration:underline;text-underline-offset:3px}
+
+.burnAccess{padding:10px 16px}
+.burnLink{display:flex;align-items:center;justify-content:space-between;gap:4px;width:100%;text-align:left;border:1px solid #c1dfd6;border-radius:8px;background:var(--wash);color:var(--deep);padding:9px 12px;font-size:12.5px}
+.burnLink:hover{background:#d4ede6}
+#burnStockLink{display:grid;margin-top:12px}#burnQuick{color:#325c51;line-height:1.4;font-size:11.7px}
+#modal:has(#burnPanel){width:min(546px,95vw)}
+.burnStock{display:flex;align-items:center;justify-content:space-between;gap:6px;overflow-wrap:anywhere}
+.burnStock .link{white-space:nowrap}
+.burnControls{margin:12px 0;align-items:flex-end}
+.burnControls>label{width:40%;position:relative}
+.burnControls .seg{margin-top:6px;min-height:36px}.burnControls .seg button{white-space:nowrap;padding-inline:11px}
+#burnPanel .burnCaption{color:var(--deep);font-weight:600;font-size:12px;margin:16px 0 6px}
+#burnResults table{border-spacing:0;width:100%;font-size:13px;font-variant-numeric:tabular-nums;text-align:right}
+#burnResults th,#burnResults td{padding:9px 6px;border-bottom:1px solid var(--line)}
+#burnResults th{background:var(--wash);color:var(--deep);font-weight:600;font-size:12px}
+#burnResults :is(td,th):first-child{text-align:left}
+#burnResults td:first-child:before{display:inline-block;content:"";width:9px;height:9px;border-radius:2px;margin-right:6px;background:#242929}
+#burnResults [data-op=cut] td:first-child:before{background:#e34945}
+#burnResults [data-op=score] td:first-child:before{background:#3a71df}
+#burnPanel .burnCaution{padding:10px 12px;border-radius:7px;color:#704319;background:#fff4e4}
+#burnPanel p{font-size:12.5px;margin-block:11px}
+#burnPanel summary{cursor:pointer;color:var(--teal);font-size:13px;font-weight:600}
+@media(max-width:450px){#modal:has(#burnPanel){padding:15px}#burnResults :is(td,th){padding:8px 3px;font-size:11.5px}.burnControls .seg button{padding-inline:6px}.burnControls label{font-size:11px}}
 </style>
 </head>
 <body>
@@ -197,6 +282,16 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
     <section id="boxStyles">
      <div class="row"><h2>Box style</h2><button id="moreDesigns" class="link">All designs<i data-i="right"></i></button></div>
      <div class="types"><button data-kind="open"><span></span>Open tray</button><button data-kind="lift"><span></span>Lift-off lid</button><button data-kind="slide"><span></span>Sliding lid</button></div>
+     <label id="slideChoice" hidden>Sliding mechanism
+      <select data-key="slideType" id="slideType"><option value="snap">Snap-in · Removable</option><option value="captive">Captive · Fixed tracks</option></select>
+     </label>
+     <div id="slideControl" hidden>
+      <div class="row"><label for="slideTravel">Slide lid</label><output id="travelLabel" for="slideTravel"></output></div>
+      <input id="slideTravel" type="range" min="0" max="100" value="0" aria-describedby="slideNote">
+      <p id="slideNote"></p>
+      <button id="alignTabs" class="link" hidden>Slide to stop</button>
+     </div>
+     <p id="liftNote" hidden>Four tabs on the rim locate the one-piece lid. Lift straight up to open.</p>
     </section>
     <section id="boxDims">
      <div class="row"><h2>Dimensions</h2><div class="seg mini" aria-label="Units"><button data-unit="mm">mm</button><button data-unit="in">in</button></div></div>
@@ -214,10 +309,10 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
      <div class="row"><h2>Fit gauge</h2><button class="link" data-new>All designs<i data-i="right"></i></button></div>
      <p>Cut this sample on scrap from the same sheet. Fit a piece of your stock into each slot to compare clearances.</p>
      <p>Measure the loose square and its opening with calipers. These two edges use an uncompensated cut.</p>
-     <button class="border wide" data-calc>Calculate kerf<i data-i="right"></i></button>
+     <button class="border wide" data-calc>Measure kerf<i data-i="right"></i></button>
     </section>
     <section id="joints">
-     <div class="row"><h2 id="fitHeading">Finger joints</h2><button class="link" id="fitHelp" title="About kerf and fit"><i data-i="info"></i>Fit guide</button></div>
+     <div class="row"><h2 id="fitHeading">Finger joints</h2><button class="link" id="fitHelp" title="About kerf and fit"><i data-i="info"></i>Kerf &amp; fit</button></div>
      <div class="fields">
       <label>Thickness<input data-key="t" type="number" step="any"></label>
       <label class="boxonly">Finger width<input data-key="pitch" type="number" step="any"></label>
@@ -225,10 +320,11 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
       <label class="boxonly">Joint clearance<input data-key="fit" type="number" step="any"></label>
      </div>
      <p id="pitchInfo"></p>
+     <p class="boxonly">For a glue-free fit, test zero joint clearance on scrap. A small negative value tightens the joints.</p>
     </section>
     <section id="features">
      <h2>Box details</h2>
-     <label class="toggle" id="lidSwitch">Finger hole in lid<input type="checkbox" data-key="pull"></label>
+     <label class="toggle" id="lidSwitch"><span id="pullText">Finger hole in lid</span><input type="checkbox" data-key="pull"></label>
      <label class="toggle">Side handles<input type="checkbox" data-key="handles"></label>
      <label class="toggle">Divider grid<input type="checkbox" data-key="grid"></label>
      <div id="dividerSettings" hidden><div class="fields"><label>Columns<input data-key="cols" type="number" min="2" max="8" step="1"></label><label>Rows<input data-key="rows" type="number" min="2" max="8" step="1"></label></div><p id="cellInfo"></p></div>
@@ -253,22 +349,57 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
     </div>
    </div>
    <div class="pane" id="stock" hidden>
-    <section><h2>Laser &amp; stock</h2>
-     <label>Machine name<input data-key="laser" type="text" maxlength="44"></label>
-     <label>Material<input type="text" data-key="material" maxlength="48"></label>
+    <section id="materialFit">
+     <div class="row"><h2>Material &amp; fit</h2><div class="seg mini" aria-label="Project units"><button data-unit="mm">mm</button><button data-unit="in">in</button></div></div>
+     <label>Material<input type="text" data-key="material" list="burnMaterials" maxlength="48"></label>
+     <datalist id="burnMaterials"><option value="Birch plywood"><option value="Basswood plywood"><option value="Poplar plywood"><option value="Plywood"><option value="MDF"><option value="Pine"><option value="Basswood"></datalist>
      <div class="fields"><label>Thickness<input data-key="t" type="number" step="any"></label><label>Kerf<input data-key="kerf" type="number" step="any"></label></div>
-     <button class="link calc" data-calc>Calculate kerf<i data-i="right"></i></button>
+     <button class="kerfHelp" data-calc>
+      <svg viewBox="0 0 48 42" width="44" height="40" aria-hidden="true">
+       <path fill="#365754" d="M14 2H34V8H32L28 15H20L16 8H14Z"/><path stroke="#8dbab1" d="M16 5H32M19 9H29"/>
+       <path fill="#fbe1b2" stroke="#aa7140" d="M2 22H20V37H2ZM28 22H46V37H28Z"/><path stroke="#d29858" d="M2 27H20M2 32H20M28 27H46M28 32H46"/>
+       <path stroke="#e75338" stroke-width="2.3" d="M24 15V39"/><path d="M20 22H28V37H20Z" fill="#ee613c" opacity=".25"/>
+      </svg>
+      <span><b>How to measure kerf</b><small>See the cut and calculate its width.</small></span><i data-i="right"></i>
+     </button>
+     <div class="row blankHead"><label for="blankSize">Material blank</label><button id="swapBlank" class="link" title="Swap blank width and height"><i data-i="swap"></i>Swap</button></div>
+     <select id="blankSize">
+      <option value="304.8,304.8">12 × 12 in</option>
+      <option value="152.4,304.8">6 × 12 in</option>
+      <option value="304.8,406.4">12 × 16 in</option>
+      <option value="304.8,457.2">12 × 18 in</option>
+      <option value="304.8,508">12 × 20 in</option>
+      <option value="304.8,609.6">12 × 24 in</option>
+      <option value="210,297">A4 · 210 × 297 mm</option>
+      <option value="300,300">300 × 300 mm</option>
+      <option value="300,400">300 × 400 mm</option>
+      <option value="400,400">400 × 400 mm</option>
+      <option value="custom">Custom size</option>
+     </select>
+     <div class="fields"><label>Blank width (X)<input type="number" data-key="sheetW" step="any"></label><label>Blank height (Y)<input type="number" data-key="sheetH" step="any"></label></div>
+     <p id="blankFit" aria-live="polite"></p>
     </section>
-    <section><div class="row"><h2>Usable work area</h2><div class="seg mini"><button data-unit="mm">mm</button><button data-unit="in">in</button></div></div>
-     <p>Use the smaller of your stock and the laser’s usable area. Multiple sheets are arranged automatically.</p>
-     <div class="fields"><label>Width<input type="number" data-key="bedW" step="any"></label><label>Depth<input type="number" data-key="bedH" step="any"></label><label>Edge margin<input type="number" data-key="margin" step="any"></label><label>Part spacing<input type="number" data-key="gap" step="any"></label></div>
-     <label class="toggle">Allow 90° rotation<input type="checkbox" data-key="rotate"></label>
-     <p>Turn off rotation to preserve the panel orientation relative to the grain.</p>
+    <section>
+     <div class="row"><h2>Sheet layout</h2><button id="inspectBlank" class="link">Cut layout<i data-i="right"></i></button></div>
+     <div class="fields"><label>Edge margin<input type="number" data-key="margin" step="any"></label><label>Part spacing<input type="number" data-key="gap" step="any"></label></div>
+     <label class="toggle">Allow 90° part rotation<input type="checkbox" data-key="rotate"></label>
+     <p>Each sheet uses one blank. Turn off rotation to keep the grain direction consistent.</p>
+    </section>
+    <section><div class="row"><h2>Laser setup</h2><button class="link" id="useMachine" hidden>Use local preset</button></div>
+     <label>Machine name<input data-key="laser" type="text" maxlength="44"></label>
+     <div class="fields machine-fields">
+      <label>Laser module<input data-key="laserModule" type="text" maxlength="44" placeholder="Optional"></label>
+      <label data-suffix="W">Optical output<input data-key="opticalW" min="0" type="number" step="any" placeholder="Optional"></label>
+     </div>
+     <div class="fields"><label>X travel<input type="number" data-key="bedW" step="any"></label><label>Y travel<input type="number" data-key="bedH" step="any"></label></div>
+     <button class="burnLink" data-burn id="burnStockLink"><b>LightBurn estimates ↗</b><small id="burnQuick"></small></button>
+     <p id="localMachine" hidden></p>
+     <p>Travel sets the largest blank the laser can cover. The SVG contains no power or speed settings.</p>
     </section>
     <section><button class="border wide" id="gauge"><i data-i="ruler"></i>Open fit gauge</button></section>
    </div>
   </div>
-  <button id="stockLink" class="stockLink"><i data-i="layers"></i><span><b id="material"></b><small id="stockLabel"></small></span><i data-i="sliders"></i></button>
+  <button id="stockLink" class="stockLink"><i data-i="layers"></i><span><b id="material"></b><small id="moduleLine" hidden></small><small id="stockLabel"></small></span><i data-i="sliders"></i></button>
  </aside>
  <section id="stage" aria-label="Project preview">
   <div id="shadow"></div>
@@ -293,7 +424,7 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
    <section id="sheetPanel">
     <div class="row"><h2>Sheet plan</h2><div class="pager"><button id="prev" aria-label="Previous sheet" class="icon"><i data-i="left"></i></button><span id="sheetCount"></span><button id="next" class="icon" aria-label="Next sheet"><i data-i="right"></i></button></div></div>
     <button id="mini" title="Inspect cut layout" aria-label="Inspect cut layout"></button>
-    <div class="row summary"><span id="bedSize"></span><span id="coverage"></span></div>
+    <div class="row summary"><span id="blankReadout"></span><span id="coverage"></span></div>
    </section>
    <section class="parts">
     <div class="row"><h2>Parts <span id="count"></span></h2><small id="length"></small></div>
@@ -301,22 +432,24 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
    </section>
    <section id="warnings" hidden></section>
   </div>
+  <div class="burnAccess"><button id="burnOpen" class="burnLink" data-burn><b>LightBurn estimates</b><i data-i="right"></i></button></div>
   <div class="legend">
    <div class="row"><h3>SVG operations</h3><button id="help" class="icon" title="Setup and safety" aria-label="Setup and safety"><i data-i="info"></i></button></div>
    <div class="keys"><span>Cut</span><span>Score</span><span>Engrave</span></div>
   </div>
  </aside>
 </main>
-<footer><button id="status"><i data-i="check"></i><span></span></button><span id="statusText"></span><span class="spacer"></span><span id="hint">Drag to rotate · Scroll to zoom</span><button id="guide"><i data-i="book"></i>Guide</button><a class="back3d" href="Parts_Studio_V6_0.html#studio" target="_blank" rel="noopener">3D Parts Studio ↗</a><span class="version">v1.0</span></footer>
-<dialog id="modal"><div class="dialog-head"><h2 id="modalTitle"></h2><button id="close" class="icon" aria-label="Close"><i data-i="x"></i></button></div><div id="modalBody"></div></dialog>
+<footer><button id="status"><i data-i="check"></i><span></span></button><span id="statusText"></span><span class="spacer"></span><span id="hint">Drag to rotate · Scroll to zoom</span><button id="guide"><i data-i="book"></i>Guide</button><a class="back3d" href="Parts_Studio_V6_0.html#studio" target="_blank" rel="noopener">3D Parts Studio ↗</a><span class="version">v1.4</span></footer>
+<dialog id="modal" aria-labelledby="modalTitle"><div class="dialog-head"><h2 id="modalTitle"></h2><button id="close" class="icon" aria-label="Close"><i data-i="x"></i></button></div><div id="modalBody"></div></dialog>
 <input type="file" id="load" accept=".json,application/json" hidden>
 <div role="status" id="toast" hidden></div>
 <script>'use strict';
 (function(root){
  const L=root.Laser={};
- L.defaults={name:'Keepsake box',kind:'lift',dim:'outer',w:160,d:110,h:74,t:3,kerf:.15,fit:.1,pitch:14,lidGap:.35,handles:false,pull:false,grid:false,cols:3,rows:2,
-  laser:'Custom laser',material:'Birch plywood',bedW:400,bedH:400,margin:5,gap:3,rotate:true,unit:'mm',
+ L.defaults={name:'Keepsake box',kind:'lift',slideType:'snap',dim:'outer',w:160,d:110,h:74,t:3,kerf:.15,fit:0,pitch:14,lidGap:.35,handles:false,pull:false,grid:false,cols:3,rows:2,
+  laser:'Custom laser',laserModule:'',opticalW:0,material:'Birch plywood',bedW:400,bedH:400,sheetW:304.8,sheetH:304.8,margin:5,gap:3,rotate:true,unit:'mm',
   face:'lid',text:'WANDER',art:'range',artWidth:69,engrave:true,score:false,tagW:82,tagH:42,tagR:6,tagHole:true};
+ L.localMachine=null;
  L.names={open:'Open tray',lift:'Lift-off lid',slide:'Sliding lid',tag:'Tags & signs',gauge:'Fit gauge'};
  const round=L.round=x=>Math.round(x*10000)/10000;
  L.mm=n=>String(Math.round(n*100)/100);
@@ -382,7 +515,7 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
  const front=(y,z,burst=[0,-1,0])=>[[0,y,z],[1,0,0],[0,0,-1],[0,-1,0],burst];
  const side=(x,z,burst=[1,0,0])=>[[x,0,z],[0,1,0],[0,0,-1],[1,0,0],burst];
  L.dimensions=s=>{
-  const loss=s.kind==='lift'?3*s.t:s.kind==='slide'?4*s.t+s.lidGap:s.t;
+  const loss=s.kind==='lift'?2*s.t:s.kind==='slide'?4*s.t+s.lidGap:s.t;
   const adds=[2*s.t,2*s.t,loss];
   const outer=[s.w,s.d,s.h].map((n,i)=>round(n+(s.dim==='inner'?adds[i]:0)));
   const inner=outer.map((n,i)=>round(n-adds[i]));
@@ -390,21 +523,40 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
  };
  function validate(s){
   check(Object.hasOwn(L.names,s.kind),'Choose a design.');
+  check(['snap','captive'].includes(s.slideType),'Choose a sliding lid style.');
   check(['inner','outer'].includes(s.dim)&&['mm','in'].includes(s.unit),'Check the dimension settings.');
   for(const k of ['handles','pull','grid','rotate','engrave','score','tagHole'])check(typeof s[k]==='boolean','Invalid option in the project.');
-  for(const k of ['name','laser','material','text','face','art'])check(typeof s[k]==='string'&&s[k].length<=90,'Check project text fields.');
-  range(s.t,.5,18,'Thickness in mm');range(s.kerf,0,Math.min(.95,s.t*.6),'Kerf in mm');range(s.fit,0,1,'Joint clearance in mm');
+  for(const k of ['name','laser','laserModule','material','text','face','art'])check(typeof s[k]==='string'&&s[k].length<=90,'Check project text fields.');
+  range(s.t,.5,18,'Thickness in mm');range(s.kerf,0,Math.min(.95,s.t*.6),'Kerf in mm');range(s.fit,-.1,1,'Joint clearance in mm');
   range(s.pitch,3,90,'Finger width in mm');range(s.lidGap,.05,3,'Lid clearance in mm');
-  range(s.bedW,40,3000,'Sheet width in mm');range(s.bedH,40,3000,'Sheet depth in mm');
+  range(s.opticalW,0,5000,'Rated optical output in watts');
+  range(s.bedW,40,3000,'Laser X travel in mm');range(s.bedH,40,3000,'Laser Y travel in mm');
+  range(s.sheetW,1,3000,'Blank width in mm');range(s.sheetH,1,3000,'Blank height in mm');
   range(s.margin,0,100,'Margin in mm');range(s.gap,.5,50,'Spacing in mm');
-  check(2*s.margin+10<Math.min(s.bedW,s.bedH),'Reduce the sheet margin.');
+  check(2*s.margin<Math.min(s.sheetW,s.sheetH),'Choose a smaller margin or a larger blank.');
   range(s.artWidth,3,1800,'Artwork width in mm');
   for(const k of ['w','d','h','tagW','tagH'])range(s[k],10,2000,'Dimensions in mm');
   for(const k of ['cols','rows'])check(Number.isInteger(s[k])&&s[k]>=2&&s[k]<=8,'Choose 2 to 8 rows and columns.');
   range(s.tagR,0,100,'Corner radius in mm');
  }
+ // Only the two spring tips move in the preview. Estimate the deflection
+ // from the ramp overlap with the front post. Keep the cut outline relaxed.
+ L.sliderOutline=(m,p,distance)=>{
+  if(p.id!=='lid'||m.slide?.type!=='snap'||!distance)return p.poly;
+  const {start,peak,flat,bite,tail,arm,relief}=m.slide,{t,lidGap:c}=m.s;
+  const flex=Math.min(bite,bite+.45*(start+distance-peak),bite+.32*(peak+flat-t-distance));
+  if(flex<=0)return p.poly;
+  const w=m.inner[0]-2*c,len=m.outer[1]-t-c;
+  return p.poly.map(([x,y])=>{
+   const d=len-y;
+   if(d<t+relief-.0001||d>tail+.0001||Math.min(x,w-x)>arm+.0001)return [x,y];
+   return [x+(x<w/2?flex:-flex),y];
+  });
+ };
  L.design=function(values){
-  const s={...L.defaults,...values};validate(s);
+  const s={...L.defaults,...values};
+  if(s.kind==='slide'&&s.slideType==='snap'&&values?.pull===undefined)s.pull=true;
+  validate(s);
   const {t,kerf,fit,pitch,lidGap:c,kind}=s;
   const m={s,parts:[],notes:[],steps:[],joints:{}},parts=m.parts;
   function piece(id,label,poly,pose,safe){
@@ -413,19 +565,18 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
    const part={id,label,poly,pose,b,safe,holes:[],engrave:[],score:[]};
    parts.push(part);return part;
   }
-  function rect(id,label,x,y,w,h,pose,safe){return piece(id,label,outline(x,y,x+w,y+h),pose,safe)}
   function hole(p,x,y,w,h,r,raw=false){p.holes.push({x,y,w,h,r,raw,poly:rounded(x,y,w,h,r)})}
   if(kind==='gauge'){
-   const pitch=Math.max(13,t+6),W=pitch*7+36,H=44;
-   const gaps=Array.from({length:7},(_,i)=>round(i*.05));
+   const gaps=[-.10,-.05,0,.05,.10,.15,.20,.25,.30];
+   const pitch=Math.max(13,t+6),W=pitch*gaps.length+36,H=44;
    const slots=gaps.map((g,i)=>{const mid=(i+.5)*pitch;return [mid-(t+g)/2,mid+(t+g)/2,-17]});
-   check(t>kerf+.05,'Choose thicker stock or a smaller kerf for the gauge.');
+   check(t+gaps[0]>kerf+.05,'Choose thicker stock or a smaller kerf for the gauge.');
    const p=piece('gauge','Fit gauge',outline(0,0,W,H,{top:slots}),top(0,H,t));
    hole(p,W-28,12,20,20,0,true);
    p.marks=gaps.map((g,i)=>[(i+.5)*pitch,24,g.toFixed(2),2.5]);
-   p.marks.push([pitch*3.5,35,'FIT  MM',3],[W-18,6,'20 MM',2.5]);
+   p.marks.push([pitch*gaps.length/2,35,'FIT  MM',3],[W-18,6,'20 MM',2.5]);
    m.outer=[W,H,t];m.inner=null;
-   m.steps=['The small square uses a 20 mm uncompensated cut. Measure its outside width and the opening in the gauge. Half their difference is the measured kerf.','Enter that kerf and cut a second gauge. Try an offcut of your stock in each slot. The labels give total clearance in mm. Only the box finger joints use the selected joint clearance.'];
+   m.steps=['Cut the gauge using the same stock and settings as the project. The 20 mm square has no kerf compensation. Keep any extra offset off.', 'Zero your calipers. Measure the opening with the inside jaws and the loose square with the outside jaws, both along the same axis. Subtract the square width from the opening width and divide by two to get the full kerf.', 'Enter the result in Kerf and cut a second gauge. Try an offcut in each slot. Labels give clearance in mm. Negative slots are tighter. Start at zero, then use the lightest press fit that holds. Never force brittle stock.'];
   }else if(kind==='tag'){
    const W=s.tagW,H=s.tagH,r=s.tagR;
    check(2*r<=Math.min(W,H),'Reduce the corner radius to half the shorter side or less.');
@@ -438,9 +589,43 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
    m.steps=['Engrave the face and score the border first. Cut the hanging hole before the outside edge.'];
   }else{
    const dims=L.dimensions(s),[W,D,H]=m.outer=dims.outer,[iw,id,ih]=m.inner=dims.inner;
-   const slide=kind==='slide',lift=kind==='lift',wall=H-(lift?t:0),fh=wall-(slide?2*t+c:0),rail=Math.max(7,2*t);
+   const slide=kind==='slide',lift=kind==='lift',wall=H-(lift?t:0);
+   const snap=slide&&s.slideType==='snap';
+   // The slider runs under a 2t bridge. The removable version has two loading gates.
+   // Its underside bears on the front rim and the two slot floors.
+   const slotTop=2*t,slotH=t+c,slotFloor=slotTop+slotH;
+   const fh=slide?wall-slotFloor:wall;
+   const relief=Math.max(1.35,2*kerf+.65,c+.85),arm=Math.max(1.4,Math.min(2.7,.55*t),kerf*2.5);
+   const land=Math.max(1.5*t,3,snap?relief+1+c/.45:0),slotStart=t+land,slotEnd=D-slotStart;
+   const ear=round(snap?Math.max(4.5,1.5*t):Math.max(2*t,Math.min(Math.max(6,4*t),.14*id)));
+   const available=round(slotEnd-slotStart-ear);
    check(Math.min(iw,id)>Math.max(16,4*t)&&ih>Math.max(9,2*t),'Increase the box dimensions or choose thinner stock. Leave room for three fingers and the lid.');
-   check(!slide||iw>2*rail+Math.max(12,2*c+8),'The sliding lid needs more room between the rails.');
+   if(slide){
+    check(c<=t/2,'Reduce lid clearance to half the material thickness or less so the tabs stay engaged.');
+    if(!snap)check(available>=Math.max(8,id*.4),'Increase box depth or reduce thickness to give the sliding lid enough travel.');
+    m.slide={type:s.slideType,start:round(slotStart),end:round(slotEnd),height:round(slotH),top:round(slotTop),ear,travel:available};
+    if(snap){
+     check(c<=Math.min(.85,t*.34),'Reduce lid clearance for the snap fingers or choose Captive.');
+     // The lip bears against the front ends of the side walls. The ramp
+     // crosses the inside wall just beyond the front end of the slot.
+     const bite=Math.min(.38,t*.17),peak=slotStart+c*.5+bite/.45;
+     const flat=Math.max(.75,kerf*1.6),tail=peak+flat+(c+bite)/.32;
+     const root=peak+flat+Math.max(21,Math.sqrt(1.5*arm*bite/.0022));
+     const gateGap=Math.max(.35,c),catchEnd=round(tail+gateGap);
+     // Short boxes in thick stock need an earlier stop. Keep enough
+     // movement for the spring tips to clear the front posts on lifting.
+     const room=slotEnd-ear-catchEnd-Math.max(2*t,4);
+     const release=round(Math.max(10,tail-t+1.5,Math.min(ear+2*t,room)));
+     // The forward edge of the lift-out notch is the hard stop. Leave
+     // the extra insertion clearance behind the tabs at full travel.
+     const gateLo=round(slotEnd-ear-release),gateHi=round(slotEnd-release+2*gateGap);
+     check(root+relief+2<slotEnd-ear&&gateLo-catchEnd>=Math.max(t,4)-.0001,
+      'Increase depth for the snap fingers and lift-out notches, or choose Captive.');
+     check(iw-2*c>2*(arm+relief+3)+5,'Widen the lid for the snap fingers or choose Captive.');
+     Object.assign(m.slide,{travel:release,gateLo,gateHi,catchEnd,
+      arm,relief,bite,peak,flat,tail,root});
+    }
+   }
    check(kind==='open'||c<t,'Lid clearance must be smaller than the stock thickness.');
    // Paired edges share one set of break points. The base owns the
    // four bottom corner cubes and the long walls own the upper corners.
@@ -461,45 +646,91 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
    const x=joints('width',W,t),y=joints('depth',D,t),a=joints('front',fh-t,0),b=joints('back',wall-t,0);
    const shift=(rs,d)=>rs.map(([x,y,t])=>[x+d,y+d,t]);
    const pad=t+3;
+   // Front and back rim tabs register a single lift-off panel in both axes.
+   const seat=Math.min(iw*.22,Math.max(12,3*t));
+   const rim=lift?[.25,.75].map(f=>[t+iw*f-seat/2,t+iw*f+seat/2,t]):[];
+   const notches=rim.map(([a,b])=>[a-c,b+c,-(t+c)]);
    piece('bottom','Bottom',outline(0,0,W,D,{top:x.socket,bottom:x.socket,left:y.socket,right:y.socket}),top(0,D,t,[0,0,-1.4]));
-   piece('front','Front',outline(0,0,W,fh-t,{bottom:x.tab,left:a.socket,right:a.socket}),front(0,fh),[pad,3,W-2*pad,fh-t-6]);
-   piece('back','Back',outline(0,0,W,wall-t,{bottom:x.tab,left:b.socket,right:b.socket}),[[W,D,wall],[-1,0,0],[0,0,-1],[0,1,0],[0,1,0]],[pad,3,W-2*pad,wall-t-6]);
+   piece('front','Front',outline(0,0,W,fh-t,{top:rim,bottom:x.tab,left:a.socket,right:a.socket}),front(0,fh),[pad,3,W-2*pad,fh-t-6]);
+   piece('back','Back',outline(0,0,W,wall-t,{top:rim,bottom:x.tab,left:b.socket,right:b.socket}),[[W,D,wall],[-1,0,0],[0,0,-1],[0,1,0],[0,1,0]],[pad,3,W-2*pad,wall-t-6]);
    for(const left of [true,false]){
     const lead=shift(a.tab,wall-fh),rear=b.tab;
     const shape=outline(t,0,D-t,wall-t,{bottom:y.tab,left:left?rear:lead,right:left?lead:rear});
+    if(snap){
+     // A short L-shaped notch at the rear. Mirror in the left wall's
+     // reversed depth axis without changing the contour winding.
+     const {gateLo,gateHi}=m.slide;
+     const notch=[[gateLo,0],[gateLo,slotFloor],[slotEnd,slotFloor],
+      [slotEnd,slotTop],[gateHi,slotTop],[gateHi,0]];
+     if(left)notch.reverse();
+     shape.splice(1,0,...notch.map(([x,y])=>[round(left?D-x:x),round(y)]));
+    }
     const pose=left?[[0,D,wall],[0,-1,0],[0,0,-1],[-1,0,0],[-1,0,0]]:side(W,wall);
     const p=piece(left?'left':'right',left?'Left side':'Right side',shape,pose,[pad,3,D-2*pad,wall-t-6]);
+    if(slide){
+     // The front catch is isolated from the rear notch by solid material.
+     const end=snap?m.slide.catchEnd:slotEnd;
+     hole(p,left&&snap?D-end:slotStart,slotTop,end-slotStart,slotH,0);
+     p.safe=[pad,slotFloor+3,D-2*pad,wall-t-slotFloor-6];
+    }
     if(s.handles){
-     const y0=(slide?3*t+c:0)+Math.max(6,1.6*t),width=Math.min(74,(D-2*pad)*.68);
+     const y0=(slide?slotFloor:0)+Math.max(6,1.6*t),width=Math.min(74,(D-2*pad)*.68);
      check(width>=26&&wall-t-y0>=21,'Side handles need a deeper or taller box. Increase its size or turn the handles off.');
      hole(p,(D-width)/2,y0,width,14,7);
      p.safe=[pad,y0+17,D-2*pad,wall-t-y0-20];
     }
    }
-   m.steps.push('Dry-fit the bottom, front and back. Fit the sides into the matching fingers and check both diagonals. Keep the tabs free of debris.');
-   if(lift||slide){
-    const lw=lift?W:iw-2*c,ld=lift?D:D-t-c,lx=lift?0:t+c;
-    const z=lift?H:wall-t-c;
-    const holeD=Math.min(19,iw-2*c-10,id-2*c-10),inset=t+c+5+holeD/2;
-    if(s.pull)check(holeD>=10&&(!slide||lw>2*rail+holeD+4),'The lid is too small for the finger hole. Increase the size or disable it.');
-    const usable=ld-2*pad-(s.pull?holeD+6:0);
-    const lid=rect('lid',slide?'Sliding lid':'Lid',0,0,lw,ld,top(lx,ld,z,slide?[0,-1.8,1.3]:[0,0,2.1]),[pad,pad,lw-2*pad,usable]);
-    if(s.pull)hole(lid,(lw-holeD)/2,ld-inset-holeD/2,holeD,holeD,holeD/2);
-    if(lift){
-     const iw2=iw-2*c,id2=id-2*c;
-     const lip=rect('lip','Lid insert',0,0,iw2,id2,top(t+c,D-t-c,H-t,[0,0,1]));
-     if(s.pull)hole(lip,(iw2-holeD)/2,id2-5-holeD,holeD,holeD,holeD/2);
-     m.steps.push('Center the insert under the lid with a '+L.mm(t+c)+' mm border on all sides. Align any finger holes before gluing the two layers.');
-    }else{
-     const len=id-.4;
-     for(const right of [false,true])for(const upper of [false,true]){
-      const rx=right?W-t-rail:t,rz=upper?wall:wall-2*t-c;
-      rect('guide-'+Number(right)+Number(upper),(right?'Right':'Left')+(upper?' upper rail':' lower rail'),0,0,rail,len,top(rx,D-t-.2,rz,[right?.72:-.72,0,upper?.85:.32]));
-     }
-     m.steps.push('Glue the two lower rails inside the sides with their top edges level with the front wall. Fit any dividers before attaching rails. Center each rail between the end walls.',
-      'Set the upper rails flush with the top rim. Leave a '+L.mm(t+c)+' mm channel between upper and lower rails. Slide the lid in from the front after the glue cures.');
+   m.steps.push('Test a finger joint on scrap first. Start with zero joint clearance. If loose, try a small negative value on a fresh sample. Press gently. Do not force a joint that binds.',
+    'Seat the front and back on the bottom. Press the left side onto the bottom and both ends. Keep the right side off for now.');
+   if(snap){
+    const {peak,flat,bite,tail,root,travel}=m.slide;
+    const w=iw-2*c,len=D-t-c,reach=t+c;
+    const radius=s.pull?Math.min(11,w*.21,len*.21):0;
+    check(!s.pull||radius>=4,'Widen the lid to fit the thumb notch or disable it.');
+    // Local y runs from the rear toward the front. Trace one side in
+    // world depth and mirror it. The two round-ended cuts free both beams.
+    const edge=[[0,len],[0,slotEnd],[reach,slotEnd],[reach,slotEnd-ear],[0,slotEnd-ear],
+     [0,tail],[c+bite,peak+flat],[c+bite,peak],[0,peak-(c+bite)/.45],
+     [0,t+relief],[-arm,t+relief]];
+    for(let j=0;j<=16;j++){
+     const a=Math.PI*j/16;
+     edge.push([-arm-relief/2*(1-Math.cos(a)),root+relief/2*Math.sin(a)]);
     }
-   }
+    edge.push([-arm-relief,t],[reach,t],[reach,0]);
+    const notch=[];
+    if(radius)for(let j=0;j<=32;j++){
+     const a=Math.PI*j/32;
+     notch.push([w/2-radius*Math.cos(a),radius*Math.sin(a)]);
+    }
+    const profile=clean([...notch,...edge.map(([x,y])=>[w+x,len-y]),
+     ...edge.reverse().map(([x,y])=>[-x,len-y])]);
+    const inset=Math.max(pad,arm+relief+2),back=radius+3;
+    piece('lid','Snap-in lid',profile,top(reach,len,fh+t,[0,-1.8,1.3]),[inset,back,w-2*inset,len-back-pad]);
+    m.steps.push('Press on the right wall and check the box is square. Leave the two thin fingers attached to the lid. Use flexible plywood with the face grain running along the fingers. Test on scrap before cutting a full set.',
+     'Point the wide stop toward the low front wall'+(s.pull?' and the thumb notch toward the back':'')+'. With the lid pulled forward '+L.mm(travel)+' mm, lower both rear tabs through the lift-out notches. Rest the lid on the front wall.',
+     'Slide the lid back gently. The two ramps flex inward and snap into the small front openings when the front stop seats. Stop if the fingers bind or crack. Verify thickness and kerf before adjusting clearance.',
+     'Slide forward until the tabs stop at the notches ('+L.mm(travel)+' mm from closed), then lift straight up. The middle of each side wall stays solid. Do not push past the stop.');
+   }else if(lift||slide){
+    const lw=lift?W:iw-2*c,ld=lift?D:D-t-c,lx=lift?0:t+c;
+    const z=lift?H:fh+t;
+    const holeD=Math.min(19,iw-2*c-10,id-2*c-10),inset=t+c+5+holeD/2;
+    if(s.pull)check(holeD>=10,'The lid is too small for the finger hole. Increase the size or disable it.');
+    // The lid's local y runs from back to front. At full closure the back
+    // edges of the ears touch the rear stops. Tips are flush when centered.
+    const ears=slide?[[ld-slotEnd,ld-slotEnd+ear,t+c]]:[];
+    const profile=slide?{left:ears,right:ears}:{top:notches,bottom:notches};
+    const usable=ld-2*pad-(s.pull?holeD+6+c:0);
+    const lid=piece('lid',slide?'Sliding lid':'Lift-off lid',outline(0,0,lw,ld,profile),
+     top(lx,ld,z,slide?[0,-1.8,1.3]:[0,0,2.1]),[pad,pad,lw-2*pad,usable]);
+    if(s.pull)hole(lid,(lw-holeD)/2,ld-inset-holeD/2,holeD,holeD,holeD/2);
+    if(slide){
+     m.steps.push('Use the short front wall as the lid support. Rest the one-piece lid on it, with the two side tabs near the back'+(s.pull?' and the finger hole toward the front':'')+'. Insert the left tab into the long slot from inside the box.',
+      'Fit the right wall over the other tab while pressing its fingers into place. Check both diagonals. The slots hold the lid without glue or hardware.',
+      'Pull toward the front to open. The slot ends stop the lid after '+L.mm(m.slide.travel)+' mm. To remove it, release a side wall. If the lid binds, verify thickness and kerf before adjusting Lid clearance. The slots are '+L.mm(slotH)+' mm high.');
+    }else{
+     m.steps.push('Press the right side into place and check both diagonals. Lower the one-piece lid over the four raised rim tabs. The edge notches locate the lid without glue. Lift straight up to open.');
+    }
+   }else m.steps.push('Press the right side onto the matching fingers. Check both diagonals and press every joint flush.');
    if(s.grid&&s.handles)m.notes.push('A cross divider may sit behind the side handles. Check finger clearance in the assembly.');
    if(s.grid){
     const v=iw-.5,u=id-.5,high=ih-.5;
@@ -523,11 +754,15 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
      piece('column-'+i,'Long divider '+i,outline(0,0,u,high,{bottom:ys}),pose);
     }
     m.cells=[round(cellW),round(cellD),round(high)];
-    m.steps.splice(1,0,'Interlock cross dividers with slots up and long dividers with slots down. Center the grid on the floor before closing the box.');
+    m.steps.splice(2,0,'Interlock cross dividers with slots up and long dividers with slots down. Center the grid on the floor before fitting the last wall.');
    }
    if(s.pitch<1.25*t)m.notes.push('The finger spacing was increased to suit the stock thickness.');
-   if(s.fit===0)m.notes.push('Zero clearance can make assembly tight. Try the fit gauge first.');
+   if(s.fit>0)m.notes.push('Positive joint clearance may leave the body loose. For a dry fit, try zero on scrap first.');
+   if(s.fit<0)m.notes.push('Press fit selected. Test a corner on scrap and increase joint clearance if it takes force.');
+   if(slide&&!snap&&id>60*t)m.notes.push('Long slots in thin stock may flex. Test the top strip or use thicker stock.');
   }
+  if(L.localMachine&&s.laser===L.localMachine.laser&&(s.bedW>L.localMachine.bedW||s.bedH>L.localMachine.bedH))
+   m.notes.push('The entered travel exceeds an axis of the local machine preset. Verify it with the installed head.');
   if(s.kerf===0)m.notes.push('Kerf compensation is off. Check the size in your laser software.');
   if(s.gap<2*s.kerf)m.notes.push('The spacing is small relative to kerf. Check the scrap between cuts.');
   for(const p of parts){
@@ -659,8 +894,8 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
  // Pack the compensated contours. One virtual trailing gap lets a part
  // meet the far margin while reserving the full gap between neighbors.
  function pack(m,rank,mode){
-  const {bedW,bedH,margin,gap,rotate}=m.s;
-  const frame={x:margin,y:margin,w:bedW-2*margin+gap,h:bedH-2*margin+gap};
+  const {sheetW,sheetH,margin,gap,rotate}=m.s;
+  const frame={x:margin,y:margin,w:sheetW-2*margin+gap,h:sheetH-2*margin+gap};
   const sheets=[],missing=[];
   for(const p of [...m.parts].sort((a,b)=>rank(b.cutBox)-rank(a.cutBox))){
    let best=null;
@@ -693,11 +928,11 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
    const a=pack(m,rank,mode);
    if(!best||best.sheets.length>a.sheets.length||best.sheets.length===a.sheets.length&&best.area>a.area)best=a;
   }
-  const {sheets,missing}=best,{bedW,bedH,gap,margin}=m.s;
+  const {sheets,missing}=best,{sheetW,sheetH,gap,margin}=m.s;
   const seen=new Set();
   for(const sheet of sheets){
    for(const [i,q] of sheet.items.entries()){
-    if(seen.has(q.p.id)||q.x<margin-.0001||q.y<margin-.0001||q.x+q.w>bedW-margin+.0001||q.y+q.h>bedH-margin+.0001)throw Error('Check sheet bounds before exporting.');
+    if(seen.has(q.p.id)||q.x<margin-.0001||q.y<margin-.0001||q.x+q.w>sheetW-margin+.0001||q.y+q.h>sheetH-margin+.0001)throw Error('Check sheet bounds before exporting.');
     for(const b of sheet.items.slice(0,i)){
      if(overlap({...q,w:q.w+gap-.0001,h:q.h+gap-.0001},{...b,w:b.w+gap-.0001,h:b.h+gap-.0001}))throw Error('Check spacing before exporting.');
     }
@@ -706,8 +941,17 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
   }
   if(seen.size+missing.length!==m.parts.length)throw Error('Missing panel in sheet plan.');
   m.sheets=sheets;m.missing=missing;
-  if(missing.length)m.notes.unshift(missing.map(p=>p.label).join(', ')+ ' cannot fit. Increase the work area or reduce the design.');
-  m.fill=100*m.parts.reduce((sum,p)=>sum+L.area(p.poly)-p.holes.reduce((a,b)=>a+L.area(b.poly),0),0)/(Math.max(1,sheets.length)*bedW*bedH);
+  if(missing.length)m.notes.unshift(missing.map(p=>p.label).join(', ')+ ' cannot fit on this blank. Try a larger blank, smaller parts or a smaller margin.');
+  // Nest against the stock only. Check machine travel separately so the
+  // displayed plan and file dimensions always describe the entire blank.
+  const {bedW,bedH}=m.s;
+  m.overTravel=sheetW>bedW||sheetH>bedH;
+  m.canSwap=m.overTravel&&sheetW<=bedH&&sheetH<=bedW;
+  if(m.overTravel)m.notes.unshift('Blank exceeds '+(sheetW>bedW&&sheetH>bedH?'X and Y':sheetW>bedW?'X':'Y')+' travel. '+(m.canSwap?'Swap the blank dimensions in Stock.':'Check the laser travel or choose a smaller blank.')+' Sheet export is paused.');
+  for(const sh of sheets){
+   sh.fill=100*sh.items.reduce((sum,{p})=>sum+L.area(p.poly)-p.holes.reduce((a,b)=>a+L.area(b.poly),0),0)/(sheetW*sheetH);
+  }
+  m.fill=sheets.reduce((sum,sh)=>sum+sh.fill,0)/Math.max(1,sheets.length);
   m.cutLength=m.parts.reduce((sum,p)=>sum+[p.cut,...p.holes.map(h=>h.cut)].reduce((a,poly)=>a+poly.reduce((len,[x,y],i)=>{
    const [u,v]=poly[(i+1)%poly.length];return len+Math.hypot(x-u,y-v)
   },0),0),0);
@@ -722,7 +966,7 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
  };
  function documentSVG(m,items,w,h,name){
   const lines=['<?xml version="1.0" encoding="UTF-8"?>','<svg xmlns="http://www.w3.org/2000/svg" width="'+n(w)+'mm" height="'+n(h)+'mm" viewBox="0 0 '+n(w)+' '+n(h)+'">',
-   '<title>'+escape(m.s.name)+' · '+escape(name)+'</title>','<desc>Laser Parts Studio 1.0. Units mm. Stock '+n(m.s.t)+' mm. Kerf '+n(m.s.kerf)+' mm already applied. Black line engraving, blue score, red cuts. Confirm operations before cutting.</desc>'];
+   '<title>'+escape(m.s.name)+' · '+escape(name)+'</title>','<desc>Laser Parts Studio 1.4. Units mm. Stock '+n(m.s.t)+' mm. Kerf '+n(m.s.kerf)+' mm applied to cuts'+(m.s.kind==='gauge'?' except the raw 20 mm square':'')+'. Black line engraving, blue score, red cuts. Confirm operations before cutting.</desc>'];
   const groups=items.map(it=>[it.p.id,L.ops(it)]);
   for(const op of Object.keys(L.colors)){
    const paths=[];
@@ -731,29 +975,44 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
   }
   return [...lines,'</svg>',''].join('\n');
  }
+ L.checkSheets=m=>{
+  if(m.overTravel)throw Error('The blank exceeds laser travel. Check the size in Stock.');
+  if(m.missing.length||!m.sheets.length)throw Error('Fit all parts on the material before export.');
+ };
  L.svg=(m,i)=>{
-  if(m.missing.length||!m.sheets[i])throw Error('Fit all parts before export.');
-  return documentSVG(m,m.sheets[i].items,m.s.bedW,m.s.bedH,'Sheet '+(i+1));
+  L.checkSheets(m);
+  if(!m.sheets[i])throw Error('Select a valid sheet.');
+  return documentSVG(m,m.sheets[i].items,m.s.sheetW,m.s.sheetH,'Sheet '+(i+1));
  };
  L.partSVG=(m,p)=>documentSVG(m,[{x:1,y:1,p,turn:false}],p.cutBox.w+2,p.cutBox.h+2,p.label);
  L.filename=s=>s.name.trim().replace(/[^a-zA-Z0-9_-]+/g,'-').replace(/^-+|-+$/g,'').slice(0,56)||'Laser-project';
- L.project=s=>JSON.stringify({application:'Laser Parts Studio',version:1,settings:s},null,2);
+ L.project=s=>JSON.stringify({application:'Laser Parts Studio',version:s.kind==='slide'&&s.slideType==='snap'?5:4,settings:s},null,2);
  L.decode=data=>{
-  if(!data||data.application!=='Laser Parts Studio'||data.version!==1||!data.settings)throw Error('Choose a Laser Parts Studio project JSON.');
-  const s={...L.defaults};
+  if(!data||data.application!=='Laser Parts Studio'||![1,2,3,4,5].includes(data.version)||!data.settings)throw Error('Choose a Laser Parts Studio project JSON.');
+  const s={...L.defaults,laserModule:'',opticalW:0};
   for(const k of Object.keys(s))if(Object.hasOwn(data.settings,k)){
    if(typeof s[k]!==typeof data.settings[k])throw Error('Invalid project value for '+k+'.');
    s[k]=data.settings[k];
+  }
+  if(data.version<4&&s.kind==='slide')s.slideType='captive';
+  if(data.version>=4&&!Object.hasOwn(data.settings,'slideType'))throw Error('Missing sliding mechanism.');
+  if(data.version===1){
+   // In 1.0 the workspace was both the laser bed and the material boundary.
+   s.sheetW=s.bedW;s.sheetH=s.bedH;
+  }else if(!Object.hasOwn(data.settings,'sheetW')||!Object.hasOwn(data.settings,'sheetH')){
+   throw Error('The project is missing its blank size.');
   }
   L.compile(s);return s;
  };
  L.guide=m=>{
   const s=m.s;return [
-   'LASER PARTS STUDIO 1.0    /    Innov810','',s.name,'All sizes are in millimeters.',
-   'Design   '+L.names[s.kind],'Stock   '+s.material+' · '+s.t+' mm','Machine   '+s.laser,
-   'Workspace   '+s.bedW+' × '+s.bedH+' mm','Margin   '+s.margin+' mm     Part gap   '+s.gap+' mm',
+   'LASER PARTS STUDIO 1.4    /    Innov810','',s.name,'All sizes are in millimeters.',
+   'Design   '+L.names[s.kind],...(m.slide?['Mechanism   '+(m.slide.type==='snap'?'Removable snap-in':'Captive'),'Lid clearance   '+s.lidGap+' mm']:[]),'Stock   '+s.material+' · '+s.t+' mm','Machine   '+s.laser,
+   ...(s.laserModule||s.opticalW?['Laser module   '+s.laserModule+(s.opticalW?' · '+s.opticalW+' W rated optical output':''),'Confirm usable X and Y travel with the installed module and mount before cutting.']:[]),
+   'Laser travel   '+s.bedW+' × '+s.bedH+' mm','Material blank   '+s.sheetW+' × '+s.sheetH+' mm','Blanks needed   '+m.sheets.length,'Margin   '+s.margin+' mm     Part gap   '+s.gap+' mm',
    'Outside   '+m.outer.map(fmt).join(' × ')+' mm',...(m.inner?['Inside   '+m.inner.map(fmt).join(' × ')+' mm','Joint clearance   '+s.fit+' mm']:[]),
-   '','BEFORE CUTTING','Use sheets/ for the full set. The individual copies in parts/ are for replacements.',
+   ...L.lightBurnGuide(m),
+   '','BEFORE CUTTING','Use one blank per file in sheets/. The individual copies in parts/ are for replacements.',
    'Check 1:1 scale and confirm the page size in your laser software. Kerf of '+s.kerf+' mm is already compensated on cut paths except the raw gauge square. Leave additional kerf offsets off.',
    'Assign black to line engraving, blue to scoring, and red to through cuts. Run engraving and scoring first, then inside cuts, then outlines. Verify the actual order on the machine.',
    'Use only approved materials, exhaust per the manufacturer and attend the entire job. Test the fit on scrap first. There are no speed or power settings in these SVGs.',
@@ -787,11 +1046,125 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
   return new Blob([...chunks,...directory,end.buffer],{type:'application/zip'});
  };
  L.kit=m=>{
-  if(m.missing.length)throw Error('Fit all parts before export.');
+  L.checkSheets(m);
   const files={'project.json':L.project(m.s),'READ-ME.txt':L.guide(m)};
   m.sheets.forEach((_,i)=>files['sheets/sheet-'+(i+1)+'.svg']=L.svg(m,i));
   for(const p of m.parts)files['parts/'+p.id+'.svg']=L.partSVG(m,p);
   return L.zip(files);
+ };
+})(globalThis.Laser);
+</script>
+<script>'use strict';
+(function(L){
+ // Blue diode test estimates. All internal speeds are mm/min, independent
+ // of the design unit. References are comparisons, not machine profiles.
+ const tree='https://lasertree.com/pages/k1-mini-cutting-data';
+ const xtool='https://support.xtool.com/article/1019';
+ const test='https://docs.lightburnsoftware.com/latest/Reference/MaterialTest/';
+ // Thickness, speed and passes at 10 W and 100%. Use the low end of a pass range.
+ const refs=[
+  [/^(?:(?:baltic birch|birch|basswood|poplar|maple|walnut|pine|bamboo|hardwood|laser|laser grade) )?(?:plywood|ply)$/,'Plywood',[[3,520,1],[5,240,1],[8,110,1],[10,200,2],[12,200,3]]],
+  [/^(?:mdf|medium density fiberboard|medium density fibreboard)$/,'MDF',[[2,720,1],[3,200,1],[5,150,3]]],
+  [/^(?:solid )?pine(?: wood)?$/,'Pine',[[5,250,1],[8,110,1],[10,200,2]]],
+  [/^(?:solid )?basswood(?: board)?$/,'Basswood',[[3,300,1],[4,180,1],[5,120,1]]]
+ ];
+ const source=name=>name==='Basswood'?['xTool D1 10 W',xtool]:['LASER TREE K1 Mini 10 W',tree];
+ const caution='Test on a scrap of confirmed laser-safe stock. Check focus, exhaust, air assist and speed units. Start with a single pass at lower power and inspect before repeating. Stay with the laser. Stop for flame or heavy charring.';
+ const how='Use Line mode. Speeds apply while the beam is on, not rapid moves. Check machine limits and verify the result with LightBurn Material Test before cutting parts. The SVG carries paths only.';
+ function row(op,name,speed,power,passes){
+  return {op,name,speed:Math.round(speed),power:Math.round(10*power)/10,passes};
+ }
+ L.lightBurn=m=>{
+  const {s,parts}=m,{t,opticalW:w}=s;
+  const unavailable=note=>({rows:[],note});
+  if(!Number.isFinite(w)||w<=0)return unavailable('Enter the optical output in watts. Use the module rating, not electrical input power.');
+  if(/co[₂2]|fiber|fibre|infrared|\bir\b|\buv\b|1064|galvo/i.test(s.laser+' '+s.laserModule))
+   return unavailable('These estimates are for blue diode lasers. Use your laser manufacturer’s settings for this module.');
+  const key=s.material.trim().toLowerCase().replace(/\s+/g,' ');
+  const ref=refs.find(([rx])=>rx.test(key));
+  if(!ref)return unavailable('No reference for this material. Choose approved plywood, MDF, pine or basswood in Stock. Never laser PVC, vinyl or unidentified stock.');
+  const [,name,table]=ref;
+  if(w<1||w>100)return unavailable('Blue diode estimates cover 1–100 W of optical output. Check this module’s rating and use its manufacturer’s material tests outside that range.');
+  const [label,url]=source(name),r=w/10,rows=[];
+  // Approximate command power × rated watts × passes / speed.
+  // Raise speed with output until capped, then reduce commanded power.
+  function mark(op,title,v,p){
+   const speed=Math.min(4800,v*r);
+   rows.push(row(op,title,speed,p*speed/(v*r),1));
+  }
+  if(parts.some(p=>p.engrave.length))mark('engrave','Line engrave',3000,25);
+  if(parts.some(p=>p.score.length))mark('score','Score',2400,35);
+  let note='',base='';
+  if(t<1||t>table.at(-1)[0])note='No cut estimate for this thickness. The '+name.toLowerCase()+' model covers 1–'+table.at(-1)[0]+' mm. Check your manufacturer’s limits.';
+  else{
+   const hi=table.findIndex(q=>q[0]>=t),[th,v,n]=table[hi];
+   const [lo,v0,n0]=table[hi-1]||[0,v,0];
+   // Interpolate time per unit length. Below the first anchor scale
+   // from zero thickness. Intentionally start below the reference dose.
+   const time=n0/v0+(n/v-n0/v0)*(t-lo)/(th-lo);
+   const speedPerPass=r/time;
+   const passes=Math.max(1,Math.ceil(180/speedPerPass-1e-8));
+   const speed=Math.min(3000,speedPerPass*passes);
+   const power=90*speed/(speedPerPass*passes);
+   if(passes>6||power<1)note='No through-cut estimate at this output and thickness. Check the module’s cutting capacity before trying this stock.';
+   else rows.push(row('cut','Cut through',speed,power,passes));
+   base=name+' reference at '+th+' mm · '+v+' mm/min, 100%, '+n+(n===1?' pass':' passes')+'.';
+  }
+  return {rows,note,base,label,url};
+ };
+ L.lightBurnGuide=m=>{
+  const a=L.lightBurn(m);
+  return ['','LIGHTBURN · SCRAP TEST ESTIMATES · BLUE DIODE',...a.rows.map(q=>q.name+'   '+q.speed+' mm/min   '+q.power+'%   '+q.passes+(q.passes===1?' pass':' passes')),
+   a.note,how,caution,a.base,a.label&&a.label+'   '+a.url,
+   a.rows.length?'Studio estimates scale nominal energy per length. Line marks are experimental. Focus, material and controller response vary.':'',
+   'LightBurn Material Test   '+test].filter((v,i)=>!i||v);
+ };
+ const $=id=>document.getElementById(id);
+ L.burnSummary=m=>{
+  const a=m&&L.lightBurn(m),q=a?.rows.find(v=>v.op==='cut');
+  $('burnQuick').textContent=q?'Cut test · '+q.speed+' mm/min · '+q.power+'% · '+q.passes+(q.passes===1?' pass':' passes'):a?.note||'Resolve the project settings first.';
+  for(const b of document.querySelectorAll('[data-burn]'))b.disabled=!m;
+ };
+ L.burnDialog=({m,showDialog,stock,apply})=>{
+  const s=m.s;
+  showDialog('LightBurn estimates',`<div id="burnPanel">
+   <div class="burnStock"><strong>${L.escape(s.material||'Select material')} · ${L.mm(s.t)} mm</strong><button class="link" id="burnStock">Edit stock</button></div>
+   <div class="row burnControls">
+    <label data-suffix="W">Optical output<input type="number" min="0" max="5000" step="any" id="burnW" placeholder="Watts" value="${s.opticalW||''}"></label>
+    <div><label>Speed units</label><div class="seg" aria-label="Speed units"><button id="burnMin" aria-pressed="true">mm/min</button><button id="burnSec" aria-pressed="false">mm/s</button></div></div>
+   </div>
+   <p class="burnCaption">Blue diode · Scrap tests only · Active SVG layers</p>
+   <div id="burnResults" aria-live="polite"></div>
+   <p class="burnCaution">${caution}</p>
+   <p>${how} <a href="${test}" target="_blank" rel="noopener noreferrer">Material Test guide ↗</a></p>
+   <details><summary>How estimates work</summary>
+    <p id="burnSource"></p>
+    <p>Studio estimates cutting time per millimeter between reference thicknesses and scales proportionally below the thinnest sample. The initial cut targets about 90% of the reference energy per length. It adjusts speed, power and pass count with optical watts, splitting very slow cuts across passes. A rating alone cannot predict cut depth.</p>
+    <p>Line engraving and scoring use separate experimental surface settings. Spot size, focus, glue layers, controller response and air assist can all change the result. Recheck kerf after changing settings.</p>
+   </details>
+   <button class="primary wide" id="burnApply">Done</button>
+  </div>`);
+  let seconds=false;
+  const input=$('burnW');
+  function refresh(){
+   const w=input.valueAsNumber,valid=Number.isFinite(w)&&w>0&&w<=5000;
+   const a=L.lightBurn({...m,s:{...s,opticalW:w}});
+   $('burnMin').setAttribute('aria-pressed',String(!seconds));
+   $('burnSec').setAttribute('aria-pressed',String(seconds));
+   const unit=seconds?'mm/s':'mm/min';
+   $('burnResults').innerHTML=(a.rows.length?'<table><thead><tr><th>Line mode</th><th>'+unit+'</th><th>Power</th><th>Passes</th></tr></thead><tbody>'+
+    a.rows.map(q=>'<tr data-op="'+q.op+'"><td>'+q.name+'</td><td>'+(seconds?L.mm(q.speed/60):q.speed)+'</td><td>'+q.power+'%</td><td>'+q.passes+'</td></tr>').join('')+'</tbody></table>':'')+
+    (a.note?'<p>'+a.note+'</p>':'');
+   $('burnSource').innerHTML=a.base?'Cut comparison only · <a href="'+a.url+'" target="_blank" rel="noopener noreferrer">'+a.label+' ↗</a><br>'+a.base:'No cut comparison available for this setup.';
+   $('burnApply').disabled=!valid&&input.value!=='';
+   $('burnApply').textContent=valid&&w!==s.opticalW?'Use '+w+' W in project':'Done';
+  }
+  input.oninput=refresh;
+  $('burnMin').onclick=()=>{seconds=false;refresh()};
+  $('burnSec').onclick=()=>{seconds=true;refresh()};
+  $('burnStock').onclick=stock;
+  $('burnApply').onclick=()=>apply(input.valueAsNumber>0?input.valueAsNumber:s.opticalW);
+  refresh();
  };
 })(globalThis.Laser);
 </script>
@@ -856,7 +1229,7 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
  // Scan-convert all loops on the same plane together. The parity rule
  // leaves through holes open. Per-pixel depth handles intersecting views
- // of the tabs, dividers and the two layers of the lid without WebGL.
+ // of the lid tabs, wall slots and dividers without WebGL.
  function plane(frame,o,u,v,loops,tex,light,thickness){
   const det=u[0]*v[1]-u[1]*v[0];if(abs(det)<1e-6)return;
   const {w,h,pixels,depth}=frame,edges=[];
@@ -914,9 +1287,15 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
    const list=[];
    let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;
    for(const [i,p] of m.parts.entries()){
-    if(state.hideLid&&['lip','lid'].includes(p.id))continue;
+    if(state.hideLid&&p.id==='lid')continue;
     const [O,U,V,N,burst]=p.pose;
-    const o=project(add(O,burst,ext)),u=project(U),v=project(V),n=project(N);
+    let origin=O;
+    if(p.id==='lid'&&m.slide){
+     origin=add(O,[0,-1,0],m.slide.travel*(state.slide||0));
+     if(m.slide.type==='snap'&&state.slide===1&&state.lifted)
+      origin=add(origin,[0,0,1],m.slide.top+m.slide.height+max(10,min(Z*.45,45)));
+    }
+    const o=project(add(origin,burst,ext)),u=project(U),v=project(V),n=project(N);
     const b=p.b;
     for(const x of [b.x,b.x+b.w])for(const y of [b.y,b.y+b.h])for(const z of [0,-t]){
      const sx=o[0]+u[0]*x+v[0]*y+n[0]*z,sy=o[1]+u[1]*x+v[1]*y+n[1]*z;
@@ -933,10 +1312,9 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
     if(!tx)cache.set(p,tx={});
     const k=back&&p.engrave.length?'back':'face';
     if(!tx[k])tx[k]=texture(p,i,back);
-    const contour=[p.poly,...p.holes.map(h=>h.poly)];
+    const contour=[L.sliderOutline(m,p,(m.slide?.travel||0)*(state.slide||0)),...p.holes.map(h=>h.poly)];
     let light=N[2]?(back?.72:1.065):N[0]?.74:.9;
     if(p.id==='bottom'&&m.inner)light=.79;
-    if(p.id.startsWith('guide-'))light=.85;
     plane(frame,back?add(o,n,-t):o,u,v,contour,tx[k],light,t);
     for(const [index,line] of contour.entries()){
      for(let j=0;j<line.length;j++){
@@ -954,7 +1332,7 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
    shadow.style.top=(oy+y1*scale)/ratio-20+'px';
    shadow.style.opacity=String(.23-state.explode*.16);
    dimensionLayer.replaceChildren();
-   if(!state.measure||state.explode>.01||state.zoom>1.18||a<.13||a>1.39||e<.18||e>1.32)return;
+   if(!state.measure||state.slide>0||state.explode>.01||state.zoom>1.18||a<.13||a>1.39||e<.18||e>1.32)return;
    const point=q=>pos(project(q)).map(n=>n/ratio);
    const label=(q,r,offset,value)=>{
     const [ax,ay]=point(q),[bx,by]=point(r),dx=bx-ax,dy=by-ay,len=Math.hypot(dx,dy);
@@ -975,6 +1353,7 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
 <script>'use strict';
 (function(L){
  const icons={
+  swap:'M3 8H20L16 4M21 16H4L8 20',
   pen:'M4 16 16 4 20 8 8 20 3 21Z M13 7 17 11',undo:'M9 5 4 10 9 15 M4 10H14A6 6 0 0 1 20 16V19',redo:'M15 5 20 10 15 15 M20 10H10A6 6 0 0 0 4 16V19',
   plus:'M12 5V19M5 12H19',minus:'M5 12H19',folder:'M2 6Q2 4 4 4H10L12 7H20Q22 7 22 9V18Q22 20 20 20H4Q2 20 2 18Z M3 10H21',
   save:'M4 3H16L21 8V21H3V3Z M8 3V9H16V3 M7 21V14H17V21',download:'M12 3V15M7 10 12 15 17 10M4 15V20H20V15',down:'M6 9 12 15 18 9',
@@ -1018,8 +1397,8 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
  L.display=(mm,unit)=>String(+(mm/(unit==='in'?25.4:1)).toFixed(unit==='in'?4:3));
  L.partIcon=p=>'<svg viewBox="'+[p.b.x-2,p.b.y-2,p.b.w+4,p.b.h+4].join(' ')+'" aria-hidden="true"><path d="'+[p.poly,...p.holes.map(h=>h.poly)].map(a=>L.d(a)).join(' ')+'" fill="#ebf2ef" fill-rule="evenodd" stroke="#57766f" vector-effect="non-scaling-stroke" stroke-width="1.05"/></svg>';
  L.sheetDrawing=(m,state,small)=>{
-  const sheet=m.sheets[state.sheet],{bedW:W,bedH:H,margin}=m.s;
-  if(!sheet)return '<span>Adjust stock or dimensions</span>';
+  const sheet=m.sheets[state.sheet],{sheetW:W,sheetH:H,margin}=m.s;
+  if(!sheet)return '<span>Choose a larger blank or smaller parts</span>';
   const unit=Math.max(W,H)/400;
   const z=small?1:state.planZoom,viewW=W/z,viewH=H/z;
   const view=small?[0,0,W,H]:[(W-viewW)/2+state.panX,(H-viewH)/2+state.panY,viewW,viewH];
@@ -1045,13 +1424,174 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
 </script>
 <script>'use strict';
 (function(L){
+ const $=id=>document.getElementById(id);
+ const cutaway=`<svg viewBox="0 0 250 135" role="img" aria-label="A beam removes a narrow strip between the two wood edges. Kerf spans the full gap, with half on either side of the dashed centerline.">
+  <defs>
+   <linearGradient id="nozzle" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#243f42"/><stop offset=".38" stop-color="#587979"/><stop offset="1" stop-color="#203e3d"/></linearGradient>
+   <pattern id="endgrain" width="129" height="12" patternUnits="userSpaceOnUse">
+    <rect width="129" height="12" fill="#f5d299"/><path d="M0 1H129M0 10H129" stroke="#c79a5d" stroke-width=".9"/><path d="M0 5q22 -3 60 0t69 0" fill="none" stroke="#dfa964"/>
+   </pattern>
+  </defs>
+  <rect width="250" height="135" rx="11" fill="#f0f6f4"/>
+  <path d="M16 58H113V95H16ZM137 58H234V95H137Z" fill="url(#endgrain)" stroke="#bb8752"/>
+  <path d="M16 59H113M137 59H234" stroke="#ffe9bb" stroke-width="3"/>
+  <path d="M111 58V95M139 58V95" stroke="#94522e" stroke-width="4"/>
+  <path fill="#ffcec0" d="M113 59H137V96H113Z"/>
+  <path fill="#ff9967" d="M120 34H130L137 59H113Z"/>
+  <path d="M125 36V104" stroke="#c33922" stroke-width="1.6" stroke-dasharray="4 2"/>
+  <g fill="url(#nozzle)" stroke="#223f40">
+   <path d="M98 0H152V16H143L133 35H117L107 16H98Z"/><rect x="96" y="11" width="58" height="7" rx="1"/>
+   <path d="M105 5H145M99 14H151M115 25H135" stroke="#97b3ad"/>
+  </g>
+  <g fill="none" stroke="#e87940" stroke-width="2" stroke-linecap="round"><path d="M105 53L100 47M110 48L108 39M145 53L151 46M140 48L142 39"/></g>
+  <path d="M142 36L163 27H179" fill="none" stroke="#617775"/>
+  <text x="185" y="31" font-size="12" fill="#34524f">Beam</text>
+  <path fill="none" stroke="#b34029" stroke-width="1.4" d="M113 94V114M137 94V114M63 108H111M139 108H187"/>
+  <path fill="#b34029" d="M113 108L104 104V112ZM137 108L146 104V112Z"/>
+  <text x="125" y="127" text-anchor="middle" font-size="13" font-weight="650" fill="#9e321b">Full kerf</text>
+ </svg>`;
+ // Inside jaws open out into the hole. Outside jaws close onto the plug.
+ function calipers(inside){
+  const key=inside?'opening':'plug',y=inside?106:13;
+  const title=inside?'Inside jaws spread to touch opposite walls of the opening.':'Outside jaws close against opposite sides of the loose square.';
+  const grain=`<pattern id="wood-${key}" patternUnits="userSpaceOnUse" width="136" height="58">
+   <rect width="136" height="58" fill="#f4d39f"/>
+   <path d="M0 4Q25 7 59 5T136 4M0 13Q44 14 62 11T136 13M0 22C27 22 38 16 62 20S111 26 136 22M0 26C22 26 29 23 45 26S101 33 136 26M0 39Q40 36 73 39T136 39M0 44Q36 42 78 45T136 44M0 53Q34 49 75 52T136 53" stroke="#c49155" opacity=".45" stroke-width=".9" fill="none"/>
+  </pattern>`;
+  const piece=inside?
+   `<path fill="url(#wood-opening)" fill-rule="evenodd" stroke="#b37941" stroke-width="1.4" d="M39 9H247V112H39ZM103 20H183V100H103Z"/>
+    <path fill="#865235" opacity=".8" d="M103 20H183V24H107V100H103Z"/>
+    <path d="M103 20H183V100H103Z" stroke="#85552f" stroke-width="1.2" fill="none"/>`:
+   `<rect x="104" y="44" width="78" height="78" fill="#b47740" rx="1"/>
+    <rect x="104" y="40" width="78" height="78" fill="url(#wood-plug)" stroke="#b37941" rx="1"/>`;
+  const jaws=inside?
+    `M90 110V92H100L103 82V51L112 59L120 88V105ZM198 111V92H186L183 82V51L174 59L166 88V105Z`:
+    `M81 24V53L94 89L104 104V25ZM204 24V53L191 89L182 104V25Z`;
+  const arrows=inside?
+   `<path d="M111 41H175M103 51V80M183 51V80" stroke="#067367" stroke-width="2.5"/>
+    <path d="M106 41L117 35V47ZM180 41L169 35V47Z"/>`:
+   `<path d="M41 73H80M247 73H206M104 55V101M182 55V101" stroke="#067367" stroke-width="2.5"/>
+    <path d="M85 73L73 67V79ZM201 73L213 67V79Z"/>`;
+  const ticks=Array.from({length:51},(_,i)=>'M'+(64+i*4)+' '+(y+1)+'v'+(i%5===0?8:4)).join('');
+  return `<svg class="caliper" viewBox="0 0 286 136" role="img" aria-label="${title}">
+   <defs>${grain}
+    <linearGradient id="metal-${key}" x1="0" y1="0" x2="1" y2=".5"><stop stop-color="#90a5a5"/><stop offset=".5" stop-color="#f4f7f5"/><stop offset="1" stop-color="#9eb4b6"/></linearGradient>
+   </defs>${piece}
+   <g fill="url(#metal-${key})" stroke="#526c6e" stroke-linejoin="round">
+    <path d="${jaws}"/>
+    <rect x="59" y="${y}" width="212" height="16" rx="1"/>
+    <path d="${ticks}" stroke="#456362" stroke-width=".9"/>
+    <rect x="80" y="${y-3}" width="28" height="22" rx="2"/>
+    <circle cx="94" cy="${y+8}" r="5" fill="#c1d0cf"/><path d="M91 ${y+11}l6 -6"/>
+   </g>
+   <g transform="translate(${inside?154:161},${y-10})">
+    <rect width="76" height="36" fill="#294547" rx="5"/>
+    <rect x="5" y="5" width="56" height="25" fill="#daeadc" rx="2"/>
+    <circle cx="69" cy="11" r="3.5" fill="#ff9c71"/><circle cx="69" cy="24" r="3.5" fill="#9dc9bb"/>
+    <text id="${key}Display" x="33" y="22" text-anchor="middle" font-size="13.5" font-family="Consolas,monospace" fill="#203934" font-weight="700"></text>
+   </g>
+   <g fill="#067367">${arrows}</g>
+  </svg>`;
+ }
+ function reading(id,letter,title,jaws){
+  return `<label class="reading" data-suffix="mm"><span class="readTitle"><b>${letter}</b>${title}</span>
+   ${calipers(id==='opening')}<span class="jawHint">${jaws}</span>
+   <input type="number" id="${id}" step="any" inputmode="decimal" autocomplete="off" required aria-label="${title} width"></label>`;
+ }
+ const content=`<div id="kerfLesson">
+  <div class="kerfIntro">${cutaway}<div>
+   <p><strong>Kerf is the width of material the laser removes.</strong> The beam cuts on both sides of the line. Without correction, tabs come out smaller and slots wider.</p>
+   <p>Enter the full width. Studio moves each cut by half that amount to keep the part true to size. <b>Joint clearance</b> adjusts socket width. Start at zero. Negative values tighten the fit and positive values loosen it.</p>
+  </div></div>
+  <div class="kStep"><div class="row"><h3><span>1</span>Cut a test piece</h3>
+   <button id="gaugeSVG" class="border"><i data-i="download"></i>Fit gauge SVG</button></div>
+   <p>Use the same stock, focus, speed, power and passes as your project. Cut at 1:1 scale with extra kerf offsets off. The gauge’s <b>20 mm square</b> has no correction. Keep the loose square.</p>
+   <div id="gaugeStatus" role="status"></div>
+  </div>
+  <div class="kStep"><div class="row"><h3><span>2</span>Measure both widths</h3>
+    <div class="seg mini" aria-label="Caliper units"><button data-reading-unit="mm">mm</button><button data-reading-unit="in">in</button></div></div>
+   <p>Zero your calipers. Measure left to right on both pieces, keeping the same face up. Use light pressure and check each reading twice.</p>
+   <form id="measureKerf">
+    <div class="fields readings">
+     ${reading('opening','A','Opening','Spread the inside jaws')}
+     ${reading('plug','B','Loose square','Close the outside jaws')}
+    </div>
+    <div class="resultBar">
+     <div id="computed" aria-live="polite"></div>
+     <button type="submit" id="applyKerf" class="primary" disabled>Apply kerf</button>
+    </div>
+   </form>
+   <p class="kerfWhy"><b>Why divide by two?</b> The opening gains one kerf in width and the square loses one. Their difference is two kerfs.</p>
+   <p>After applying, export a fresh gauge. Try an offcut in the slots and use the label of your preferred fit as the joint clearance in millimeters.</p>
+  </div>
+ </div>`;
+ L.kerfGuide=({s,showDialog,saveFile,apply})=>{
+  showDialog('How to measure kerf',content);
+  const fields=[$('opening'),$('plug')],samples=[20.15,19.85],values=[null,null];
+  let unit=s.unit;
+  const factor=()=>unit==='in'?25.4:1;
+  const format=v=>String(+(v/factor()).toFixed(unit==='in'?5:4));
+  const calc=$('computed');
+  function update(){
+   const ready=values.every(Number.isFinite);
+   const [a,b]=ready?values:samples;
+   const kerf=L.round((a-b)/2);
+   const issue=values.some(v=>v!==null&&(!Number.isFinite(v)||v<18||v>22))?'Check the units and scale. Both widths should be close to '+format(20)+' '+unit+'.':
+      ready&&kerf<=0?'The opening must be wider than the square. Check A and B.':
+      ready&&kerf>Math.min(s.t*.6,.95)?'The difference is too large. Check the readings and stock thickness.':'';
+   fields.forEach((el,i)=>{
+    const placeholder=values[i]===null;
+    const output=$(el.id+'Display');
+    output.textContent=placeholder?format(samples[i]):Number.isFinite(values[i])&&values[i]>0&&values[i]<26?format(values[i]):'—';
+    output.setAttribute('opacity',placeholder?'.65':'1');
+   });
+   $('applyKerf').disabled=!ready||!!issue;
+   calc.classList.toggle('bad',!!issue);
+   if(issue){calc.textContent=issue;return}
+   calc.innerHTML='<b>'+(ready?'Your kerf':'Example')+' · (A − B) ÷ 2</b><span>('+format(a)+' − '+format(b)+') ÷ 2 = <strong>'+format(kerf)+' '+unit+'</strong></span>'+
+    (ready?'<small>Offset on each edge · '+format(kerf/2)+' '+unit+'</small>':'');
+  }
+  function units(u){
+   unit=u;
+   document.querySelectorAll('[data-reading-unit]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.readingUnit===unit)));
+   fields.forEach((el,i)=>{
+    el.closest('label').dataset.suffix=unit;
+    el.placeholder='e.g. '+format(samples[i]);
+    el.value=Number.isFinite(values[i])?format(values[i]):'';
+   });
+   update();
+  }
+  document.querySelectorAll('[data-reading-unit]').forEach(el=>el.onclick=()=>units(el.dataset.readingUnit));
+  fields.forEach((el,i)=>el.oninput=()=>{
+   values[i]=el.value===''?null:el.valueAsNumber*factor();
+   update();
+  });
+  units(unit);
+  $('measureKerf').onsubmit=e=>{
+   e.preventDefault();
+   if(!$('applyKerf').disabled)apply(L.round((values[0]-values[1])/2));
+  };
+  $('gaugeSVG').onclick=()=>{
+   const info=$('gaugeStatus');
+   try{
+    const gauge=L.compile({...s,kind:'gauge',name:'Fit gauge'});
+    if(gauge.missing.length)throw Error('The gauge needs '+L.mm(gauge.parts[0].cutBox.w)+' × '+L.mm(gauge.parts[0].cutBox.h)+' mm plus the margins. Check your blank in Stock.');
+    saveFile(L.svg(gauge,0),'Fit-gauge.svg','image/svg+xml');
+    info.className='';info.textContent='Gauge SVG prepared for '+s.sheetW+' × '+s.sheetH+' mm stock. Your current design stays open.';
+   }catch(err){info.className='bad';info.textContent=err.message}
+  };
+ };
+})(globalThis.Laser);
+</script>
+<script>'use strict';
+(function(L){
  const $=id=>document.getElementById(id),all=sel=>Array.from(document.querySelectorAll(sel)),txt=(id,text)=>$(id).textContent=text;
- const pose=()=>({az:.60,el:.58,measure:true,hideLid:false,zoom:1,planZoom:1,panX:0,panY:0,labels:true,sheet:0,selected:'',explode:0,mode:'assembly',moving:false});
+ const pose=()=>({az:.60,el:.58,measure:true,slide:0,lifted:false,hideLid:false,zoom:1,planZoom:1,panX:0,panY:0,labels:true,sheet:0,selected:'',explode:0,mode:'assembly',moving:false});
  const paint=L.viewer($('model'),$('measure'),$('shadow'));
  const ss='laser-parts-studio-v1',values=all('[data-key]'),esc=L.escape,icon=name=>'<i data-i="'+name+'"></i>';
  let s={...L.defaults},m,view=pose(),frame,history=[s],position=0,lastKey='',token=null,baseline=JSON.stringify(s),tab='design',lastGood=s;
  const size=mm=>L.display(mm,s.unit),dims=ns=>ns.map(size).join(' × ')+' '+s.unit;
- const plain=k=>['cols','rows'].includes(k);
+ const plain=k=>['cols','rows','opticalW'].includes(k);
  const dirty=()=>baseline!==JSON.stringify(s);
  function msg(t){
   txt('toast',t);$('toast').hidden=false;clearTimeout(msg.timer);msg.timer=setTimeout(()=>$('toast').hidden=true,3800);
@@ -1059,6 +1599,7 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
  function showDialog(title,html){
   txt('modalTitle',title);$('modalBody').innerHTML=html;L.icons($('modalBody'));
   if(!$('modal').open)$('modal').showModal();
+  $('modal').scrollTop=0;
  }
  function close(){$('modal').close()}
  $('close').onclick=close;
@@ -1074,6 +1615,18 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
  all('[data-tab]').forEach(el=>el.onclick=()=>tabTo(el.dataset.tab));
  all('[data-go]').forEach(el=>el.onclick=()=>tabTo(el.dataset.go));
  $('stockLink').onclick=()=>tabTo('stock');
+ const blankKeys=['sheetW','sheetH'];
+ const selectBlank=$('blankSize');
+ selectBlank.onchange=()=>{
+  if(selectBlank.value==='custom'){
+   const width=document.querySelector('[data-key=sheetW]');width.focus();width.select();return;
+  }
+  const [sheetW,sheetH]=selectBlank.value.split(',').map(Number);
+  edit({sheetW,sheetH});
+ };
+ $('swapBlank').onclick=()=>edit({sheetW:s.sheetH,sheetH:s.sheetW});
+ $('inspectBlank').onclick=()=>page(0);
+ $('useMachine').onclick=()=>{if(L.localMachine){edit({...L.localMachine});msg('Machine travel restored. Blank size unchanged.')}};
  function sync(skip){
   txt('title',s.name);document.title=s.name+' · Laser Parts Studio';
   txt('saved',dirty()?'Modified':token?'Saved':'Unsaved');
@@ -1090,34 +1643,59 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
    if(el.type==='checkbox')el.checked=s[k];
    else if(el.type==='number'&&!plain(k)){
     el.value=size(s[k]);el.parentElement.dataset.suffix=s.unit;
-   }else el.value=s[k];
+   }else el.value=k==='opticalW'&&!s[k]?'':s[k];
   }
   $('boxStyles').hidden=$('boxDims').hidden=$('features').hidden=!box;
   all('.boxonly').forEach(el=>el.hidden=!box);
+  $('slideChoice').hidden=s.kind!=='slide';
+  const snap=s.kind==='slide'&&s.slideType==='snap';
+  txt('pullText',snap?'Thumb notch in lid':'Finger hole in lid');
+  $('alignTabs').hidden=!snap;
+  txt('slideNote',snap?'Slide to the stop, then lift straight up. The rear tabs line up with the notches.':'Fit the lid tabs into the slots before pressing on the last wall. The lid stays attached.');
   $('lidSwitch').hidden=$('gapField').hidden=s.kind==='open';
   $('tagSettings').hidden=s.kind!=='tag';$('gaugeSettings').hidden=s.kind!=='gauge';
   $('dividerSettings').hidden=!s.grid;
   $('artControls').hidden=s.kind==='gauge';$('gaugeArt').hidden=s.kind!=='gauge';$('artChoices').hidden=!s.engrave;
   txt('fitHeading',box?'Finger joints':'Material & fit');
-  txt('material',(s.material||'Custom material')+' · '+size(s.t)+' '+s.unit);
-  txt('stockLabel',dims([s.bedW,s.bedH])+' work area');
+  const mat=(s.material||'Custom material')+' · '+size(s.t)+' '+s.unit;
+  const mod=[s.laserModule,s.opticalW?s.opticalW+' W optical':''].filter(Boolean).join(' · ');
+  txt('material',mod?s.laser||'Custom laser':mat);
+  $('moduleLine').hidden=!mod;txt('moduleLine',mod);
+  const blank=dims([s.sheetW,s.sheetH]);
+  txt('stockLabel',(mod?size(s.t)+' '+s.unit+' · ':'')+blank+' blank');
+  $('stockLink').title=[s.laser,mod,mat,blank+' blank'].filter(Boolean).join(' · ');
+  const preset=s.sheetW+','+s.sheetH;
+  selectBlank.value=Array.from(selectBlank.options).some(el=>el.value===preset)?preset:'custom';
+  $('swapBlank').disabled=s.sheetW===s.sheetH;
+  const local=L.localMachine;
+  $('useMachine').hidden=$('localMachine').hidden=!local;
+  if(local)txt('localMachine',local.laser+' · '+dims([local.bedW,local.bedH])+' nominal X × Y. Verify usable travel with the installed head and mount.');
   $('fitHelp').title='About kerf and joint clearance';
  }
  function renderStage(){
   const layout=view.mode==='layout';
   $('model').hidden=$('shadow').hidden=layout||!m;
   $('measure').toggleAttribute('hidden',layout||!m);
-  $('modelTools').hidden=layout||!m;$('layoutTools').hidden=!layout||!m;
+  $('modelTools').hidden=layout||!m?.inner;$('layoutTools').hidden=!layout||!m;
   $('plan').hidden=!layout||!m;
   $('explodeLabel').hidden=$('dimensions').hidden=!m?.inner;
   $('lidVisibility').hidden=!['lift','slide'].includes(s.kind);
+  $('slideControl').hidden=!m?.slide;
+  $('liftNote').hidden=s.kind!=='lift';
+  if(m?.slide){
+   txt('alignTabs',view.slide<1?'Slide to stop':view.lifted?'Lower lid':'Lift lid');
+   $('slideTravel').value=Math.round(view.slide*100);
+   const travel=size(m.slide.travel*view.slide)+' / '+size(m.slide.travel)+' '+s.unit;
+   txt('travelLabel',travel);
+   $('slideTravel').setAttribute('aria-valuetext',travel);
+  }
   press($('dimensions'),view.measure);press($('labels'),view.labels);press($('lidVisibility'),view.hideLid);
   $('lidVisibility').title=view.hideLid?'Show lid':'Hide lid';
   $('lidVisibility').setAttribute('aria-label',$('lidVisibility').title);
   $('explode').value=Math.round(view.explode*100);
   all('[data-mode]').forEach(el=>press(el,el.dataset.mode===view.mode));
   txt('hint',layout?'Drag to pan · Scroll to zoom':'Drag to rotate · Scroll to zoom');
-  txt('sheetSize',dims([s.bedW,s.bedH]));
+  txt('sheetSize',dims([s.sheetW,s.sheetH]));
   txt('zoom',Math.round(100*(layout?view.planZoom:view.zoom))+'%');
   cancelAnimationFrame(frame);
   if(!m)return;
@@ -1127,12 +1705,24 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
    if(svg?.tagName==='svg')svg.style.overflow='hidden';
   }else frame=requestAnimationFrame(()=>{if(m)paint(m,view)});
  }
+ for(const b of all('[data-burn]'))b.onclick=()=>{if(m)L.burnDialog({m,showDialog,
+  stock(){close();tabTo('stock');$('parameters').querySelector('[data-key=material]').focus()},
+  apply(opticalW){close();if(opticalW!==s.opticalW)edit({opticalW})}
+ })};
  function status(){
-  const ok=m&&!m.missing.length;
+  L.burnSummary(m);
+  const ok=m&&!m.missing.length&&!m.overTravel;
+  const other=s.unit==='in'?'mm':'in';
+  const alt=[s.sheetW,s.sheetH].map(n=>L.display(n,other)).join(' × ')+' '+other;
+  const limit=dims([s.bedW,s.bedH]);
+  const blankNote=$('blankFit');
+  blankNote.classList.toggle('bad',!!m?.overTravel||!!m?.missing.length);
+  blankNote.textContent=!m?'Check the highlighted settings.':m.overTravel?'Exceeds '+limit+' travel. '+(m.canSwap?'Swap the blank dimensions.':'Check blank size and laser travel.'):m.missing.length?'Some parts are too large for this blank.':alt+' · Fits '+limit+' travel';
+  $('inspectBlank').disabled=!m?.sheets.length;
   $('export').disabled=$('sheetExport').disabled=$('kit').disabled=!ok;
   $('backup').disabled=$('save').disabled=$('instructions').disabled=!m;
   $('status').classList.toggle('warn',!ok||!!m?.notes.length);
-  $('status').innerHTML=icon(!ok||m.notes.length?'warn':'check')+'<span>'+(ok?(m.notes.length?'Review notes':'All parts fit'):m?'Parts exceed sheet':'Check settings')+'</span>';
+  $('status').innerHTML=icon(!ok||m.notes.length?'warn':'check')+'<span>'+(ok?(m.notes.length?'Review notes':'All parts fit'):m?.overTravel?'Blank exceeds travel':m?'Parts exceed blank':'Check settings')+'</span>';
   L.icons($('status'));
   txt('statusText',m?m.parts.length+(m.parts.length===1?' part · ':' parts · ')+m.sheets.length+' sheet'+(m.sheets.length===1?'':'s')+' · '+size(s.kerf)+' '+s.unit+' kerf':'Export paused');
   $('warnings').hidden=!m?.notes.length;
@@ -1145,8 +1735,9 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
   txt('sheetCount',count?(view.sheet+1)+' / '+count:'—');
   $('mini').innerHTML=m?L.sheetDrawing(m,view,true):'No cut layout';
   $('mini').disabled=!count;
-  txt('bedSize',dims([s.bedW,s.bedH]));
-  txt('coverage',count&&!m.missing.length?Math.round(m.fill)+'% used':'');
+  txt('blankReadout',dims([s.sheetW,s.sheetH]));
+  $('blankReadout').title='Material blank · '+[s.sheetW,s.sheetH].map(x=>L.display(x,'in')).join(' × ')+' in';
+  txt('coverage',count&&!m.missing.length?Math.round(m.sheets[view.sheet].fill)+'% used':'');
   txt('length',m?L.mm(m.cutLength/1000)+' m cut':'');txt('count',m?.parts.length||0);
   $('partList').innerHTML=m?m.parts.map(p=>{
    const page=m.sheets.findIndex(sh=>sh.items.some(it=>it.p===p));
@@ -1157,12 +1748,13 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
   all('[data-select]').forEach(el=>el.onclick=()=>locate(el.dataset.select));
   all('[data-download]').forEach(el=>el.onclick=()=>{
    const p=m.parts.find(p=>p.id===el.dataset.download);
-   if(m.missing.includes(p)&&!confirm('This panel exceeds the current sheet. Export a separate SVG for a larger work area?'))return;
+   if((m.overTravel||m.missing.includes(p))&&!confirm('Check your blank and machine travel. Export only this part as a separate SVG?'))return;
    saveFile(L.partSVG(m,p),L.filename(s)+'-'+p.id+'.svg','image/svg+xml');
   });
  }
  function render(skip){
   sync(skip);
+  if(m&&blankKeys.some(k=>m.s[k]!==s[k]))Object.assign(view,{sheet:0,planZoom:1,panX:0,panY:0,selected:''});
   try{
    m=L.compile(s);lastGood=s;
    $('invalid').hidden=true;
@@ -1195,7 +1787,7 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
  }
  function restoreHistory(dir){
   if(!history[position+dir])return;
-  s=history[position+=dir];lastKey='';view.hideLid=false;view.selected='';render();
+  s=history[position+=dir];lastKey='';view.slide=0;view.lifted=false;view.hideLid=false;view.selected='';render();
  }
  $('undo').onclick=()=>restoreHistory(-1);$('redo').onclick=()=>restoreHistory(1);
  $('revert').onclick=()=>{if(!m)edit({...lastGood})};
@@ -1204,12 +1796,14 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
   const apply=()=>{
    let v=el.type==='checkbox'?el.checked:el.value;
    if(el.type==='number'){
+    if(key==='opticalW'&&v==='')v=0;
     if(v===''||!Number.isFinite(+v)){
      el.setAttribute('aria-invalid','true');m=null;status();renderStage();renderSide();$('invalid').hidden=false;$('invalid').querySelector('p').textContent='Enter a value for '+el.parentElement.textContent.toLowerCase()+'.';return;
     }
     el.removeAttribute('aria-invalid');
     v=L.round(Number(v)*(s.unit==='in'&&!plain(key)?25.4:1));
    }
+   if(key==='slideType'){view.slide=0;view.lifted=false;view.hideLid=false;view.explode=0;view.selected=''}
    edit({[key]:v},el);
   };
   el.addEventListener(el.type==='checkbox'||el.tagName==='SELECT'?'change':'input',apply);
@@ -1218,8 +1812,9 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
  all('[data-kind]').forEach(el=>el.onclick=()=>{
   const kind=el.dataset.kind;
   if(s.kind===kind)return;
-  view.hideLid=false;view.selected='';
-  edit({kind,face:kind==='open'&&s.face==='lid'?'front':s.face});
+  view.slide=0;view.lifted=false;view.hideLid=false;view.selected='';
+  const short=Math.min(s.w,s.d)-(s.dim==='inner'?0:2*s.t);
+  edit({kind,pull:kind==='slide'?short>=20+2*s.lidGap:s.pull,face:kind==='open'&&s.face==='lid'?'front':s.face});
  });
  all('[data-unit]').forEach(el=>el.onclick=()=>edit({unit:el.dataset.unit}));
  all('[data-art]').forEach(el=>el.onclick=()=>edit({art:el.dataset.art}));
@@ -1246,15 +1841,21 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
  all('[data-mode]').forEach(el=>el.onclick=()=>{view.mode=el.dataset.mode;renderStage()});
  $('labels').onclick=()=>{view.labels=!view.labels;renderStage()};
  $('dimensions').onclick=()=>{view.measure=!view.measure;renderStage()};
- $('lidVisibility').onclick=()=>{view.hideLid=!view.hideLid;renderStage()};
+ $('lidVisibility').onclick=()=>{view.slide=0;view.lifted=false;view.hideLid=!view.hideLid;renderStage()};
  function move(){
   view.moving=true;renderStage();clearTimeout(move.done);move.done=setTimeout(()=>{view.moving=false;renderStage()},120);
  }
- $('explode').oninput=()=>{view.explode=+$('explode').value/100;move()};
+ function slideTo(fraction,lifted=false){
+  view.lifted=lifted;
+  view.slide=fraction;view.hideLid=false;view.explode=0;view.mode='assembly';move();
+ }
+ $('slideTravel').oninput=()=>{if(m?.slide)slideTo(+$('slideTravel').value/100)};
+ $('alignTabs').onclick=()=>{if(m?.slide?.type==='snap')slideTo(1,view.slide===1&&!view.lifted)};
+ $('explode').oninput=()=>{view.slide=0;view.lifted=false;view.explode=+$('explode').value/100;move()};
  function expand(){press($('maximize'),document.body.classList.toggle('expanded'));renderStage();stageIntoView()}
  $('maximize').onclick=expand;
  function reset(){
-  const x=pose();for(const k of ['az','el','zoom','planZoom','panX','panY','explode','hideLid'])view[k]=x[k];renderStage()
+  const x=pose();for(const k of ['az','el','zoom','planZoom','panX','panY','explode','slide','lifted','hideLid'])view[k]=x[k];renderStage()
  }
  $('reset').onclick=reset;
  function zoom(k){
@@ -1305,11 +1906,11 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
  $('menuBtn').onclick=()=>{$('menu').hidden=!$('menu').hidden;$('menuBtn').setAttribute('aria-expanded',String(!$('menu').hidden))};
  document.addEventListener('click',e=>{if(!e.target.closest('#menuBtn')){$('menu').hidden=true;$('menuBtn').setAttribute('aria-expanded','false')}});
  function exportSheet(){
-  if(m&&!m.missing.length)saveFile(L.svg(m,view.sheet),L.filename(s)+'-sheet-'+(view.sheet+1)+'.svg','image/svg+xml');
+  if(m&&!m.missing.length&&!m.overTravel)saveFile(L.svg(m,view.sheet),L.filename(s)+'-sheet-'+(view.sheet+1)+'.svg','image/svg+xml');
  }
- function exportKit(){if(m&&!m.missing.length)saveFile(L.kit(m),L.filename(s)+'-kit.zip')}
- $('export').onclick=()=>{if(!m)return;if(m.sheets.length===1)exportSheet();else{
-  showDialog('Export SVG files','<p>This project spans '+m.sheets.length+' sheets. The ZIP contains each sheet, replacement parts, an editable project and assembly instructions.</p><button class="primary wide" id="allSheets">All '+m.sheets.length+' sheets · ZIP</button><button class="border wide" id="oneSheet">Only sheet '+(view.sheet+1)+' · SVG</button>');
+ function exportKit(){if(m&&!m.missing.length&&!m.overTravel)saveFile(L.kit(m),L.filename(s)+'-kit.zip')}
+ $('export').onclick=()=>{if(!m||m.overTravel||m.missing.length)return;if(m.sheets.length===1)exportSheet();else{
+  showDialog('Export SVG files','<p>This project needs '+m.sheets.length+' blanks of '+dims([s.sheetW,s.sheetH])+'. Use one blank per sheet in the ZIP. The separate part files are for replacements.</p><button class="primary wide" id="allSheets">All '+m.sheets.length+' sheets · ZIP</button><button class="border wide" id="oneSheet">Only sheet '+(view.sheet+1)+' · SVG</button>');
   $('allSheets').onclick=()=>{close();exportKit()};$('oneSheet').onclick=()=>{close();exportSheet()};
  }};
  $('kit').onclick=exportKit;$('sheetExport').onclick=exportSheet;
@@ -1324,11 +1925,19 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
   baseline=JSON.stringify(s);history=[s];position=0;lastGood=s;
   tabTo('design');close();render();stageIntoView();
  }
+ function loadDesign(data,id){
+  const next=L.decode(data);
+  if(!leave())return;
+  replace(next,id);
+  if(data.version===4&&next.kind==='slide'&&next.slideType==='snap')msg('Shorter tracks · Use the updated left and right walls with your existing lid.');
+  else if(data.version<3&&['slide','lift'].includes(next.kind))msg('New lid design · Recut the complete set. Older walls do not match.');
+  else if(data.version===1)msg('Older project · Your previous work area is the blank size. Change it in Stock.');
+ }
  function leave(){return !dirty()||confirm('Replace the current design and its unsaved changes?')}
  function start(k){
   if(!leave())return;
   const next={...L.defaults};
-  for(const key of ['laser','material','bedW','bedH','margin','gap','rotate','unit','t','kerf','fit','pitch'])next[key]=s[key];
+  for(const key of ['laser','laserModule','opticalW','material','bedW','bedH',...blankKeys,'margin','gap','rotate','unit','t','kerf','fit','pitch'])next[key]=s[key];
   Object.assign(next,({
    open:{name:'Desk tray',kind:'open',h:58,face:'front',art:'none',text:'NOTES',artWidth:54},
    lift:{},grid:{kind:'open',name:'Parts organizer',w:210,d:150,h:62,face:'front',engrave:false,grid:true},
@@ -1375,7 +1984,7 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
   for(const r of rows){
    const row=document.createElement('div');row.className='fileRow';
    row.innerHTML='<button><span>'+esc(r.project.settings.name)+'</span><small>'+esc(new Date(r.date).toLocaleString())+'</small></button><button class="danger">Delete</button>';
-   row.firstChild.onclick=()=>{try{const next=L.decode(r.project);if(leave())replace(next,r.id)}catch(e){txt('projectError',e.message)}};
+   row.firstChild.onclick=()=>{try{loadDesign(r.project,r.id)}catch(e){txt('projectError',e.message)}};
    row.lastChild.onclick=()=>{
     if(!confirm('Delete “'+r.project.settings.name+'” from this browser?'))return;
     try{localStorage.setItem(ss,JSON.stringify(documents().filter(q=>q.id!==r.id)));if(token===r.id){token=null;baseline='';sync()}library()}catch{txt('projectError','The browser could not remove this project.')}
@@ -1390,38 +1999,31 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
   const f=e.target.files[0];if(!f)return;e.target.value='';
   try{
    if(f.size>100000)throw Error('Choose a Laser Parts Studio JSON file below 100 KB.');
-   const imported=L.decode(JSON.parse(await f.text()));
-   if(leave())replace(imported);
+   loadDesign(JSON.parse(await f.text()));
   }catch(e){if($('projectError'))txt('projectError',e.message);else msg(e.message)}
  };
  function calculator(){
-  showDialog('Measure kerf','<p>Cut the fit gauge first. Use calipers to measure the opening and the loose square along the same axis. Enter both readings in millimeters.</p><form id="measureKerf"><div class="fields"><label>Opening (mm)<input id="opening" type="number" step="any" min="18" max="22" required placeholder="20.15"></label><label>Square (mm)<input id="plug" type="number" step="any" min="18" max="22" required placeholder="19.85"></label></div><p id="computed"></p><button class="primary wide" type="submit">Apply measured kerf</button></form><button class="border wide" id="fitGauge">New fit gauge</button>');
-  $('fitGauge').onclick=()=>start('gauge');
-  $('measureKerf').oninput=()=>{
-   const k=(+$('opening').value-Number($('plug').value))/2;
-   txt('computed',$('opening').value&&$('plug').value?'Measured kerf  ·  '+L.round(k)+' mm':'');
-  };
-  $('measureKerf').onsubmit=e=>{
-   e.preventDefault();const kerf=L.round((+$('opening').value-Number($('plug').value))/2);
-   if(kerf<0||kerf>Math.min(s.t*.6,.95)){txt('computed','Check your readings. The hole should be larger than the square.');return}
+  L.kerfGuide({s,showDialog,saveFile,apply(kerf){
    close();edit({kerf});msg('Kerf updated · '+kerf+' mm');
-  };
+  }});
  }
  all('[data-calc]').forEach(el=>el.onclick=calculator);
  function guide(){
   showDialog('Cutting & assembly',
    (m?.notes.length?'<p>'+m.notes.map(esc).join(' ')+'</p>':'')+
-   '<h3>Fit and scale</h3><p>Use measured stock thickness. Finger width is a target. Matching edges use the same odd number of segments. Clearance adds to the total socket width. Test one joint before committing a sheet.</p>'+
+   '<h3>Start with the blank</h3><p>Set the material width and height in Stock. Each sheet in Cut layout represents one blank. The laser travel limits which blanks fit the machine.</p>'+
+   '<h3>Fit and scale</h3><p>Use measured stock thickness. Finger width is a target. Matching edges use the same odd number of segments. Start at zero joint clearance and test on scrap. Negative values tighten the joints. Lid clearance is separate and lets the lid move freely.</p>'+
    '<p>SVG files use millimeters at 1:1 scale. The tool moves outer cuts out and holes in by half the kerf. Turn off extra kerf offsets in your laser software. The 20 mm gauge square is a raw cut.</p>'+
-   '<button class="link" id="calcGuide">Calculate kerf from a test cut →</button>'+
+   '<button class="link" id="calcGuide">Illustrated kerf guide &amp; calculator →</button>'+
    '<h3>Set the operations in your laser software</h3><p>Black paths are line engraving. Blue paths score the border. Cut red holes before red outlines. Confirm scale, operation order and settings in the machine preview. Sheet labels, dimensions and wood textures are for preview only.</p>'+
    (m?'<h3>Assembly</h3><ol>'+m.steps.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol>':'')+
    '<h3>Laser safety</h3><p>Use only approved stock and the manufacturer’s exhaust setup. Stay with the machine throughout the job. The design does not set power or speed. <a href="https://ehs.mit.edu/wp-content/uploads/MITEHS_Laser_Cutter_Guidance.pdf" target="_blank" rel="noopener noreferrer">MIT laser safety guidance ↗</a></p>'+
-   '<h3>Laser Parts Studio 1.0 · Innov810</h3><p>Saved designs stay in this browser, separate from 3D Parts Studio accounts. Save JSON backups to keep editable copies. Check the physical fit before relying on a part. <a href="mailto:contact@innov810.com">contact@innov810.com</a> · <a href="Parts_Studio_V6_0.html#privacy" target="_blank" rel="noopener">Site policies</a></p>');
+   '<h3>Laser Parts Studio 1.4 · Innov810</h3><p>Saved designs stay in this browser, separate from 3D Parts Studio accounts. Save JSON backups to keep editable copies. Check the physical fit before relying on a part. <a href="mailto:contact@innov810.com">contact@innov810.com</a> · <a href="Parts_Studio_V6_0.html#privacy" target="_blank" rel="noopener">Site policies</a></p>');
   $('calcGuide').onclick=calculator;
  }
- $('fitHelp').onclick=$('help').onclick=$('guide').onclick=guide;
- $('status').onclick=()=>{if(m?.missing.length)tabTo('stock');else guide()};
+ $('fitHelp').onclick=calculator;
+ $('help').onclick=$('guide').onclick=guide;
+ $('status').onclick=()=>{if(m?.missing.length||m?.overTravel)tabTo('stock');else guide()};
  document.addEventListener('keydown',e=>{
   if($('modal').open)return;
   const key=e.key.toLowerCase();
