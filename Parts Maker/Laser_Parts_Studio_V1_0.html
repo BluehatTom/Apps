@@ -357,6 +357,15 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
      <label class="toggle">Divider grid<input type="checkbox" data-key="grid"></label>
      <div id="dividerSettings" hidden><div class="fields"><label>Columns<input data-key="cols" type="number" min="2" max="8" step="1"></label><label>Rows<input data-key="rows" type="number" min="2" max="8" step="1"></label></div><p id="cellInfo"></p></div>
      <div class="fields" id="gapField"><label>Lid clearance<input data-key="lidGap" type="number" step="any"></label></div>
+     <div id="detentSettings" hidden>
+      <div class="row"><h3>Snap-in lid detent</h3><button class="link" id="resetDetent" type="button">Reset tuning</button></div>
+      <p>Enter 0 for automatic sizing. Higher detent protrusion increases opening resistance. Kerf is set in the material settings above.</p>
+      <div class="fields"><label>Spring arm length<input data-key="springLength" type="number" min="0" step="any"></label><label>Spring arm thickness<input data-key="springArm" type="number" min="0" step="any"></label></div>
+      <div class="fields"><label>Relief gap width<input data-key="reliefGap" type="number" min="0" step="any"></label><label>Detent protrusion<input data-key="detentBite" type="number" min="0" step="any"></label></div>
+      <div class="fields"><label>Notch depth along slide<input data-key="notchDepth" type="number" min="0" step="any"></label></div>
+      <p>Notch depth is the catch opening length along the wall; it cuts through the stock. Spring thickness is its in-plane width.</p>
+      <p id="detentInfo" role="status"></p>
+     </div>
     </section>
    </div>
    <div class="pane" id="artwork" hidden>
@@ -474,7 +483,7 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
 <script>'use strict';
 (function(root){
  const L=root.Laser={};
- L.defaults={name:'Keepsake box',kind:'lift',slideType:'snap',dim:'outer',w:160,d:110,h:74,t:3,kerf:.15,fit:0,pitch:14,lidGap:.35,handles:false,pull:false,grid:false,cols:3,rows:2,
+ L.defaults={name:'Keepsake box',kind:'lift',slideType:'snap',dim:'outer',w:160,d:110,h:74,t:3,kerf:.15,fit:0,pitch:14,lidGap:.35,springLength:0,springArm:0,reliefGap:0,detentBite:0,notchDepth:0,handles:false,pull:false,grid:false,cols:3,rows:2,
   laser:'Custom laser',laserModule:'',opticalW:0,material:'Birch plywood',bedW:400,bedH:400,sheetW:304.8,sheetH:304.8,margin:5,gap:3,rotate:true,unit:'mm',
   face:'lid',text:'WANDER',art:'range',artWidth:69,engrave:true,score:false,tagW:82,tagH:42,tagR:6,tagHole:true};
  L.localMachine=null;
@@ -557,6 +566,7 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
   for(const k of ['name','laser','laserModule','material','text','face','art'])check(typeof s[k]==='string'&&s[k].length<=90,'Check project text fields.');
   range(s.t,.5,18,'Thickness in mm');range(s.kerf,0,Math.min(.95,s.t*.6),'Kerf in mm');range(s.fit,-.1,1,'Joint clearance in mm');
   range(s.pitch,3,90,'Finger width in mm');range(s.lidGap,.05,3,'Lid clearance in mm');
+  for(const [key,max] of [['springLength',250],['springArm',18],['reliefGap',12],['detentBite',5],['notchDepth',250]])range(s[key],0,max,key+' in mm');
   range(s.opticalW,0,5000,'Rated optical output in watts');
   range(s.bedW,40,3000,'Laser X travel in mm');range(s.bedH,40,3000,'Laser Y travel in mm');
   range(s.sheetW,1,3000,'Blank width in mm');range(s.sheetH,1,3000,'Blank height in mm');
@@ -567,6 +577,16 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
   for(const k of ['cols','rows'])check(Number.isInteger(s[k])&&s[k]>=2&&s[k]<=8,'Choose 2 to 8 rows and columns.');
   range(s.tagR,0,100,'Corner radius in mm');
  }
+ // Original v5 geometry is retained when opening old saved projects.
+ L.legacyDetent=s=>{
+  const {t,kerf,lidGap:c}=s;
+  const relief=Math.max(1.35,2*kerf+.65,c+.85),arm=Math.max(1.4,Math.min(2.7,.55*t),kerf*2.5);
+  const start=t+Math.max(1.5*t,3,relief+1+c/.45);
+  const bite=Math.min(.38,t*.17),peak=start+c*.5+bite/.45;
+  const flat=Math.max(.75,kerf*1.6),tail=peak+flat+(c+bite)/.32;
+  const root=peak+flat+Math.max(21,Math.sqrt(1.5*arm*bite/.0022));
+  return {reliefGap:relief,springArm:arm,detentBite:bite,springLength:root-t-relief,notchDepth:round(tail+Math.max(.35,c))-start};
+ };
  // Only the two spring tips move in the preview. Estimate the deflection
  // from the ramp overlap with the front post. Keep the cut outline relaxed.
  L.sliderOutline=(m,p,distance)=>{
@@ -623,8 +643,10 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
    // Its underside bears on the front rim and the two slot floors.
    const slotTop=2*t,slotH=t+c,slotFloor=slotTop+slotH;
    const fh=slide?wall-slotFloor:wall;
-   const relief=Math.max(1.35,2*kerf+.65,c+.85),arm=Math.max(1.4,Math.min(2.7,.55*t),kerf*2.5);
-   const land=Math.max(1.5*t,3,snap?relief+1+c/.45:0),slotStart=t+land,slotEnd=D-slotStart;
+   const old=L.legacyDetent(s);
+  const relief=s.reliefGap||Math.max(kerf+.15,.55*old.reliefGap),arm=s.springArm||old.springArm;
+  // Keep the original front-post position even when the relief gap narrows.
+  const land=Math.max(1.5*t,3,snap?old.reliefGap+1+c/.45:0),slotStart=t+land,slotEnd=D-slotStart;
    const ear=round(snap?Math.max(4.5,1.5*t):Math.max(2*t,Math.min(Math.max(6,4*t),.14*id)));
    const available=round(slotEnd-slotStart-ear);
    check(Math.min(iw,id)>Math.max(16,4*t)&&ih>Math.max(9,2*t),'Increase the box dimensions or choose thinner stock. Leave room for three fingers and the lid.');
@@ -636,10 +658,17 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
      check(c<=Math.min(.85,t*.34),'Reduce lid clearance for the snap fingers or choose Captive.');
      // The lip bears against the front ends of the side walls. The ramp
      // crosses the inside wall just beyond the front end of the slot.
-     const bite=Math.min(.38,t*.17),peak=slotStart+c*.5+bite/.45;
-     const flat=Math.max(.75,kerf*1.6),tail=peak+flat+(c+bite)/.32;
-     const root=peak+flat+Math.max(21,Math.sqrt(1.5*arm*bite/.0022));
-     const gateGap=Math.max(.35,c),catchEnd=round(tail+gateGap);
+     const bite=s.detentBite||Math.min(old.detentBite+.20,t*.24),peak=slotStart+c*.5+bite/.45;
+    const flat=Math.max(.75,kerf*1.6),tail=peak+flat+(c+bite)/.32;
+    const length=s.springLength||old.springLength,root=t+relief+length;
+    const gateGap=Math.max(.35,c),notchDepth=s.notchDepth||tail+gateGap-slotStart,catchEnd=round(slotStart+notchDepth);
+    check(relief>kerf+.04,'Relief gap must exceed the kerf by at least 0.05 mm.');
+    check(arm>=Math.max(.5,2*kerf),'Increase spring arm thickness for this kerf.');
+    check(c+bite<t,'Reduce detent protrusion so the tip fits within the side wall.');
+    check(peak-(c+bite)/.45>t+relief+.05,'Reduce relief gap or lid clearance to leave space for the detent ramp.');
+    check(root>tail+2,'Increase spring arm length so the rounded relief ends beyond the detent.');
+    check(catchEnd>=tail+.049,'Increase notch depth to clear the detent ramp.');
+    if(1.5*arm*bite/(length*length)>.0022)m.notes.push('Higher spring deflection estimate: test on scrap before cutting a new kit. Material grain and stiffness affect the snap fit.');
      // Short boxes in thick stock need an earlier stop. Keep enough
      // movement for the spring tips to clear the front posts on lifting.
      const room=slotEnd-ear-catchEnd-Math.max(2*t,4);
@@ -651,7 +680,7 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
       'Increase depth for the snap fingers and lift-out notches, or choose Captive.');
      check(iw-2*c>2*(arm+relief+3)+5,'Widen the lid for the snap fingers or choose Captive.');
      Object.assign(m.slide,{travel:release,gateLo,gateHi,catchEnd,
-      arm,relief,bite,peak,flat,tail,root});
+      arm,relief,bite,peak,flat,tail,root,length,notchDepth});
     }
    }
    check(kind==='open'||c<t,'Lid clearance must be smaller than the stock thickness.');
@@ -1031,7 +1060,7 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
  };
  function documentSVG(m,items,w,h,name){
   const lines=['<?xml version="1.0" encoding="UTF-8"?>','<svg xmlns="http://www.w3.org/2000/svg" width="'+n(w)+'mm" height="'+n(h)+'mm" viewBox="0 0 '+n(w)+' '+n(h)+'">',
-   '<title>'+escape(m.s.name)+' · '+escape(name)+'</title>','<desc>Laser Parts Studio 1.5. Units mm. Stock '+n(m.s.t)+' mm. Kerf '+n(m.s.kerf)+' mm applied to cuts'+(m.s.kind==='gauge'?' except the raw 20 mm square':'')+'. Black line engraving, blue score, red cuts. Confirm operations before cutting.</desc>'];
+   '<title>'+escape(m.s.name)+' · '+escape(name)+'</title>','<desc>Laser Parts Studio 1.6. Units mm. Stock '+n(m.s.t)+' mm. Kerf '+n(m.s.kerf)+' mm applied to cuts'+(m.s.kind==='gauge'?' except the raw 20 mm square':'')+'. Black line engraving, blue score, red cuts. Confirm operations before cutting.</desc>'];
   const groups=items.map(it=>[it.p.id,L.ops(it)]);
   for(const op of Object.keys(L.colors)){
    const paths=[];
@@ -1051,15 +1080,16 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
  };
  L.partSVG=(m,p)=>documentSVG(m,[{x:1,y:1,p,turn:false}],p.cutBox.w+2,p.cutBox.h+2,p.label);
  L.filename=s=>s.name.trim().replace(/[^a-zA-Z0-9_-]+/g,'-').replace(/^-+|-+$/g,'').slice(0,56)||'Laser-project';
- L.project=s=>JSON.stringify({application:'Laser Parts Studio',version:s.kind==='slide'&&s.slideType==='snap'?5:4,settings:s},null,2);
+ L.project=s=>JSON.stringify({application:'Laser Parts Studio',version:6,settings:s},null,2);
  L.decode=data=>{
-  if(!data||data.application!=='Laser Parts Studio'||![1,2,3,4,5].includes(data.version)||!data.settings)throw Error('Choose a Laser Parts Studio project JSON.');
+  if(!data||data.application!=='Laser Parts Studio'||![1,2,3,4,5,6].includes(data.version)||!data.settings)throw Error('Choose a Laser Parts Studio project JSON.');
   const s={...L.defaults,laserModule:'',opticalW:0};
   for(const k of Object.keys(s))if(Object.hasOwn(data.settings,k)){
    if(typeof s[k]!==typeof data.settings[k])throw Error('Invalid project value for '+k+'.');
    s[k]=data.settings[k];
   }
   if(data.version<4&&s.kind==='slide')s.slideType='captive';
+  if(data.version<6&&s.kind==='slide'&&s.slideType==='snap')Object.assign(s,L.legacyDetent(s));
   if(data.version>=4&&!Object.hasOwn(data.settings,'slideType'))throw Error('Missing sliding mechanism.');
   if(data.version===1){
    // In 1.0 the workspace was both the laser bed and the material boundary.
@@ -1071,8 +1101,9 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
  };
  L.guide=m=>{
   const s=m.s;return [
-   'LASER PARTS STUDIO 1.5    /    Innov810','',s.name,'All sizes are in millimeters.',
+   'LASER PARTS STUDIO 1.6    /    Innov810','',s.name,'All sizes are in millimeters.',
    'Design   '+L.names[s.kind],...(m.slide?['Mechanism   '+(m.slide.type==='snap'?'Removable snap-in':'Captive'),'Lid clearance   '+s.lidGap+' mm']:[]),'Stock   '+s.material+' · '+s.t+' mm','Machine   '+s.laser,
+   ...(m.slide?.type==='snap'?['Spring arm length   '+L.mm(m.slide.length)+' mm','Spring arm thickness   '+L.mm(m.slide.arm)+' mm','Relief gap   '+L.mm(m.slide.relief)+' mm','Detent protrusion   '+L.mm(m.slide.bite)+' mm','Catch notch depth along slide   '+L.mm(m.slide.notchDepth)+' mm']:[]),
    ...(s.laserModule||s.opticalW?['Laser module   '+s.laserModule+(s.opticalW?' · '+s.opticalW+' W rated optical output':''),'Confirm usable X and Y travel with the installed module and mount before cutting.']:[]),
    'Laser travel   '+s.bedW+' × '+s.bedH+' mm','Material blank   '+s.sheetW+' × '+s.sheetH+' mm','Blanks needed   '+m.sheets.length,'Margin   '+s.margin+' mm     Part gap   '+s.gap+' mm',
    'Outside   '+m.outer.map(fmt).join(' × ')+' mm',...(m.inner?['Inside   '+m.inner.map(fmt).join(' × ')+' mm','Joint clearance   '+s.fit+' mm']:[]),
@@ -1820,6 +1851,7 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
   all('.boxonly').forEach(el=>el.hidden=!box);
   $('slideChoice').hidden=s.kind!=='slide';
   const snap=s.kind==='slide'&&s.slideType==='snap';
+  $('detentSettings').hidden=!snap;
   txt('pullText',snap?'Thumb notch in lid':'Finger hole in lid');
   $('alignTabs').hidden=!snap;
   txt('slideNote',snap?'Slide to the stop, then lift straight up. The rear tabs line up with the notches.':'Fit the lid tabs into the slots before pressing on the last wall. The lid stays attached.');
@@ -1944,8 +1976,11 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
    txt('pitchInfo',m.joints.width?'Actual finger width along the base is '+size(m.joints.width.step)+' '+s.unit+'.':'Enter measured stock thickness and full cut width.');
    txt('cellInfo',m.cells?'Each cell  '+dims(m.cells):'');
   }else for(const k of ['sizeInfo','pitchInfo','cellInfo','artInfo'])txt(k,'');
+  const snap=m?.slide?.type==='snap'?m.slide:null;
+  txt('detentInfo',snap?'Effective: arm '+size(snap.length)+' × '+size(snap.arm)+' '+s.unit+' · gap '+size(snap.relief)+' · protrusion '+size(snap.bite)+' · notch '+size(snap.notchDepth)+' '+s.unit:'');
   status();renderSide();renderStage();
  }
+ $('resetDetent').onclick=()=>edit({springLength:0,springArm:0,reliefGap:0,detentBite:0,notchDepth:0});
  function edit(patch,el){
   const next={...s,...patch},key=el?.dataset.key;
   if(JSON.stringify(next)===JSON.stringify(s)&&m)return;
@@ -2155,7 +2190,7 @@ dialog::backdrop{background:#0c242350;backdrop-filter:blur(3px)}
    '<h3>Set the operations in your laser software</h3><p>Black paths are line engraving. Blue paths score the border. Cut red holes before red outlines. Confirm scale, operation order and settings in the machine preview. Sheet labels, dimensions and wood textures are for preview only.</p>'+
    (m?'<h3>Assembly</h3><ol>'+m.steps.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol>':'')+
    '<h3>Laser safety</h3><p>Use only approved stock and the manufacturer’s exhaust setup. Stay with the machine throughout the job. The design does not set power or speed. <a href="https://ehs.mit.edu/wp-content/uploads/MITEHS_Laser_Cutter_Guidance.pdf" target="_blank" rel="noopener noreferrer">MIT laser safety guidance ↗</a></p>'+
-   '<h3>Laser Parts Studio 1.5 · Innov810</h3><p>Saved designs stay in this browser, separate from 3D Parts Studio accounts. Save JSON backups to keep editable copies. Check the physical fit before relying on a part. <a href="mailto:contact@innov810.com">contact@innov810.com</a> · <a href="Parts_Studio_V6_0.html#privacy" target="_blank" rel="noopener">Site policies</a></p>');
+   '<h3>Laser Parts Studio 1.6 · Innov810</h3><p>Saved designs stay in this browser, separate from 3D Parts Studio accounts. Save JSON backups to keep editable copies. Check the physical fit before relying on a part. <a href="mailto:contact@innov810.com">contact@innov810.com</a> · <a href="Parts_Studio_V6_0.html#privacy" target="_blank" rel="noopener">Site policies</a></p>');
   $('calcGuide').onclick=calculator;
  }
  $('fitHelp').onclick=calculator;
